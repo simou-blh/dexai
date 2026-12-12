@@ -1,0 +1,88 @@
+=== subdomain_length and entropy by class group ===
+class_group                    benign   heavy attack  light attack
+subdomain_length count  462858.000000  251670.000000  42683.000000
+                 mean        3.770539       8.078567      8.101047
+                 std         4.038105       2.311290      2.295419
+                 min         0.000000       0.000000      0.000000
+                 50%         3.000000       8.000000      8.000000
+                 99%        10.000000      11.000000     11.000000
+                 max        29.000000      29.000000     20.000000
+entropy          count  462858.000000  251670.000000  42683.000000
+                 mean        2.506628       2.441785      2.444204
+                 std         0.467529       0.350888      0.347542
+                 min         0.219195       1.056642      1.056642
+                 50%         2.570417       2.570417      2.570417
+                 99%         3.557363       3.625000      3.625000
+                 max         4.368167       4.368167      4.165036
+FQDN_count       count  462858.000000  251670.000000  42683.000000
+                 mean       18.575978      25.344074     25.382705
+                 std         6.766626       2.945024      2.880935
+                 min         2.000000       2.000000      2.000000
+                 50%        18.000000      25.000000     25.000000
+                 99%        32.000000      32.000000     32.000000
+                 max        36.000000      36.000000     34.000000
+
+=== rows with subdomain_length >= 20, by file ===
+class_group   source_file                                 
+benign        stateless_features-benign_1.pcap.csv            17
+              stateless_features-benign_2.pcap.csv            35
+              stateless_features-benign_heavy_1.pcap.csv      19
+              stateless_features-benign_heavy_2.pcap.csv      15
+              stateless_features-benign_heavy_3.pcap.csv      26
+              stateless_features-light_benign.pcap.csv        17
+heavy attack  stateless_features-heavy_audio.pcap.csv         14
+              stateless_features-heavy_compressed.pcap.csv    13
+              stateless_features-heavy_exe.pcap.csv           29
+              stateless_features-heavy_image.pcap.csv         12
+              stateless_features-heavy_text.pcap.csv          17
+              stateless_features-heavy_video.pcap.csv          7
+light attack  stateless_features-light_audio.pcap.csv          5
+              stateless_features-light_compressed.pcap.csv     4
+              stateless_features-light_exe.pcap.csv            2
+              stateless_features-light_text.pcap.csv           1
+              stateless_features-light_video.pcap.csv          1
+
+=== top 8 sld per file ===
+[benign] stateless_features-benign_1.pcap.csv  rows=132499
+   192:32452, 224:20582, FHEPFCELEHFCEPFFFACACACACACACABN:1222, google:765, DESKTOP-3JF04TC:598, local:570, 239:564, FHEPFCELEHFCEPFFFACACACACACACABL:422
+[benign] stateless_features-benign_2.pcap.csv  rows=88574
+   192:19145, 224:12237, FHEPFCELEHFCEPFFFACACACACACACABN:784, DESKTOP-3JF04TC:361, local:341, 239:334, FHEPFCELEHFCEPFFFACACACACACACABL:243, DC:184
+[benign] stateless_features-benign_heavy_1.pcap.csv  rows=61567
+   192:13192, 224:8515, FHEPFCELEHFCEPFFFACACACACACACABN:543, 239:232, DESKTOP-3JF04TC:219, local:199, FHEPFCELEHFCEPFFFACACACACACACABL:171, DC:128
+[benign] stateless_features-benign_heavy_2.pcap.csv  rows=49115
+   192:11194, 224:7280, FHEPFCELEHFCEPFFFACACACACACACABN:456, DESKTOP-3JF04TC:198, 239:196, local:175, FHEPFCELEHFCEPFFFACACACACACACABL:144, DC:104
+[benign] stateless_features-benign_heavy_3.pcap.csv  rows=71012
+   192:16419, 224:10666, FHEPFCELEHFCEPFFFACACACACACACABN:684, DESKTOP-3JF04TC:305, 239:287, local:247, FHEPFCELEHFCEPFFFACACACACACACABL:216, DC:152
+[benign] stateless_features-light_benign.pcap.csv  rows=60091
+   192:13359, 224:8438, FHEPFCELEHFCEPFFFACACACACACACABN:549, DESKTOP-3JF04TC:262, 239:232, local:219, FHEPFCELEHFCEPFFFACACACACACACABL:176, DC:120
+[heavy attack] stateless_features-heavy_audio.pcap.csv  rows=35795
+   192:20157, 224:13010, FHEPFCELEHFCEPFFFACACACACACACABN:828, DESKTOP-3JF04TC:367, 239:352, local:318, FHEPFCELEHFCEPFFFACACACACACACABL:261, DC:192
+[heavy attack] stateless_features-heavy_compressed.pcap.csv  rows=35746
+   192:20131, 224:13002, FHEPFCELEHFCEPFFFACACACACACACABN:830, DESKTOP-3JF04TC:353, 239:352, local:327, FHEPFCELEHFCEPFFFACACACACACACABL:263, DC:184
+[heavy attack] stateless_features-heavy_exe.pcap.csv  rows=34629
+   192:19504, 224:12580, FHEPFCELEHFCEPFFFACACACACACACABN:804, DESKTOP-3JF04TC:370, 239:340, local:302, FHEPFCELEHFCEPFFFACACACACACACABL:252, DC:184
+[heavy attack] stateless_features-heavy_image.pcap.csv  rows=36386
+   192:20489, 224:13228, FHEPFCELEHFCEPFFFACACACACACACABN:852, DESKTOP-3JF04TC:364, 239:358, local:320, FHEPFCELEHFCEPFFFACACACACACACABL:270, DC:192
+[heavy attack] stateless_features-heavy_text.pcap.csv  rows=71102
+   192:39959, 224:25870, FHEPFCELEHFCEPFFFACACACACACACABN:1644, DESKTOP-3JF04TC:772, 239:698, local:625, FHEPFCELEHFCEPFFFACACACACACACABL:513, DC:368
+[heavy attack] stateless_features-heavy_video.pcap.csv  rows=38012
+   192:21451, 224:13802, FHEPFCELEHFCEPFFFACACACACACACABN:888, 239:376, DESKTOP-3JF04TC:347, local:328, FHEPFCELEHFCEPFFFACACACACACACABL:279, DC:200
+[light attack] stateless_features-light_audio.pcap.csv  rows=17618
+   192:10007, 224:6374, FHEPFCELEHFCEPFFFACACACACACACABN:408, 239:172, DESKTOP-3JF04TC:164, local:152, FHEPFCELEHFCEPFFFACACACACACACABL:126, DC:88
+[light attack] stateless_features-light_compressed.pcap.csv  rows=10241
+   192:5846, 224:3646, FHEPFCELEHFCEPFFFACACACACACACABN:236, DESKTOP-3JF04TC:117, 239:102, local:81, FHEPFCELEHFCEPFFFACACACACACACABL:72, DC:56
+[light attack] stateless_features-light_exe.pcap.csv  rows=6450
+   192:3684, 224:2312, FHEPFCELEHFCEPFFFACACACACACACABN:148, DESKTOP-3JF04TC:67, 239:62, local:58, FHEPFCELEHFCEPFFFACACACACACACABL:45, DC:32
+[light attack] stateless_features-light_image.pcap.csv  rows=524
+   192:290, 224:180, FHEPFCELEHFCEPFFFACACACACACACABN:12, FHEPFCELEHFCEPFFFACACACACACACABL:9, EJFDEBFEEBFACACACACACACACACACAAA:9, 239:6, isatap:6, DESKTOP-3JF04TC:5
+[light attack] stateless_features-light_text.pcap.csv  rows=3479
+   192:1982, 224:1238, FHEPFCELEHFCEPFFFACACACACACACABN:80, DESKTOP-3JF04TC:35, 239:34, local:29, FHEPFCELEHFCEPFFFACACACACACACABL:27, DC:16
+[light attack] stateless_features-light_video.pcap.csv  rows=4371
+   192:2463, 224:1610, FHEPFCELEHFCEPFFFACACACACACACABN:108, 239:42, DESKTOP-3JF04TC:41, FHEPFCELEHFCEPFFFACACACACACACABL:36, local:33, DC:24
+
+=== slds seen ONLY in attack folders, top 25 by rows ===
+rows: 22  distinct sld: 3
+sld
+msftncsi                            18
+EEEFFDELFEEPFACNDCEJECDIFGEDFFBM     3
+cicresearch                          1
