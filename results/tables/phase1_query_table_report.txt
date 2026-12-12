@@ -1,0 +1,73 @@
+rows: 425141   saved: D:\projects\algerian president award\DEXAI\data\processed\dns_queries.parquet
+
+=== LABEL BY INTENSITY AND FOLDER KIND ===
+label                      0       1
+intensity folder_kind               
+heavy     Attacks        798  222849
+          Benign       66549       0
+light     Attacks         81   28719
+          Benign       22105       0
+none      Benign       84040       0
+
+=== LABEL BY ATTACK TYPE (attack folders only) ===
+label          0      1
+attack_type            
+audio        133  42360
+compressed   124  40633
+exe          132  47097
+image         94  42476
+text         243  29396
+video        153  49606
+
+=== ROWS AND POSITIVES PER FILE ===
+                                                    rows  positives
+source_file                                                        
+Attack_Light_Benign\Attacks\light_audio.pcap        4322       4292
+Attack_Light_Benign\Attacks\light_compressed.pcap  10085      10065
+Attack_Light_Benign\Attacks\light_exe.pcap          6572       6558
+Attack_Light_Benign\Attacks\light_image.pcap         489        489
+Attack_Light_Benign\Attacks\light_text.pcap         2497       2489
+Attack_Light_Benign\Attacks\light_video.pcap        4835       4826
+Attack_Light_Benign\Benign\benign.pcap             22105          0
+Attack_heavy_Benign\Attacks\heavy_audio.pcap       38171      38068
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap  30672      30568
+Attack_heavy_Benign\Attacks\heavy_exe.pcap         40657      40539
+Attack_heavy_Benign\Attacks\heavy_image.pcap       42081      41987
+Attack_heavy_Benign\Attacks\heavy_text.pcap        27142      26907
+Attack_heavy_Benign\Attacks\heavy_video.pcap       44924      44780
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap     23127          0
+Attack_heavy_Benign\Benign\benign_heavy_2.pcap     18187          0
+Attack_heavy_Benign\Benign\benign_heavy_3.pcap     25235          0
+benign_1.pcap                                      50605          0
+benign_2.pcap                                      33435          0
+
+=== DUPLICATES AND OVERLAP (qname) ===
+         rows  unique  dup_pct
+label                         
+0      173573  105886     39.0
+1      251568  251564      0.0
+qnames present under BOTH labels: 0
+
+=== VISIBLE NAME LENGTH BY LABEL ===
+          count       mean       std   min   50%   99%   max
+label                                                       
+0      173573.0  14.386552  4.671657   4.0  14.0  29.0  41.0
+1      251568.0  40.999972  0.013956  34.0  41.0  41.0  41.0
+
+=== TRUNCATED FLAG BY LABEL ===
+qname_truncated   False   True 
+label                          
+0                173528      45
+1                     1  251567
+
+=== NEGATIVES INSIDE ATTACK FOLDERS (background queries) ===
+rows: 879
+qname
+dns.google                                  165
+v10.events.data.microsoft.com               135
+settings-win.data.microsoft.com             123
+tile-service.weather.microsoft.com           88
+ctldl.windowsupdate.com                      74
+tsfe.trafficshaping.dsp.mp.microsoft.com     43
+update.googleapis.com                        31
+msedge.api.cdp.microsoft.com                 21
