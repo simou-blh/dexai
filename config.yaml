@@ -38,9 +38,9 @@ datasets:
     file_format: null
 
 target:
-  label_column: null           # to be determined in Phase 1
-  positive_label: null         # malicious / exfiltration class
-  negative_label: null         # benign class
+  label_column: "label"           # 1 = exfiltration (rule-based, see Phase 1 reports)
+  positive_label: 1
+  negative_label: 0
 
 random_seed: 42
 

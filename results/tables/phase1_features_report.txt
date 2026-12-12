@@ -1,0 +1,77 @@
+=== DEDUP BY qname (keep earliest) ===
+       before   after  removed_pct
+label                             
+0      173573  105886         39.0
+1      251568  251564          0.0
+
+rows: 357450   saved: D:\projects\algerian president award\DEXAI\data\processed\dns_features.parquet
+clean features (8): ['feat_entropy', 'feat_upper_ratio', 'feat_lower_ratio', 'feat_digit_ratio', 'feat_special_ratio', 'feat_unique_char_ratio', 'feat_vowel_ratio', 'feat_max_digit_run']
+artifact columns (6): ['art_visible_len', 'art_n_labels', 'art_longest_label', 'art_first_label_len', 'art_first_label_is_digit', 'art_truncated']
+
+=== IN-DISTRIBUTION SPLIT (rows) ===
+label          0       1     All
+split_id                        
+test       21177   50313   71490
+train      63532  150938  214470
+val        21177   50313   71490
+All       105886  251564  357450
+
+=== ROWS PER SESSION AND LABEL AFTER DEDUP ===
+pcap_group           folder_kind  session           label
+Attack_Light_Benign  Attacks      light_audio       0            1
+                                                    1         4292
+                                  light_compressed  1        10065
+                                  light_exe         0            5
+                                                    1         6558
+                                  light_image       1          489
+                                  light_text        1         2489
+                                  light_video       1         4826
+                     Benign       benign            0        15051
+Attack_heavy_Benign  Attacks      heavy_audio       0            1
+                                                    1        38068
+                                  heavy_compressed  1        30568
+                                  heavy_exe         1        40535
+                                  heavy_image       1        41987
+                                  heavy_text        0            7
+                                                    1        26907
+                                  heavy_video       0            1
+                                                    1        44780
+                     Benign       benign_heavy_1    0           83
+                                  benign_heavy_2    0        13173
+                                  benign_heavy_3    0        17807
+Day1_Benign          Benign       benign_1          0        35606
+                                  benign_2          0        24151
+
+=== FEATURE MEANS BY LABEL ===
+label                           0        1
+feat_entropy               3.0575   4.7561
+feat_upper_ratio           0.0000   0.3599
+feat_lower_ratio           0.9820   0.3600
+feat_digit_ratio           0.0124   0.2525
+feat_special_ratio         0.0056   0.0276
+feat_unique_char_ratio     0.7441   0.7388
+feat_vowel_ratio           0.3410   0.1923
+feat_max_digit_run         0.1274   4.7495
+art_visible_len           14.4225  41.0000
+art_n_labels               2.4210   2.0001
+art_longest_label          9.0399  35.4394
+art_first_label_len        7.2006   4.5598
+art_first_label_is_digit   0.0020   0.9999
+art_truncated              0.0003   1.0000
+
+=== SINGLE-FEATURE SEPARABILITY (AUC; sep = max(AUC, 1-AUC)) ===
+                  column    auc    sep
+            feat_entropy 1.0000 1.0000
+        feat_upper_ratio 1.0000 1.0000
+        feat_lower_ratio 0.0007 0.9993
+        feat_digit_ratio 0.9836 0.9836
+      feat_special_ratio 0.7811 0.7811
+  feat_unique_char_ratio 0.5000 0.5000
+        feat_vowel_ratio 0.1086 0.8914
+      feat_max_digit_run 0.9978 0.9978
+         art_visible_len 0.9999 0.9999
+            art_n_labels 0.3066 0.6934
+       art_longest_label 0.9999 0.9999
+     art_first_label_len 0.3710 0.6290
+art_first_label_is_digit 0.9989 0.9989
+           art_truncated 0.9999 0.9999

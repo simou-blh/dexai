@@ -1,0 +1,15 @@
+column,auc,sep
+feat_entropy,1.0,1.0
+feat_upper_ratio,1.0,1.0
+feat_lower_ratio,0.0007,0.9993
+feat_digit_ratio,0.9836,0.9836
+feat_special_ratio,0.7811,0.7811
+feat_unique_char_ratio,0.5,0.5
+feat_vowel_ratio,0.1086,0.8914
+feat_max_digit_run,0.9978,0.9978
+art_visible_len,0.9999,0.9999
+art_n_labels,0.3066,0.6934
+art_longest_label,0.9999,0.9999
+art_first_label_len,0.371,0.629
+art_first_label_is_digit,0.9989,0.9989
+art_truncated,0.9999,0.9999
