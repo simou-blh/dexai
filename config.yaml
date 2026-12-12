@@ -1,0 +1,90 @@
+# DEXAI central configuration.
+# Values set to null are intentionally undefined until Phase 1 (dataset inspection).
+# Do not invent feature names or label columns here.
+
+project:
+  name: "DEXAI"
+  full_title: "Confidence-Aware and Explainable Artificial Intelligence for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts"
+  version: "2.0"
+  status: "Initialized - awaiting Phase 1 (dataset inspection and validation)"
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  external_dir: "data/external"
+  models_dir: "models"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  reports_dir: "results/reports"
+
+datasets:
+  cic_bell_dns_exf_2021:
+    enabled: true
+    role: "primary"
+    raw_path: "data/raw/CIC-Bell-DNS-EXF-2021"
+    source_url: "https://www.unb.ca/cic/datasets/dns-exf-2021.html"
+    file_format: null          # to be determined in Phase 1
+  bccc_cic_bell_dns_2024:
+    enabled: false
+    role: "candidate independent evaluation"
+    raw_path: "data/raw/BCCC-CIC-Bell-DNS-2024"
+    source_url: "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/malicious-dns-and-attacks-bccc-cic-bell-dns-2024/"
+    file_format: null
+  ufu_exf:
+    enabled: false
+    role: "candidate additional research dataset (Do53 / DoH)"
+    raw_path: "data/raw/UFU-EXF"
+    source_url: "https://arxiv.org/abs/2611.36105"
+    file_format: null
+
+target:
+  label_column: null           # to be determined in Phase 1
+  positive_label: null         # malicious / exfiltration class
+  negative_label: null         # benign class
+
+random_seed: 42
+
+training:                      # placeholders - final protocol defined after Phase 1
+  validation_size: 0.2
+  test_size: 0.2
+  stratify: true
+  models:
+    logistic_regression:
+      max_iter: 1000
+      C: 1.0
+    random_forest:
+      n_estimators: 200
+      max_depth: null
+      n_jobs: -1
+    xgboost:
+      n_estimators: 200
+      max_depth: 6
+      learning_rate: 0.1
+      n_jobs: -1
+
+evaluation:
+  detection_metrics: [accuracy, precision, recall, f1, fpr, pr_auc, roc_auc]
+  reliability_metrics: [brier_score, ece, coverage, selective_risk]
+  performance_metrics: [training_time, inference_time, memory, model_size]
+  ece_n_bins: 10
+
+calibration:
+  methods: [sigmoid, isotonic]
+  fit_on: "validation"         # never fit on the test set
+  n_bins: 10
+
+selective_classification:
+  decision_labels: [BENIGN, MALICIOUS, REVIEW]
+  confidence_threshold: null   # selected on validation data, not hard-coded
+  threshold_grid:
+    start: 0.50
+    stop: 0.99
+    step: 0.01
+
+explainability:
+  shap_background_samples: 100
+  shap_explain_samples: 1000
+
+dashboard:
+  title: "DEXAI - Reliable DNS Exfiltration Detection"
+  port: 8501
