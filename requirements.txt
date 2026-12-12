@@ -29,3 +29,4 @@ psutil>=5.9
 
 # Testing
 pytest>=8.0
+dpkt>=1.9  # pcap parsing for Phase 1 label reconstruction

@@ -19,6 +19,7 @@ contourpy==1.4.0
 cycler==0.12.1
 debugpy==1.8.22
 defusedxml==0.7.1
+dpkt==1.9.8
 executing==2.3.0
 fastjsonschema==2.22.3
 fonttools==4.69.1
