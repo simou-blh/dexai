@@ -1,0 +1,198 @@
+Raw directory: D:\projects\algerian president award\DEXAI\data\raw\CIC-Bell-DNS-EXF-2021
+CSV files found: 36
+
+=== FILE INVENTORY ===
+                      group                                         file      kind encoding   rows  cols  missing_cells  duplicate_rows
+Attack_heavy_Benign\Attacks       stateful_features-heavy_audio.pcap.csv  stateful    utf-8  10735    27              0           10582
+Attack_heavy_Benign\Attacks  stateful_features-heavy_compressed.pcap.csv  stateful    utf-8  10424    27              0           10264
+Attack_heavy_Benign\Attacks         stateful_features-heavy_exe.pcap.csv  stateful    utf-8   9980    27              0            9829
+Attack_heavy_Benign\Attacks       stateful_features-heavy_image.pcap.csv  stateful    utf-8  11076    27              0           10934
+Attack_heavy_Benign\Attacks        stateful_features-heavy_text.pcap.csv  stateful    utf-8  18916    27              0           18718
+Attack_heavy_Benign\Attacks       stateful_features-heavy_video.pcap.csv  stateful    utf-8  10897    27              0           10731
+Attack_heavy_Benign\Attacks      stateless_features-heavy_audio.pcap.csv stateless    utf-8  35795    15              0              43
+Attack_heavy_Benign\Attacks stateless_features-heavy_compressed.pcap.csv stateless    utf-8  35746    15              0              35
+Attack_heavy_Benign\Attacks        stateless_features-heavy_exe.pcap.csv stateless    utf-8  34629    15              0              51
+Attack_heavy_Benign\Attacks      stateless_features-heavy_image.pcap.csv stateless    utf-8  36386    15              0              39
+Attack_heavy_Benign\Attacks       stateless_features-heavy_text.pcap.csv stateless    utf-8  71102    15              0             104
+Attack_heavy_Benign\Attacks      stateless_features-heavy_video.pcap.csv stateless    utf-8  38012    15              0              68
+ Attack_heavy_Benign\Benign    stateful_features-benign_heavy_1.pcap.csv  stateful    utf-8  22774    27              0            6458
+ Attack_heavy_Benign\Benign    stateful_features-benign_heavy_2.pcap.csv  stateful    utf-8  19660    27              0            5746
+ Attack_heavy_Benign\Benign    stateful_features-benign_heavy_3.pcap.csv  stateful    utf-8  26582    27              0            7812
+ Attack_heavy_Benign\Benign   stateless_features-benign_heavy_1.pcap.csv stateless    utf-8  61567    15              4              37
+ Attack_heavy_Benign\Benign   stateless_features-benign_heavy_2.pcap.csv stateless    utf-8  49115    15              4              16
+ Attack_heavy_Benign\Benign   stateless_features-benign_heavy_3.pcap.csv stateless    utf-8  71012    15              2              42
+Attack_Light_Benign\Attacks       stateful_features-light_audio.pcap.csv  stateful    utf-8   4246    27              0            4127
+Attack_Light_Benign\Attacks  stateful_features-light_compressed.pcap.csv  stateful    utf-8   2904    27              0            2798
+Attack_Light_Benign\Attacks         stateful_features-light_exe.pcap.csv  stateful    utf-8   1836    27              0            1740
+Attack_Light_Benign\Attacks       stateful_features-light_image.pcap.csv  stateful    utf-8    143    27              0              97
+Attack_Light_Benign\Attacks        stateful_features-light_text.pcap.csv  stateful    utf-8    921    27              0             826
+Attack_Light_Benign\Attacks       stateful_features-light_video.pcap.csv  stateful    utf-8   1245    27              0            1161
+Attack_Light_Benign\Attacks      stateless_features-light_audio.pcap.csv stateless    utf-8  17618    15              0               2
+Attack_Light_Benign\Attacks stateless_features-light_compressed.pcap.csv stateless    utf-8  10241    15              0               4
+Attack_Light_Benign\Attacks        stateless_features-light_exe.pcap.csv stateless    utf-8   6450    15              0               0
+Attack_Light_Benign\Attacks      stateless_features-light_image.pcap.csv stateless    utf-8    524    15              0               0
+Attack_Light_Benign\Attacks       stateless_features-light_text.pcap.csv stateless    utf-8   3479    15              0               1
+Attack_Light_Benign\Attacks      stateless_features-light_video.pcap.csv stateless    utf-8   4371    15              0               3
+ Attack_Light_Benign\Benign     stateful_features-_light_benign.pcap.csv  stateful    utf-8  22768    27              0            6529
+ Attack_Light_Benign\Benign     stateless_features-light_benign.pcap.csv stateless    utf-8  60091    15              4               8
+                     Benign          stateful_features-benign_1.pcap.csv  stateful    utf-8  52438    27              0           16022
+                     Benign          stateful_features-benign_2.pcap.csv  stateful    utf-8  34560    27              0            9600
+                     Benign         stateless_features-benign_1.pcap.csv stateless    utf-8 132499    15              9              32
+                     Benign         stateless_features-benign_2.pcap.csv stateless    utf-8  88574    15              8              41
+
+=== ROW TOTALS BY GROUP AND KIND ===
+group                        kind     
+Attack_Light_Benign\Attacks  stateful      11295
+                             stateless     42683
+Attack_Light_Benign\Benign   stateful      22768
+                             stateless     60091
+Attack_heavy_Benign\Attacks  stateful      72028
+                             stateless    251670
+Attack_heavy_Benign\Benign   stateful      69016
+                             stateless    181694
+Benign                       stateful      86998
+                             stateless    221073
+
+=== ROW TOTALS BY KIND ===
+kind
+stateful     262105
+stateless    757211
+
+=== SCHEMA CONSISTENCY WITHIN EACH KIND ===
+[stateful] files: 18, distinct column layouts: 1
+[stateless] files: 18, distinct column layouts: 1
+
+=== COLUMNS AND DTYPES [stateful] (27 columns, first file) ===
+  'rr'                                          float64
+  'A_frequency'                                 int64
+  'NS_frequency'                                int64
+  'CNAME_frequency'                             int64
+  'SOA_frequency'                               int64
+  'NULL_frequency'                              int64
+  'PTR_frequency'                               int64
+  'HINFO_frequency'                             int64
+  'MX_frequency'                                int64
+  'TXT_frequency'                               int64
+  'AAAA_frequency'                              int64
+  'SRV_frequency'                               int64
+  'OPT_frequency'                               int64
+  'rr_type'                                     str
+  'rr_count'                                    int64
+  'rr_name_entropy'                             float64
+  'rr_name_length'                              int64
+  'distinct_ns'                                 int64
+  'distinct_ip'                                 str
+  'unique_country'                              str
+  'unique_asn'                                  str
+  'distinct_domains'                            str
+  'reverse_dns'                                 str
+  'a_records'                                   int64
+  'unique_ttl'                                  str
+  'ttl_mean'                                    float64
+  'ttl_variance'                                float64
+
+=== FIRST 3 ROWS [stateful] (transposed) ===
+                         0         1                      2
+rr                     0.0       0.0                    0.0
+A_frequency              0         0                      0
+NS_frequency             0         0                      0
+CNAME_frequency          0         0                      0
+SOA_frequency            0         0                      0
+NULL_frequency           0         0                      0
+PTR_frequency            2         0                      7
+HINFO_frequency          0         0                      0
+MX_frequency             0         0                      0
+TXT_frequency            0         0                      0
+AAAA_frequency           0         0                      0
+SRV_frequency            0         0                      0
+OPT_frequency            0         0                      0
+rr_type            {'PTR'}     set()                {'PTR'}
+rr_count                 0         0                      0
+rr_name_entropy   3.146084  2.689019               3.102731
+rr_name_length          25        15                     24
+distinct_ns              0         0                      0
+distinct_ip          set()     set()                  set()
+unique_country       set()     set()                  set()
+unique_asn           set()     set()                  set()
+distinct_domains        {}        {}                     {}
+reverse_dns        unknown   unknown                unknown
+a_records                0         0                      0
+unique_ttl          [1, 1]       [1]  [1, 1, 1, 1, 1, 1, 1]
+ttl_mean               1.0       1.0                    1.0
+ttl_variance           0.0       0.0                    0.0
+
+=== COLUMNS AND DTYPES [stateless] (15 columns, first file) ===
+  'timestamp'                                   str
+  'FQDN_count'                                  int64
+  'subdomain_length'                            int64
+  'upper'                                       int64
+  'lower'                                       int64
+  'numeric'                                     int64
+  'entropy'                                     float64
+  'special'                                     int64
+  'labels'                                      int64
+  'labels_max'                                  int64
+  'labels_average'                              float64
+  'longest_word'                                str
+  'sld'                                         str
+  'len'                                         int64
+  'subdomain'                                   int64
+
+=== FIRST 3 ROWS [stateless] (transposed) ===
+                                           0                           1                           2
+timestamp         2020-11-22 14:52:31.248351  2020-11-22 14:52:31.658668  2020-11-22 14:52:31.898872
+FQDN_count                                25                          25                          15
+subdomain_length                           8                           8                           0
+upper                                      0                           0                          11
+lower                                     10                          10                           0
+numeric                                    9                           9                           3
+entropy                             2.556642                    2.556642                       3.625
+special                                    6                           6                           1
+labels                                     6                           6                           1
+labels_max                                 7                           7                          15
+labels_average                      3.333333                    3.333333                        15.0
+longest_word                               2                           2                           C
+sld                                      192                         192             DESKTOP-3JF04TC
+len                                       12                          12                          16
+subdomain                                  1                           1                           0
+
+=== LOW-CARDINALITY COLUMNS (<= 10 unique values in any file) ===
+These are label CANDIDATES only; nothing is assumed.
+[stateful]
+  'rr': ['0.0', '1.0', '12.0', '2.0', '2.5', '3.0', '4.0', '5.0', '6.0', '7.0', '8.0']
+  'A_frequency': ['0', '1', '12', '2', '3', '4', '5', '6', '7', '8']
+  'NS_frequency': ['0']
+  'CNAME_frequency': ['0']
+  'SOA_frequency': ['0']
+  'NULL_frequency': ['0']
+  'HINFO_frequency': ['0']
+  'MX_frequency': ['0']
+  'TXT_frequency': ['0', '1']
+  'AAAA_frequency': ['0', '2']
+  'SRV_frequency': ['0']
+  'OPT_frequency': ['0']
+  'rr_type': ['set()', "{'A'}", "{'AAAA', 'A'}", "{'PTR'}", "{'TXT'}", '{None}']
+  'rr_count': ['0', '1', '2', '3', '4', '5', '6']
+  'distinct_ns': ['0', '1', '2', '3']
+  'distinct_ip': ['set()']
+  'unique_country': ['set()', "{'US'}"]
+  'unique_asn': ['set()', "{'AS15169'}", "{'AS3598'}"]
+  'distinct_domains': ["{'131.107.255.255': {'dns.msftncsi.com'}}", "{'172.217.164.227': {'ssl.gstatic.com'}}", "{'172.217.164.238': {'play.google.com'}}", "{'172.217.164.238': {'redirector.gvt1.com'}}", '{}']
+  'reverse_dns': ['dns.msftncsi.com', 'unknown', 'yyz12s05-in-f14.1e100.net', 'yyz12s05-in-f3.1e100.net']
+  'a_records': ['0']
+  'ttl_mean': ['1.0', '125.0', '126.0', '128.0', '255.0', '64.0']
+  'ttl_variance': ['0.0', '1003.1020408163265', '5.0', '5.76', '5.760000000000002', '6.75', '8.0', '8.639999999999999', '8.64', '8.75', '8.816326530612244', '9.0']
+  'rr_name_length': ['15', '16', '21', '24', '25', '26', '27', '28', '32', '6']
+[stateless]
+  'upper': ['0', '11', '17', '2', '32', '8']
+  'numeric': ['0', '1', '10', '11', '12', '2', '3', '4', '6', '7', '8', '9']
+  'special': ['0', '1', '2', '3', '4', '5', '6', '7', '8']
+  'labels': ['1', '2', '3', '4', '5', '6', '7']
+  'subdomain': ['0', '1']
+  'labels_max': ['10', '12', '13', '15', '2', '32', '5', '6', '7', '9']
+  'FQDN_count': ['15', '16', '21', '24', '25', '26', '27', '28', '32', '6']
+  'subdomain_length': ['0', '10', '11', '15', '7', '8', '9']
+  'lower': ['0', '10', '11', '12', '21', '23', '27', '30', '6']
+  'longest_word': ['2', '4', '9', 'A', 'C', 'L', 'N', 'local', 'microsoft', 'tap', 'windows']
+  'sld': ['172', '192', '224', '239', 'DESKTOP-3JF04TC', 'EJFDEBFEEBFACACACACACACACACACAAA', 'FHEPFCELEHFCEPFFFACACACACACACABL', 'FHEPFCELEHFCEPFFFACACACACACACABN', 'isatap', 'local']
+  'len': ['11', '12', '13', '14', '15', '16', '21', '33', '7']
