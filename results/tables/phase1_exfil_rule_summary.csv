@@ -1,0 +1,19 @@
+file,snaplen,queries,truncated,exfil_init,exfil_chunk,exfil_total,trunc_not_exfil,max_chunk_idx,other_q_inside_exfil_window,other_q_outside_exfil_window,exfil_first_utc,exfil_last_utc,group
+Attack_heavy_Benign\Attacks\heavy_audio.pcap,96,38171,38068,1,38067,38068,0,38066,96,7,2020-11-22 14:52:34,2020-11-22 20:17:17,attack
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap,96,30672,30568,1,30567,30568,0,30566,64,40,2020-11-22 20:46:04,2020-11-23 01:07:15,attack
+Attack_heavy_Benign\Attacks\heavy_exe.pcap,96,40657,40539,1,40538,40539,0,40533,116,2,2020-11-24 23:18:37,2020-11-25 04:58:46,attack
+Attack_heavy_Benign\Attacks\heavy_image.pcap,96,42081,41987,1,41986,41987,0,41985,94,0,2020-11-23 18:27:01,2020-11-24 00:23:50,attack
+Attack_heavy_Benign\Attacks\heavy_text.pcap,96,27142,26908,1,26906,26907,1,26905,82,153,2020-11-24 00:28:10,2020-11-24 04:15:02,attack
+Attack_heavy_Benign\Attacks\heavy_video.pcap,96,44924,44780,1,44779,44780,0,44778,144,0,2020-11-24 17:00:52,2020-11-24 23:16:26,attack
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap,96,23127,8,0,0,0,8,-1,0,23127,,,benign
+Attack_heavy_Benign\Benign\benign_heavy_2.pcap,96,18187,5,0,0,0,5,-1,0,18187,,,benign
+Attack_heavy_Benign\Benign\benign_heavy_3.pcap,96,25235,2,0,0,0,2,-1,0,25235,,,benign
+Attack_Light_Benign\Attacks\light_audio.pcap,96,4322,4292,4,4288,4292,0,1731,8,22,2020-11-21 19:13:34,2020-11-21 19:50:25,attack
+Attack_Light_Benign\Attacks\light_compressed.pcap,96,10085,10065,4,10061,10065,0,4875,19,1,2020-11-21 22:09:11,2020-11-21 23:35:39,attack
+Attack_Light_Benign\Attacks\light_exe.pcap,96,6572,6557,4,6554,6558,0,5539,14,0,2020-11-21 23:52:17,2020-11-22 00:48:37,attack
+Attack_Light_Benign\Attacks\light_image.pcap,96,489,489,3,486,489,0,195,0,0,2020-11-22 01:46:23,2020-11-22 01:50:34,attack
+Attack_Light_Benign\Attacks\light_text.pcap,96,2497,2489,3,2486,2489,0,2263,3,5,2020-11-22 02:21:42,2020-11-22 02:43:03,attack
+Attack_Light_Benign\Attacks\light_video.pcap,96,4835,4826,4,4822,4826,0,1934,8,1,2020-11-22 02:56:06,2020-11-22 03:37:33,attack
+Attack_Light_Benign\Benign\benign.pcap,96,22105,8,0,0,0,8,-1,0,22105,,,benign
+benign_1.pcap,96,50605,7,0,0,0,7,-1,0,50605,,,benign
+benign_2.pcap,96,33435,14,0,0,0,14,-1,0,33435,,,benign

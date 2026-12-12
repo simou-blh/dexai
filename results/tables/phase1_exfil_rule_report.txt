@@ -1,0 +1,97 @@
+=== RULE MATCHES PER FILE ===
+                                             file  snaplen  queries  truncated  exfil_init  exfil_chunk  exfil_total  trunc_not_exfil  max_chunk_idx
+     Attack_heavy_Benign\Attacks\heavy_audio.pcap       96    38171      38068           1        38067        38068                0          38066
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap       96    30672      30568           1        30567        30568                0          30566
+       Attack_heavy_Benign\Attacks\heavy_exe.pcap       96    40657      40539           1        40538        40539                0          40533
+     Attack_heavy_Benign\Attacks\heavy_image.pcap       96    42081      41987           1        41986        41987                0          41985
+      Attack_heavy_Benign\Attacks\heavy_text.pcap       96    27142      26908           1        26906        26907                1          26905
+     Attack_heavy_Benign\Attacks\heavy_video.pcap       96    44924      44780           1        44779        44780                0          44778
+   Attack_heavy_Benign\Benign\benign_heavy_1.pcap       96    23127          8           0            0            0                8             -1
+   Attack_heavy_Benign\Benign\benign_heavy_2.pcap       96    18187          5           0            0            0                5             -1
+   Attack_heavy_Benign\Benign\benign_heavy_3.pcap       96    25235          2           0            0            0                2             -1
+     Attack_Light_Benign\Attacks\light_audio.pcap       96     4322       4292           4         4288         4292                0           1731
+Attack_Light_Benign\Attacks\light_compressed.pcap       96    10085      10065           4        10061        10065                0           4875
+       Attack_Light_Benign\Attacks\light_exe.pcap       96     6572       6557           4         6554         6558                0           5539
+     Attack_Light_Benign\Attacks\light_image.pcap       96      489        489           3          486          489                0            195
+      Attack_Light_Benign\Attacks\light_text.pcap       96     2497       2489           3         2486         2489                0           2263
+     Attack_Light_Benign\Attacks\light_video.pcap       96     4835       4826           4         4822         4826                0           1934
+           Attack_Light_Benign\Benign\benign.pcap       96    22105          8           0            0            0                8             -1
+                                    benign_1.pcap       96    50605          7           0            0            0                7             -1
+                                    benign_2.pcap       96    33435         14           0            0            0               14             -1
+
+=== TOTALS BY GROUP ===
+        queries  truncated  exfil_total  trunc_not_exfil
+group                                                   
+attack   252447     251568       251568                1
+benign   172694         44            0               44
+
+=== EXFIL WINDOW (UTC) AND OTHER QUERIES INSIDE/OUTSIDE IT ===
+                                             file     exfil_first_utc      exfil_last_utc  other_q_inside_exfil_window  other_q_outside_exfil_window
+     Attack_heavy_Benign\Attacks\heavy_audio.pcap 2020-11-22 14:52:34 2020-11-22 20:17:17                           96                             7
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap 2020-11-22 20:46:04 2020-11-23 01:07:15                           64                            40
+       Attack_heavy_Benign\Attacks\heavy_exe.pcap 2020-11-24 23:18:37 2020-11-25 04:58:46                          116                             2
+     Attack_heavy_Benign\Attacks\heavy_image.pcap 2020-11-23 18:27:01 2020-11-24 00:23:50                           94                             0
+      Attack_heavy_Benign\Attacks\heavy_text.pcap 2020-11-24 00:28:10 2020-11-24 04:15:02                           82                           153
+     Attack_heavy_Benign\Attacks\heavy_video.pcap 2020-11-24 17:00:52 2020-11-24 23:16:26                          144                             0
+     Attack_Light_Benign\Attacks\light_audio.pcap 2020-11-21 19:13:34 2020-11-21 19:50:25                            8                            22
+Attack_Light_Benign\Attacks\light_compressed.pcap 2020-11-21 22:09:11 2020-11-21 23:35:39                           19                             1
+       Attack_Light_Benign\Attacks\light_exe.pcap 2020-11-21 23:52:17 2020-11-22 00:48:37                           14                             0
+     Attack_Light_Benign\Attacks\light_image.pcap 2020-11-22 01:46:23 2020-11-22 01:50:34                            0                             0
+      Attack_Light_Benign\Attacks\light_text.pcap 2020-11-22 02:21:42 2020-11-22 02:43:03                            3                             5
+     Attack_Light_Benign\Attacks\light_video.pcap 2020-11-22 02:56:06 2020-11-22 03:37:33                            8                             1
+
+=== EXAMPLES: matching names, and top truncated names NOT matching ===
+Attack_heavy_Benign\Attacks\heavy_audio.pcap
+  matching examples: ['init.KNUGC2CNMFTWQ43POVSC43LQGN6DGOBQGY3Q.<truncated>', '0.J4HgHlgzQH6j0ZYg822fnjet1rH6nhslzKFceUM.<truncated>']
+  truncated but not matching: []
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap
+  matching examples: ['init.MFXHSZDFONVV6NROGAXDCLJRL5QW2ZBWGQXG.<truncated>', '0.J4HgHlgzQH6j0cdz8205JE3ztAHWnl1q4KFVeUM.<truncated>']
+  truncated but not matching: []
+Attack_heavy_Benign\Attacks\heavy_exe.pcap
+  matching examples: ['init.OB4XI2DPNYWTGLRZFYYC2YLNMQ3DILTFPBSX.<truncated>', '0.J4HgHlgzQH6j0Vds_W09Yi35OMExn9OPAqBaeUM.<truncated>']
+  truncated but not matching: []
+Attack_heavy_Benign\Attacks\heavy_image.pcap
+  matching examples: ['init.IRJUGXZRGY2TALSKKBDXYOBQGA4DC.base64.<truncated>', '0.J4HgHlgzQH6j0WZF8m3DQx3jGodWnpcKYKFAeUM.<truncated>']
+  truncated but not matching: []
+Attack_heavy_Benign\Attacks\heavy_text.pcap
+  matching examples: ['init.INLF6U3BNVQW4ZLIJVQWQZDBOZUWMYLSFZSG.<truncated>', '0.J4HgHlgzQH6j0YOV8m1hdnpvv_LdntvL6KFVeUM.<truncated>']
+  truncated but not matching: [('storecatalogrevocation.st', 1)]
+Attack_heavy_Benign\Attacks\heavy_video.pcap
+  matching examples: ['init.I5ZGCZDJMVXHIRDFONRWK3TUFZWXAND4G4ZT.<truncated>', '0.J4HgHlgzQH6j0R9e_W2n2Cm8jrEknqXxbaFfeUM.<truncated>']
+  truncated but not matching: []
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap
+  matching examples: []
+  truncated but not matching: [('the-platinum-room-for-get', 2), ('xn--eckndk9byd9ajc65a9f18', 2), ('btph43q9uy4pc3aa63rhmzfrc', 1)]
+Attack_heavy_Benign\Benign\benign_heavy_2.pcap
+  matching examples: []
+  truncated but not matching: [('educacaoetransformacaoofi', 1), ('us-central1-corona-aaa3e.', 1), ('dovbohray-quote-rome-tota', 1)]
+Attack_heavy_Benign\Benign\benign_heavy_3.pcap
+  matching examples: []
+  truncated but not matching: [('pibu-silicone-cleansing-m', 1), ('kh957llpqk92qmwff66h10v40', 1)]
+Attack_Light_Benign\Attacks\light_audio.pcap
+  matching examples: ['init.MF2WI2LPL4ZDAMJYFUYDCLJRGBPTCMJNGU2C.<truncated>', '0.J4HgHlgzQH6j0bdP8G0TvVurqBiZnrqUrqFReUM.<truncated>']
+  truncated but not matching: []
+Attack_Light_Benign\Attacks\light_compressed.pcap
+  matching examples: ['init.INXWIZKWGIXHIYLSFZTXU7BTGQZQ.base64..<truncated>', '0.J4HgHlgzQH6j0SNn8G0GwNZnIVSYnjbHr6FBeUM.<truncated>']
+  truncated but not matching: []
+Attack_Light_Benign\Attacks\light_exe.pcap
+  matching examples: ['init.IV4HI4TBMN2F6UTVNRSXGXZUL5WGC6LFOJPX.<truncated>', '0.J4HgHlgzQH6j0Y5o8G1X7MaM8Y2YnuZqrqFteUM.<truncated>']
+  truncated but not matching: []
+Attack_Light_Benign\Attacks\light_image.pcap
+  matching examples: ['init.MJZGC2LOFVZGKZ3JN5XHGLLBOJSWC4ZOM5UW.<truncated>', '0.J4HgHlgzQH6j0c2b8G0GAs7etuKYni9yr6FbeUM.<truncated>']
+  truncated but not matching: []
+Attack_Light_Benign\Attacks\light_text.pcap
+  matching examples: ['init.GA4TCMBUGE3DCLTQMRTHYMRSGY2A.base64..<truncated>', '0.J4HgHlgzQH6j0bOE8G3DO3o2JWadnkViqaFAeUM.<truncated>']
+  truncated but not matching: []
+Attack_Light_Benign\Attacks\light_video.pcap
+  matching examples: ['init.MJUXEZBOMZWHM7BRHEZTK.base64.cicrese.<truncated>', '0.J4HgHlgzQH6j0QWB8G1Qt72nB0-cnnVWp6FEeUM.<truncated>']
+  truncated but not matching: []
+Attack_Light_Benign\Benign\benign.pcap
+  matching examples: []
+  truncated but not matching: [('the-platinum-room-for-get', 2), ('xn--eckndk9byd9ajc65a9f18', 2), ('btph43q9uy4pc3aa63rhmzfrc', 1)]
+benign_1.pcap
+  matching examples: []
+  truncated but not matching: [('insearchoftheworldsmostbe', 2), ('compare-school-performanc', 1), ('www.compare-school-perfor', 1)]
+benign_2.pcap
+  matching examples: []
+  truncated but not matching: [('xn--80adxhks.xn--80aalwcl', 2), ('flairpackaging-5a0123489e', 2), ('gweb-gc-gather-production', 2)]
