@@ -1,0 +1,100 @@
+=== MANUAL DECODE OF PORT-53 UDP PACKETS (independent of dpkt) ===
+qr0=queries, qr1=responses, dpkt_fail=packets dpkt could not parse
+                                             file    p53   qr0   qr1  manual_none  dpkt_fail  attacker_q
+     Attack_heavy_Benign\Attacks\heavy_audio.pcap  76342 38171 38171            0      76241           0
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap  61344 30672 30672            0      61243           0
+       Attack_heavy_Benign\Attacks\heavy_exe.pcap  81309 40657 40652            0      81193           0
+     Attack_heavy_Benign\Attacks\heavy_image.pcap  84162 42081 42081            0      84071           0
+      Attack_heavy_Benign\Attacks\heavy_text.pcap  54280 27142 27138            0      54050           0
+     Attack_heavy_Benign\Attacks\heavy_video.pcap  89778 44924 44854            0      89640           0
+   Attack_heavy_Benign\Benign\benign_heavy_1.pcap  46246 23127 23119            0       7983           0
+   Attack_heavy_Benign\Benign\benign_heavy_2.pcap  36361 18187 18174            0       7096           0
+   Attack_heavy_Benign\Benign\benign_heavy_3.pcap  50455 25235 25220            0       8572           0
+     Attack_Light_Benign\Attacks\light_audio.pcap   8644  4322  4322            0       8615           0
+Attack_Light_Benign\Attacks\light_compressed.pcap  20170 10085 10085            0      20149           0
+       Attack_Light_Benign\Attacks\light_exe.pcap  13144  6572  6572            0      13131           1
+     Attack_Light_Benign\Attacks\light_image.pcap    978   489   489            0        978           0
+      Attack_Light_Benign\Attacks\light_text.pcap   4994  2497  2497            0       4986           0
+     Attack_Light_Benign\Attacks\light_video.pcap   9670  4835  4835            0       9662           0
+           Attack_Light_Benign\Benign\benign.pcap  44207 22105 22102            0       7606           0
+                                    benign_1.pcap 100740 50605 50135            0      25268           0
+                                    benign_2.pcap  66850 33435 33415            0      12196           0
+
+=== LENGTHS (p50/p99/max) AND QUERY TYPES ===
+                                             file qname_len_p50/p99/max fail_payload_p50/p99/max ok_payload_p50/p99/max                        top_qtypes
+     Attack_heavy_Benign\Attacks\heavy_audio.pcap              53/53/53                 54/54/54               41/54/54          {'None': 38073, 'A': 98}
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap              53/53/53                 54/54/54               44/52/54         {'None': 30572, 'A': 100}
+       Attack_heavy_Benign\Attacks\heavy_exe.pcap              53/53/53                 54/54/54               47/54/54         {'None': 40545, 'A': 112}
+     Attack_heavy_Benign\Attacks\heavy_image.pcap              53/53/53                 54/54/54               41/52/54          {'None': 41991, 'A': 90}
+      Attack_heavy_Benign\Attacks\heavy_text.pcap              53/53/53                 54/54/54               41/53/54         {'None': 26919, 'A': 223}
+     Attack_heavy_Benign\Attacks\heavy_video.pcap              53/53/53                 54/54/54               41/53/54         {'None': 44788, 'A': 136}
+   Attack_heavy_Benign\Benign\benign_heavy_1.pcap              14/29/53                 54/54/54               37/54/54          {'A': 23112, 'None': 15}
+   Attack_heavy_Benign\Benign\benign_heavy_2.pcap              14/28/53                 54/54/54               36/54/54          {'A': 18175, 'None': 12}
+   Attack_heavy_Benign\Benign\benign_heavy_3.pcap              14/28/53                 54/54/54               37/54/54           {'A': 25226, 'None': 9}
+     Attack_Light_Benign\Attacks\light_audio.pcap              53/53/53                 54/54/54               47/52/52           {'None': 4294, 'A': 28}
+Attack_Light_Benign\Attacks\light_compressed.pcap              53/53/53                 54/54/54               47/53/54          {'None': 10066, 'A': 19}
+       Attack_Light_Benign\Attacks\light_exe.pcap              53/53/53                 54/54/54               47/52/52 {'None': 6558, 'A': 13, 'TXT': 1}
+     Attack_Light_Benign\Attacks\light_image.pcap              53/53/53                 54/54/54                                            {'None': 489}
+      Attack_Light_Benign\Attacks\light_text.pcap              53/53/53                 54/54/54               47/51/52            {'None': 2489, 'A': 8}
+     Attack_Light_Benign\Attacks\light_video.pcap              53/53/53                 54/54/54               47/51/52            {'None': 4827, 'A': 8}
+           Attack_Light_Benign\Benign\benign.pcap              14/29/53                 54/54/54               37/54/54          {'A': 22092, 'None': 13}
+                                    benign_1.pcap              13/26/53                 54/54/54               34/54/54           {'A': 50597, 'None': 8}
+                                    benign_2.pcap              14/29/53                 54/54/54               36/54/54          {'A': 33417, 'None': 18}
+
+=== WHY dpkt FAILED (top 3 per file) ===
+Attack_heavy_Benign\Attacks\heavy_audio.pcap: {'NeedData: ': 76151, "UnpackError: invalid DNS: b'\\xd7\\xf9\\x81\\x80\\x00\\x01\\": 2, 'UnpackError: invalid DNS: b\'"$\\x81\\x80\\x00\\x01\\x00\\x0': 2}
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap: {'NeedData: ': 61153, "UnpackError: invalid DNS: b'fr\\x81\\x80\\x00\\x01\\x00\\x0": 2, "UnpackError: invalid DNS: b'\\xa1\\x02\\x81\\x80\\x00\\x01\\": 1}
+Attack_heavy_Benign\Attacks\heavy_exe.pcap: {'NeedData: ': 81099, "UnpackError: invalid DNS: b'\\xf2\\xe2\\x81\\x80\\x00\\x01\\": 2, "UnpackError: invalid DNS: b'\\xc9Z\\x81\\x80\\x00\\x01\\x00": 2}
+Attack_heavy_Benign\Attacks\heavy_image.pcap: {'NeedData: ': 83988, "UnpackError: invalid DNS: b'\\xe7\\x96\\x81\\x80\\x00\\x01\\": 1, "UnpackError: invalid DNS: b'\\xcfs\\x81\\x80\\x00\\x01\\x00": 1}
+Attack_heavy_Benign\Attacks\heavy_text.pcap: {'NeedData: ': 53855, "UnpackError: invalid DNS: b'\\x15\\xfa\\x81\\x80\\x00\\x01\\": 2, "UnpackError: invalid DNS: b'\\x7f\\xdd\\x81\\x80\\x00\\x01\\": 2}
+Attack_heavy_Benign\Attacks\heavy_video.pcap: {'NeedData: ': 89585, "UnpackError: invalid DNS: b'\\xfeo\\x81\\x80\\x00\\x01\\x00": 2, "UnpackError: invalid DNS: b'&o\\x81\\x80\\x00\\x01\\x00\\x0": 2}
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap: {'NeedData: ': 3250, "UnpackError: invalid DNS: b'\\\\x\\x81\\x80\\x00\\x01\\x00\\x": 6, "UnpackError: invalid DNS: b'=\\xa8\\x81\\x80\\x00\\x01\\x00": 4}
+Attack_heavy_Benign\Benign\benign_heavy_2.pcap: {'NeedData: ': 2441, "UnpackError: invalid DNS: b'\\xad\\xbc\\x81\\x80\\x00\\x01\\": 4, "UnpackError: invalid DNS: b'P^\\x81\\x80\\x00\\x01\\x00\\x0": 4}
+Attack_heavy_Benign\Benign\benign_heavy_3.pcap: {'NeedData: ': 3121, "UnpackError: invalid DNS: b'\\xce\\x82\\x81\\x80\\x00\\x01\\": 4, "UnpackError: invalid DNS: b'\\xc1L\\x81\\x80\\x00\\x01\\x00": 4}
+Attack_Light_Benign\Attacks\light_audio.pcap: {'NeedData: ': 8590, "UnpackError: invalid DNS: b'\\x1f1\\x81\\x80\\x00\\x01\\x00": 1, "UnpackError: invalid DNS: b'\\x00u\\x01\\x00\\x00\\x01\\x00": 1}
+Attack_Light_Benign\Attacks\light_compressed.pcap: {'NeedData: ': 20136, "UnpackError: invalid DNS: b'\\xdb\\xee\\x81\\x80\\x00\\x01\\": 1, "UnpackError: invalid DNS: b'\\xbd|\\x81\\x80\\x00\\x01\\x00": 1}
+Attack_Light_Benign\Attacks\light_exe.pcap: {'NeedData: ': 13117, "UnpackError: invalid DNS: b'\\xeb\\x14\\x81\\x80\\x00\\x01\\": 2, "UnpackError: invalid DNS: b'Qy\\x81\\x80\\x00\\x01\\x00\\x0": 1}
+Attack_Light_Benign\Attacks\light_image.pcap: {'NeedData: ': 978}
+Attack_Light_Benign\Attacks\light_text.pcap: {'NeedData: ': 4979, "UnpackError: invalid DNS: b'\\xe1\\xde\\x81\\x80\\x00\\x01\\": 1, "UnpackError: invalid DNS: b'=\\x14\\x81\\x80\\x00\\x01\\x00": 1}
+Attack_Light_Benign\Attacks\light_video.pcap: {'NeedData: ': 9653, "UnpackError: invalid DNS: b'3\\x92\\x81\\x80\\x00\\x01\\x00": 1, "UnpackError: invalid DNS: b'\\x01|\\x81\\x80\\x00\\x01\\x00": 1}
+Attack_Light_Benign\Benign\benign.pcap: {'NeedData: ': 3094, "UnpackError: invalid DNS: b'\\xf2J\\x81\\x80\\x00\\x01\\x00": 4, "UnpackError: invalid DNS: b'\\x13\\xf8\\x81\\x80\\x00\\x01\\": 4}
+benign_1.pcap: {'NeedData: ': 10649, "UnpackError: invalid DNS: b'\\x1d\\x17\\x81\\x80\\x00\\x01\\": 6, "UnpackError: invalid DNS: b'p\\xca\\x81\\x80\\x00\\x01\\x00": 5}
+benign_2.pcap: {'NeedData: ': 4851, "UnpackError: invalid DNS: b'\\xb8\\x81\\x81\\x80\\x00\\x01\\": 5, "UnpackError: invalid DNS: b'Jd\\x81\\x80\\x00\\x01\\x00\\x0": 4}
+
+=== SAMPLE FAILING PACKETS ===
+Attack_heavy_Benign\Attacks\heavy_audio.pcap
+  sport=55925 dport=53 len=54 qr=0 name='init.KNUGC2CNMFTWQ43POVSC43LQGN6DGOBQGY3Q.<truncated>'
+  hex48: f45f0100000100000000000004696e6974244b4e55474332434e4d465457513433504f56534334334c51474e3644474f
+Attack_heavy_Benign\Attacks\heavy_audio.pcap
+  sport=53 dport=55925 len=54 qr=1 name='init.KNUGC2CNMFTWQ43POVSC43LQGN6DGOBQGY3Q.<truncated>'
+  hex48: f45f8580000100010000000004696e6974244b4e55474332434e4d465457513433504f56534334334c51474e3644474f
+Attack_heavy_Benign\Attacks\heavy_audio.pcap
+  sport=49871 dport=53 len=54 qr=0 name='0.J4HgHlgzQH6j0ZYg822fnjet1rH6nhslzKFceUM.<truncated>'
+  hex48: 68510100000100000000000001303f4a344867486c677a5148366a305a5967383232666e6a6574317248366e68736c7a
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap
+  sport=53 dport=63290 len=54 qr=1 name='e2n.de'
+  hex48: 0351818000010003000000000365326e0264650000010001c00c000100010000003b0004341d4522c00c000100010000
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap
+  sport=53 dport=63290 len=54 qr=1 name='e2n.de'
+  hex48: 0351818000010003000000000365326e0264650000010001c00c000100010000003b0004341ce24ec00c000100010000
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap
+  sport=53 dport=53493 len=54 qr=1 name='gastro.e2n.de'
+  hex48: 33d6818000010003000000000667617374726f0365326e0264650000010001c00c000100010000003b0004365d9ea7c0
+Attack_Light_Benign\Attacks\light_exe.pcap
+  sport=51476 dport=53 len=54 qr=0 name='init.IV4HI4TBMN2F6UTVNRSXGXZUL5WGC6LFOJPX.<truncated>'
+  hex48: ac890100000100000000000004696e69743a49563448493454424d4e3246365554564e52535847585a554c3557474336
+Attack_Light_Benign\Attacks\light_exe.pcap
+  sport=53 dport=51476 len=54 qr=1 name='init.IV4HI4TBMN2F6UTVNRSXGXZUL5WGC6LFOJPX.<truncated>'
+  hex48: ac898580000100010000000004696e69743a49563448493454424d4e3246365554564e52535847585a554c3557474336
+Attack_Light_Benign\Attacks\light_exe.pcap
+  sport=50267 dport=53 len=54 qr=0 name='0.J4HgHlgzQH6j0Y5o8G1X7MaM8Y2YnuZqrqFteUM.<truncated>'
+  hex48: 9afc0100000100000000000001303f4a344867486c677a5148366a3059356f38473158374d614d385932596e755a7172
+Attack_Light_Benign\Attacks\light_image.pcap
+  sport=58356 dport=53 len=54 qr=0 name='init.MJZGC2LOFVZGKZ3JN5XHGLLBOJSWC4ZOM5UW.<truncated>'
+  hex48: e3520100000100000000000004696e69742c4d4a5a4743324c4f46565a474b5a334a4e355848474c4c424f4a53574334
+Attack_Light_Benign\Attacks\light_image.pcap
+  sport=53 dport=58356 len=54 qr=1 name='init.MJZGC2LOFVZGKZ3JN5XHGLLBOJSWC4ZOM5UW.<truncated>'
+  hex48: e3528580000100010000000004696e69742c4d4a5a4743324c4f46565a474b5a334a4e355848474c4c424f4a53574334
+Attack_Light_Benign\Attacks\light_image.pcap
+  sport=64125 dport=53 len=54 qr=0 name='0.J4HgHlgzQH6j0c2b8G0GAs7etuKYni9yr6FbeUM.<truncated>'
+  hex48: 366b0100000100000000000001303f4a344867486c677a5148366a30633262384730474173376574754b596e69397972
