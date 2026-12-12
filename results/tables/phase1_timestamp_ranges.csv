@@ -1,0 +1,19 @@
+class_group,source_group,source_file,min,max,count
+benign,Attack_Light_Benign\Benign,stateless_features-light_benign.pcap.csv,2020-11-21 14:18:54.998708,2020-11-21 18:09:50.207729,60091
+benign,Attack_heavy_Benign\Benign,stateless_features-benign_heavy_1.pcap.csv,2020-11-22 10:52:54.331014,2020-11-22 14:43:21.379766,61567
+benign,Attack_heavy_Benign\Benign,stateless_features-benign_heavy_2.pcap.csv,2020-11-23 15:06:33.824493,2020-11-23 18:21:35.199219,49115
+benign,Attack_heavy_Benign\Benign,stateless_features-benign_heavy_3.pcap.csv,2020-11-24 12:07:10.981991,2020-11-24 16:53:20.489270,71012
+benign,Benign,stateless_features-benign_1.pcap.csv,2020-11-20 13:58:38.988039,2020-11-20 23:21:53.911649,132499
+benign,Benign,stateless_features-benign_2.pcap.csv,2020-11-20 23:25:08.168242,2020-11-21 04:57:38.977982,88574
+heavy attack,Attack_heavy_Benign\Attacks,stateless_features-heavy_audio.pcap.csv,2020-11-22 14:52:31.248351,2020-11-22 20:43:30.969597,35794
+heavy attack,Attack_heavy_Benign\Attacks,stateless_features-heavy_compressed.pcap.csv,2020-11-22 20:45:17.503530,2020-11-23 02:37:25.777984,35746
+heavy attack,Attack_heavy_Benign\Attacks,stateless_features-heavy_exe.pcap.csv,2020-11-24 23:18:25.442015,2020-11-25 04:58:50.745807,34629
+heavy attack,Attack_heavy_Benign\Attacks,stateless_features-heavy_image.pcap.csv,2020-11-23 18:26:25.912239,2020-11-24 00:23:55.035306,36386
+heavy attack,Attack_heavy_Benign\Attacks,stateless_features-heavy_text.pcap.csv,2020-11-24 00:28:00.575730,2020-11-24 12:05:39.806971,71102
+heavy attack,Attack_heavy_Benign\Attacks,stateless_features-heavy_video.pcap.csv,2020-11-24 17:00:44.878565,2020-11-24 23:16:26.353886,38012
+light attack,Attack_Light_Benign\Attacks,stateless_features-light_audio.pcap.csv,2020-11-21 19:13:27.034607,2020-11-21 22:06:53.068591,17618
+light attack,Attack_Light_Benign\Attacks,stateless_features-light_compressed.pcap.csv,2020-11-21 22:09:06.308662,2020-11-21 23:49:54.893073,10241
+light attack,Attack_Light_Benign\Attacks,stateless_features-light_exe.pcap.csv,2020-11-21 23:51:53.869238,2020-11-22 00:55:04.984251,6450
+light attack,Attack_Light_Benign\Attacks,stateless_features-light_image.pcap.csv,2020-11-22 01:46:18.018254,2020-11-22 01:51:27.493885,524
+light attack,Attack_Light_Benign\Attacks,stateless_features-light_text.pcap.csv,2020-11-22 02:21:39.564157,2020-11-22 02:55:53.162062,3479
+light attack,Attack_Light_Benign\Attacks,stateless_features-light_video.pcap.csv,2020-11-22 02:56:01.040597,2020-11-22 03:38:33.985499,4371
