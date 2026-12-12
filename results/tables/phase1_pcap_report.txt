@@ -1,0 +1,147 @@
+=== COUNTS ===
+                                             file    MB format  packets  dns_udp  dns_tcp_pkts  queries  responses  attacker_queries  errors
+     Attack_heavy_Benign\Attacks\heavy_audio.pcap 23.35   pcap   215488    76342             0       98          3                 0   76241
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap 21.54   pcap   199029    61344             0      100          1                 0   61243
+       Attack_heavy_Benign\Attacks\heavy_exe.pcap 20.59   pcap   187151    81309             0      112          4                 0   81193
+     Attack_heavy_Benign\Attacks\heavy_image.pcap 24.31   pcap   223820    84162             0       90          1                 0   84071
+      Attack_heavy_Benign\Attacks\heavy_text.pcap 35.21   pcap   327682    54280             0      223          7                 0   54050
+     Attack_heavy_Benign\Attacks\heavy_video.pcap 22.65   pcap   205881    89778             0      136          2                 0   89640
+   Attack_heavy_Benign\Benign\benign_heavy_1.pcap 12.29   pcap   117281    46246             0    23102      15161                 0    7983
+   Attack_heavy_Benign\Benign\benign_heavy_2.pcap 13.10   pcap   125070    36361             0    18173      11092                 0    7096
+   Attack_heavy_Benign\Benign\benign_heavy_3.pcap 14.69   pcap   139700    50455             0    25222      16661                 0    8572
+     Attack_Light_Benign\Attacks\light_audio.pcap  6.86   pcap    62964     8644             0       28          1                 0    8615
+Attack_Light_Benign\Attacks\light_compressed.pcap  5.67   pcap    51650    20170             0       19          2                 0   20149
+       Attack_Light_Benign\Attacks\light_exe.pcap  3.62   pcap    32917    13144             0       13          0                 1   13131
+     Attack_Light_Benign\Attacks\light_image.pcap  0.28   pcap     2517      978             0        0          0                 0     978
+      Attack_Light_Benign\Attacks\light_text.pcap  1.71   pcap    15577     4994             0        8          0                 0    4986
+     Attack_Light_Benign\Attacks\light_video.pcap  2.53   pcap    23040     9670             0        8          0                 0    9662
+           Attack_Light_Benign\Benign\benign.pcap 12.22   pcap   116419    44207             0    22083      14518                 0    7606
+                                      benign.pcap 12.22   pcap   116419    44207             0    22083      14518                 0    7606
+                                    benign_1.pcap 28.96   pcap   275855   100740             0    50594      24878                 0   25268
+                                    benign_2.pcap 21.22   pcap   201425    66850             0    33406      21248                 0   12196
+
+=== QUERY NAME LENGTH (chars) ===
+                                             file  qlen_p50  qlen_p99  qlen_max  qlen_ge60
+     Attack_heavy_Benign\Attacks\heavy_audio.pcap      23.0      34.0      34.0        0.0
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap      26.0      34.0      34.0        0.0
+       Attack_heavy_Benign\Attacks\heavy_exe.pcap      29.0      35.0      36.0        0.0
+     Attack_heavy_Benign\Attacks\heavy_image.pcap      23.0      34.0      34.0        0.0
+      Attack_heavy_Benign\Attacks\heavy_text.pcap      23.0      34.0      36.0        0.0
+     Attack_heavy_Benign\Attacks\heavy_video.pcap      23.0      34.0      34.0        0.0
+   Attack_heavy_Benign\Benign\benign_heavy_1.pcap      14.0      29.0      36.0        0.0
+   Attack_heavy_Benign\Benign\benign_heavy_2.pcap      14.0      28.0      36.0        0.0
+   Attack_heavy_Benign\Benign\benign_heavy_3.pcap      14.0      28.0      35.0        0.0
+     Attack_Light_Benign\Attacks\light_audio.pcap      29.0      34.0      34.0        0.0
+Attack_Light_Benign\Attacks\light_compressed.pcap      29.0      34.0      34.0        0.0
+       Attack_Light_Benign\Attacks\light_exe.pcap      29.0      34.0      34.0        0.0
+     Attack_Light_Benign\Attacks\light_image.pcap       NaN       NaN       NaN        NaN
+      Attack_Light_Benign\Attacks\light_text.pcap      29.0      33.0      34.0        0.0
+     Attack_Light_Benign\Attacks\light_video.pcap      29.0      33.0      34.0        0.0
+           Attack_Light_Benign\Benign\benign.pcap      14.0      28.0      36.0        0.0
+                                      benign.pcap      14.0      28.0      36.0        0.0
+                                    benign_1.pcap      13.0      26.0      36.0        0.0
+                                    benign_2.pcap      14.0      28.0      36.0        0.0
+
+=== TIME SPAN (UTC) ===
+                                             file           first_utc            last_utc  attacker_first_utc   attacker_last_utc
+     Attack_heavy_Benign\Attacks\heavy_audio.pcap 2020-11-22 14:52:31 2020-11-22 20:43:31                                        
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap 2020-11-22 20:45:17 2020-11-23 02:37:27                                        
+       Attack_heavy_Benign\Attacks\heavy_exe.pcap 2020-11-24 23:18:25 2020-11-25 04:58:50                                        
+     Attack_heavy_Benign\Attacks\heavy_image.pcap 2020-11-23 18:26:25 2020-11-24 00:23:55                                        
+      Attack_heavy_Benign\Attacks\heavy_text.pcap 2020-11-24 00:28:00 2020-11-24 12:05:41                                        
+     Attack_heavy_Benign\Attacks\heavy_video.pcap 2020-11-24 17:00:44 2020-11-24 23:16:26                                        
+   Attack_heavy_Benign\Benign\benign_heavy_1.pcap 2020-11-22 10:52:54 2020-11-22 14:43:21                                        
+   Attack_heavy_Benign\Benign\benign_heavy_2.pcap 2020-11-23 15:06:33 2020-11-23 18:21:36                                        
+   Attack_heavy_Benign\Benign\benign_heavy_3.pcap 2020-11-24 12:07:10 2020-11-24 16:53:20                                        
+     Attack_Light_Benign\Attacks\light_audio.pcap 2020-11-21 19:13:27 2020-11-21 22:06:53                                        
+Attack_Light_Benign\Attacks\light_compressed.pcap 2020-11-21 22:09:06 2020-11-21 23:49:54                                        
+       Attack_Light_Benign\Attacks\light_exe.pcap 2020-11-21 23:51:53 2020-11-22 00:55:04 2020-11-21 23:58:34 2020-11-21 23:58:34
+     Attack_Light_Benign\Attacks\light_image.pcap 2020-11-22 01:46:17 2020-11-22 01:51:27                                        
+      Attack_Light_Benign\Attacks\light_text.pcap 2020-11-22 02:21:39 2020-11-22 02:55:53                                        
+     Attack_Light_Benign\Attacks\light_video.pcap 2020-11-22 02:56:00 2020-11-22 03:38:34                                        
+           Attack_Light_Benign\Benign\benign.pcap 2020-11-21 14:18:54 2020-11-21 18:09:50                                        
+                                      benign.pcap 2020-11-21 14:18:54 2020-11-21 18:09:50                                        
+                                    benign_1.pcap 2020-11-20 13:58:38 2020-11-20 23:21:54                                        
+                                    benign_2.pcap 2020-11-20 23:25:08 2020-11-21 04:57:38                                        
+
+=== DUPLICATE FILES (same SHA-256 prefix) ===
+['Attack_Light_Benign\\Benign\\benign.pcap', 'benign.pcap']
+
+=== PER-FILE DETAILS ===
+Attack_heavy_Benign\Attacks\heavy_audio.pcap
+  qtypes: {'A': 98}
+  udp dst ports: {5355: 96463, 53: 38171, 443: 13058, 5353: 6175, 1900: 3647}
+  top name suffixes: {'microsoft.com': 45, 'dns.google': 35, 'windowsupdate.com': 8, 'live.com': 3, 'sfx.ms': 2}
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap
+  qtypes: {'A': 100}
+  udp dst ports: {5355: 96459, 53: 30672, 443: 11998, 5353: 6398, 1900: 3618}
+  top name suffixes: {'microsoft.com': 50, 'dns.google': 30, 'windowsupdate.com': 10, 'bing.com': 2, 'live.com': 2}
+Attack_heavy_Benign\Attacks\heavy_exe.pcap
+  qtypes: {'A': 112}
+  udp dst ports: {5355: 93436, 53: 40657, 5353: 6248, 1900: 2897, 138: 1220}
+  top name suffixes: {'microsoft.com': 82, 'windowsupdate.com': 12, 'bing.com': 4, 'live.com': 3, 'googleapis.com': 2}
+Attack_heavy_Benign\Attacks\heavy_image.pcap
+  qtypes: {'A': 90}
+  udp dst ports: {5355: 98224, 53: 42081, 443: 12143, 5353: 6647, 1900: 3692}
+  top name suffixes: {'microsoft.com': 43, 'dns.google': 32, 'windowsupdate.com': 8, 'live.com': 2, 'bing.com': 2}
+Attack_heavy_Benign\Attacks\heavy_text.pcap
+  qtypes: {'A': 223}
+  udp dst ports: {5355: 191700, 53: 27142, 443: 23754, 5353: 12532, 1900: 7347}
+  top name suffixes: {'microsoft.com': 104, 'dns.google': 68, 'windowsupdate.com': 23, 'live.com': 5, 'google.com': 5}
+Attack_heavy_Benign\Attacks\heavy_video.pcap
+  qtypes: {'A': 136}
+  udp dst ports: {5355: 102453, 53: 44924, 5353: 7050, 1900: 3072, 138: 1346}
+  top name suffixes: {'microsoft.com': 60, 'googleapis.com': 22, 'windows.com': 17, 'windowsupdate.com': 15, 'msftncsi.com': 10}
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap
+  qtypes: {'A': 23102}
+  udp dst ports: {5355: 63077, 53: 23127, 5353: 3935, 1900: 1901, 138: 807}
+  top name suffixes: {'co.jp': 635, 'co.uk': 210, 'com.au': 142, 'ne.jp': 72, 'or.jp': 61}
+Attack_heavy_Benign\Benign\benign_heavy_2.pcap
+  qtypes: {'A': 18173}
+  udp dst ports: {5355: 53842, 53: 18187, 443: 17921, 5353: 3391, 1900: 2042}
+  top name suffixes: {'co.uk': 346, 'co.kr': 322, 'com.au': 101, 'com.tr': 94, 'co.za': 64}
+Attack_heavy_Benign\Benign\benign_heavy_3.pcap
+  qtypes: {'A': 25222}
+  udp dst ports: {5355: 78889, 53: 25235, 5353: 5234, 1900: 2388, 138: 1016}
+  top name suffixes: {'com.au': 187, 'co.uk': 105, 'com.tw': 102, 'com.ar': 101, 'com.tr': 99}
+Attack_Light_Benign\Attacks\light_audio.pcap
+  qtypes: {'A': 28}
+  udp dst ports: {5355: 47662, 53: 4322, 5353: 3191, 1900: 1439, 138: 1030}
+  top name suffixes: {'microsoft.com': 21, 'digicert.com': 2, 'windowsupdate.com': 2, 'live.com': 1, 'bing.com': 1}
+Attack_Light_Benign\Attacks\light_compressed.pcap
+  qtypes: {'A': 19}
+  udp dst ports: {5355: 27541, 53: 10085, 5353: 1883, 1900: 844, 138: 607}
+  top name suffixes: {'microsoft.com': 12, 'windowsupdate.com': 2, 'bing.com': 1, 'msftncsi.com': 1, 'googleapis.com': 1}
+Attack_Light_Benign\Attacks\light_exe.pcap
+  qtypes: {'A': 12, 'TXT': 1}
+  udp dst ports: {5355: 17367, 53: 6572, 5353: 1141, 1900: 529, 138: 365}
+  top name suffixes: {'microsoft.com': 9, 'office.com': 2, 'cicresearch.ca': 1, 'windowsupdate.com': 1}
+  attacker query examples: ['643.ZML0E5PhhKMP-4g.cicresearch.ca']
+Attack_Light_Benign\Attacks\light_image.pcap
+  qtypes: {}
+  udp dst ports: {5355: 1377, 53: 489, 5353: 76, 137: 30, 138: 30}
+  top name suffixes: {}
+Attack_Light_Benign\Attacks\light_text.pcap
+  qtypes: {'A': 8}
+  udp dst ports: {5355: 9347, 53: 2497, 5353: 583, 1900: 295, 138: 155}
+  top name suffixes: {'microsoft.com': 6, 'windowsupdate.com': 1, 'wireshark.org': 1}
+Attack_Light_Benign\Attacks\light_video.pcap
+  qtypes: {'A': 8}
+  udp dst ports: {5355: 11837, 53: 4835, 5353: 716, 1900: 353, 138: 212}
+  top name suffixes: {'microsoft.com': 7, 'windowsupdate.com': 1}
+Attack_Light_Benign\Benign\benign.pcap
+  qtypes: {'A': 22083}
+  udp dst ports: {5355: 63360, 53: 22105, 5353: 4309, 1900: 1947, 138: 1170}
+  top name suffixes: {'co.jp': 627, 'co.uk': 186, 'com.au': 131, 'ne.jp': 72, 'or.jp': 63}
+benign.pcap
+  qtypes: {'A': 22083}
+  udp dst ports: {5355: 63360, 53: 22105, 5353: 4309, 1900: 1947, 138: 1170}
+  top name suffixes: {'co.jp': 627, 'co.uk': 186, 'com.au': 131, 'ne.jp': 72, 'or.jp': 63}
+benign_1.pcap
+  qtypes: {'A': 50594}
+  udp dst ports: {5355: 153943, 53: 50605, 5353: 10474, 1900: 4717, 138: 2556}
+  top name suffixes: {'com.br': 623, 'co.jp': 505, 'com.cn': 467, 'co.uk': 266, 'com.au': 248}
+benign_2.pcap
+  qtypes: {'A': 33406}
+  udp dst ports: {5355: 91419, 53: 33435, 61966: 9390, 55492: 7252, 5353: 6320}
+  top name suffixes: {'com.br': 521, 'co.jp': 440, 'co.kr': 318, 'co.uk': 284, 'com.au': 151}
