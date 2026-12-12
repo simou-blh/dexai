@@ -1,0 +1,25 @@
+source_file,rows,unique_vectors,shared_with_benign_pct,keyset
+stateless_features-heavy_audio.pcap.csv,35795,45,100.0,all stateless columns except timestamp
+stateless_features-heavy_compressed.pcap.csv,35746,54,100.0,all stateless columns except timestamp
+stateless_features-heavy_exe.pcap.csv,34629,54,100.0,all stateless columns except timestamp
+stateless_features-heavy_image.pcap.csv,36386,44,100.0,all stateless columns except timestamp
+stateless_features-heavy_text.pcap.csv,71102,68,100.0,all stateless columns except timestamp
+stateless_features-heavy_video.pcap.csv,38012,51,100.0,all stateless columns except timestamp
+stateless_features-light_audio.pcap.csv,17618,38,100.0,all stateless columns except timestamp
+stateless_features-light_compressed.pcap.csv,10241,35,100.0,all stateless columns except timestamp
+stateless_features-light_exe.pcap.csv,6450,32,99.9,all stateless columns except timestamp
+stateless_features-light_image.pcap.csv,524,19,100.0,all stateless columns except timestamp
+stateless_features-light_text.pcap.csv,3479,32,100.0,all stateless columns except timestamp
+stateless_features-light_video.pcap.csv,4371,26,100.0,all stateless columns except timestamp
+stateless_features-heavy_audio.pcap.csv,35795,45,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-heavy_compressed.pcap.csv,35746,54,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-heavy_exe.pcap.csv,34629,54,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-heavy_image.pcap.csv,36386,44,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-heavy_text.pcap.csv,71102,68,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-heavy_video.pcap.csv,38012,51,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-light_audio.pcap.csv,17618,38,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-light_compressed.pcap.csv,10241,35,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-light_exe.pcap.csv,6450,32,99.9,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-light_image.pcap.csv,524,19,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-light_text.pcap.csv,3479,32,100.0,"numeric columns only (no timestamp, sld, longest_word)"
+stateless_features-light_video.pcap.csv,4371,26,100.0,"numeric columns only (no timestamp, sld, longest_word)"

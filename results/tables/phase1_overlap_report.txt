@@ -1,0 +1,105 @@
+======================================================================
+KEY = all stateless columns except timestamp  (14 columns)
+======================================================================
+attack rows: 294353   unique attack vectors: 96
+attack rows whose vector also occurs in benign: 294300 (100.0%)
+attack-exclusive rows: 53   unique attack-exclusive vectors: 16
+benign rows: 462858   unique benign vectors: 102341
+benign rows whose vector also occurs in attack: 187104 (40.4%)
+
+per attack file:
+                                               rows  unique_vectors  shared_with_benign_pct
+source_file                                                                                
+stateless_features-heavy_audio.pcap.csv       35795              45                   100.0
+stateless_features-heavy_compressed.pcap.csv  35746              54                   100.0
+stateless_features-heavy_exe.pcap.csv         34629              54                   100.0
+stateless_features-heavy_image.pcap.csv       36386              44                   100.0
+stateless_features-heavy_text.pcap.csv        71102              68                   100.0
+stateless_features-heavy_video.pcap.csv       38012              51                   100.0
+stateless_features-light_audio.pcap.csv       17618              38                   100.0
+stateless_features-light_compressed.pcap.csv  10241              35                   100.0
+stateless_features-light_exe.pcap.csv          6450              32                    99.9
+stateless_features-light_image.pcap.csv         524              19                   100.0
+stateless_features-light_text.pcap.csv         3479              32                   100.0
+stateless_features-light_video.pcap.csv        4371              26                   100.0
+
+TOP 10 ATTACK VECTORS (by rows)
+                      attack_rows  benign_rows  FQDN_count  subdomain_length   entropy  labels  len longest_word                               sld
+_k                                                                                                                                                
+466179234766426776         106850        67718          24                 7  2.054029       6   11            4                               224
+1874825730967330164         59875        38124          27                10  2.570417       6   14            2                               192
+15300267272196832098        35257        22480          27                10  2.767195       6   14            2                               192
+9077436504545621783         32762        20962          26                 9  2.742338       6   13            2                               192
+11810157905399565267        22895        14384          25                 8  2.556642       6   12            2                               192
+13390202030216131023        11650         7414          25                 8  2.786216       6   12            2                               192
+5089721464910678783          6838         4238          32                 0  2.735132       1   33            N  FHEPFCELEHFCEPFFFACACACACACACABN
+17259174899733669086         3002         1943          15                 0  3.625000       1   16            C                   DESKTOP-3JF04TC
+8016054537001021357          2894         1845          28                11  2.205789       6   15            9                               239
+18218630502834333555         2153         1372          32                 0  2.674526       1   33            L  FHEPFCELEHFCEPFFFACACACACACACABL
+
+TOP 10 ATTACK-EXCLUSIVE VECTORS (by rows)
+                      attack_rows  benign_rows  FQDN_count  subdomain_length   entropy  labels  len longest_word                               sld
+_k                                                                                                                                                
+2687427471535061380            18            0          16                 3  2.723308       3   12          tnc                          msftncsi
+9792030917054715995            14            0          27                10  2.713274       6   14            2                               192
+5566278862300052506             3            0          36                25  3.621268       3   32         edge                            msedge
+11052305790667960257            3            0          32                 0  3.044997       1   33            M  EEEFFDELFEEPFACNDCEJECDIFGEDFFBM
+7399834962000884551             2            0          23                 6  2.114247       6   10            4                               224
+1979207809348173590             2            0          28                14  3.727256       5   24    microsoft                         microsoft
+15224964577674282078            2            0          27                13  3.511455       4   23    microsoft                         microsoft
+321394826115801862              1            0          25                16  3.290070       3   21            1                              gvt1
+4045983787147422520             1            0          25                16  3.290070       3   21            1                              gvt1
+3993570521560945097             1            0          30                16  3.615431       4   26    microsoft                         microsoft
+
+======================================================================
+KEY = numeric columns only (no timestamp, sld, longest_word)  (12 columns)
+======================================================================
+attack rows: 294353   unique attack vectors: 96
+attack rows whose vector also occurs in benign: 294319 (100.0%)
+attack-exclusive rows: 34   unique attack-exclusive vectors: 14
+benign rows: 462858   unique benign vectors: 10045
+benign rows whose vector also occurs in attack: 196189 (42.4%)
+
+per attack file:
+                                               rows  unique_vectors  shared_with_benign_pct
+source_file                                                                                
+stateless_features-heavy_audio.pcap.csv       35795              45                   100.0
+stateless_features-heavy_compressed.pcap.csv  35746              54                   100.0
+stateless_features-heavy_exe.pcap.csv         34629              54                   100.0
+stateless_features-heavy_image.pcap.csv       36386              44                   100.0
+stateless_features-heavy_text.pcap.csv        71102              68                   100.0
+stateless_features-heavy_video.pcap.csv       38012              51                   100.0
+stateless_features-light_audio.pcap.csv       17618              38                   100.0
+stateless_features-light_compressed.pcap.csv  10241              35                   100.0
+stateless_features-light_exe.pcap.csv          6450              32                    99.9
+stateless_features-light_image.pcap.csv         524              19                   100.0
+stateless_features-light_text.pcap.csv         3479              32                   100.0
+stateless_features-light_video.pcap.csv        4371              26                   100.0
+
+TOP 10 ATTACK VECTORS (by rows)
+                      attack_rows  benign_rows  FQDN_count  subdomain_length   entropy  labels  len longest_word                               sld
+_k                                                                                                                                                
+7274504753233898542        106850        67718          24                 7  2.054029       6   11            4                               224
+12633902588410201131        59875        38124          27                10  2.570417       6   14            2                               192
+220181502493154737          35257        22480          27                10  2.767195       6   14            2                               192
+16946705642574692496        32762        20962          26                 9  2.742338       6   13            2                               192
+14484357370708330300        22895        14384          25                 8  2.556642       6   12            2                               192
+4360888807436681560         11650         7414          25                 8  2.786216       6   12            2                               192
+5987288480086075204          6838         4238          32                 0  2.735132       1   33            N  FHEPFCELEHFCEPFFFACACACACACACABN
+4532501838211315073          3002         1943          15                 0  3.625000       1   16            C                   DESKTOP-3JF04TC
+7295796189009235258          2894         1845          28                11  2.205789       6   15            9                               239
+9274022534858170993          2153         1372          32                 0  2.674526       1   33            L  FHEPFCELEHFCEPFFFACACACACACACABL
+
+TOP 10 ATTACK-EXCLUSIVE VECTORS (by rows)
+                      attack_rows  benign_rows  FQDN_count  subdomain_length   entropy  labels  len longest_word                               sld
+_k                                                                                                                                                
+15916814008422031036           14            0          27                10  2.713274       6   14            2                               192
+2112871110854263680             3            0          32                 0  3.044997       1   33            M  EEEFFDELFEEPFACNDCEJECDIFGEDFFBM
+12092463556019527481            3            0          36                25  3.621268       3   32         edge                            msedge
+16362763631616325933            2            0          23                 6  2.114247       6   10            4                               224
+5344961890697675814             2            0          27                13  3.511455       4   23    microsoft                         microsoft
+5223472252000900006             2            0          28                14  3.727256       5   24    microsoft                         microsoft
+7181009544585743397             1            0          30                16  3.615431       4   26    microsoft                         microsoft
+4668681868631358379             1            0          18                 7  2.821115       3   14       office                            office
+4055442293898634904             1            0          26                12  3.210387       3   22    microsoft                         microsoft
+9104269589550602885             1            0          34                19  4.165036       4   31         cres                       cicresearch
