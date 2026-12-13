@@ -1,0 +1,28 @@
+=== ENVIRONMENT ===
+platform: Windows-11-10.0.26200-SP0
+cpu: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD  logical cores: 12  RAM: 16.4 GB
+python 3.13.18  sklearn 1.10.0  xgboost 3.4.1
+train rows=214470  features=6
+
+Feature extraction (pure Python): 8.4 ms per 1000 queries
+
+=== DETECTION MODELS (train = median of 3 fits) ===
+        model  train_s  rss_delta_mb_approx  model_kb  predict_1row_ms  predict_ms_per_1000_batch1000  predict_ms_per_1000_batch10000
+       logreg    0.118                0.831     1.280            0.262                          0.290                           0.043
+random_forest    6.771                5.382  2692.173           28.221                         37.282                           4.794
+      xgboost    0.734               -1.417   252.209            0.721                          1.250                           0.464
+
+=== CALIBRATION OVERHEAD (calibrator fit on clean val) ===
+        model   method  fit_ms  apply_ms_per_1000  calibrator_kb
+       logreg  sigmoid  16.203              0.029          0.782
+       logreg isotonic   4.524              0.015          0.667
+random_forest  sigmoid   5.225              0.032          0.782
+random_forest isotonic   1.681              0.015          0.604
+      xgboost  sigmoid   5.452              0.030          0.782
+      xgboost isotonic   2.932              0.016          0.636
+
+=== DECISION, SHAP AND END-TO-END (isotonic calibration, per 1000 queries) ===
+        model  decision_ms_per_1000  shap_ms_per_1000  pipeline_ms_per_1000  pipeline_with_shap_ms_per_1000  pipeline_queries_per_second
+       logreg                 0.067             0.016                 8.542                           8.558                   117073.399
+random_forest                 0.073          1375.824                13.299                        1389.124                    75191.984
+      xgboost                 0.073            57.267                 8.970                          66.237                   111482.596
