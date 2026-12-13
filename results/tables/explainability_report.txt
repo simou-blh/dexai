@@ -1,0 +1,57 @@
+SHAP units: log-odds (logreg, xgboost), probability (random_forest). Test-time shifts are SYNTHETIC.
+
+=== GLOBAL IMPORTANCE SHARE (mean |SHAP|, normalised), clean test sample ===
+               entropy  digit_ratio  special_ratio  unique_char_ratio  vowel_ratio  max_digit_run
+logreg           0.553        0.039          0.024              0.107        0.083          0.194
+random_forest    0.499        0.161          0.009              0.063        0.024          0.243
+xgboost          0.660        0.077          0.022              0.071        0.016          0.155
+
+=== STABILITY ACROSS TEST-TIME CONDITIONS (importance share) ===
+[logreg]
+             entropy  digit_ratio  special_ratio  unique_char_ratio  vowel_ratio  max_digit_run  spearman_vs_clean
+clean          0.553        0.039          0.024              0.107        0.083          0.194                1.0
+noise_0.5      0.557        0.038          0.021              0.117        0.085          0.181                1.0
+noise_1.0      0.565        0.035          0.020              0.125        0.085          0.170                1.0
+mimicry_0.2    0.519        0.042          0.027              0.124        0.094          0.194                1.0
+mimicry_0.3    0.508        0.043          0.029              0.130        0.097          0.193                1.0
+
+[random_forest]
+             entropy  digit_ratio  special_ratio  unique_char_ratio  vowel_ratio  max_digit_run  spearman_vs_clean
+clean          0.499        0.161          0.009              0.063        0.024          0.243              1.000
+noise_0.5      0.503        0.137          0.031              0.092        0.027          0.209              0.943
+noise_1.0      0.527        0.123          0.026              0.118        0.030          0.177              1.000
+mimicry_0.2    0.441        0.160          0.029              0.107        0.029          0.235              0.943
+mimicry_0.3    0.403        0.143          0.019              0.192        0.029          0.214              0.943
+
+[xgboost]
+             entropy  digit_ratio  special_ratio  unique_char_ratio  vowel_ratio  max_digit_run  spearman_vs_clean
+clean          0.660        0.077          0.022              0.071        0.016          0.155              1.000
+noise_0.5      0.620        0.067          0.025              0.123        0.019          0.147              0.943
+noise_1.0      0.589        0.077          0.022              0.135        0.021          0.155              0.943
+mimicry_0.2    0.509        0.106          0.031              0.237        0.019          0.098              0.771
+mimicry_0.3    0.428        0.110          0.029              0.319        0.016          0.099              0.771
+
+=== STABILITY ACROSS TRAINING SCENARIOS (xgboost, held-out test sets) ===
+                      entropy  digit_ratio  special_ratio  unique_char_ratio  vowel_ratio  max_digit_run  spearman_vs_clean
+light_to_heavy          0.689        0.060          0.041              0.065        0.036          0.109              0.943
+heavy_to_light          0.630        0.123          0.026              0.077        0.025          0.120              0.943
+leave_out_audio         0.667        0.090          0.024              0.074        0.016          0.129              1.000
+leave_out_compressed    0.660        0.074          0.017              0.086        0.017          0.146              0.943
+leave_out_exe           0.658        0.057          0.025              0.109        0.013          0.137              0.943
+leave_out_image         0.664        0.086          0.028              0.075        0.015          0.132              1.000
+leave_out_text          0.646        0.083          0.017              0.092        0.015          0.148              0.943
+leave_out_video         0.666        0.082          0.029              0.070        0.013          0.140              1.000
+benign_session_shift    0.609        0.107          0.014              0.071        0.052          0.146              0.943
+
+=== LOCAL EXPLANATIONS (xgboost, mimicry_0.2 stress; features are perturbed, query name is the original) ===
+          case                                  qname  label  p_malicious  entropy  digit_ratio  special_ratio  unique_char_ratio  vowel_ratio  max_digit_run
+ missed_attack 43626.l0ThOw2Hh0-_qB46gkWM9y8JA_u9FhtH      1        0.000   -2.253       -0.053         -2.482             -5.730       -0.132          0.111
+ caught_attack 33681.59-HLGLxNAAvUZ8XqUXOeph6KbBaryHC      1        1.000    8.410        0.697          0.091             -1.128        0.344          2.718
+benign_correct                               90oo.com      0        0.000   -9.644       -0.147         -0.100             -2.344       -0.690         -1.751
+most_uncertain 40569.xdT_ZUICeXF5du5-bTBh-Bzn7zvcqAQk      1        0.501    1.659        0.854         -1.022             -2.854        0.229          0.076
+
+=== SHAP COMPUTE TIME (clean sample) ===
+        model  n_rows  shap_seconds  shap_s_per_1000_rows
+       logreg    3000         0.001                 0.000
+random_forest    1000         1.532                 1.532
+      xgboost    3000         0.130                 0.043

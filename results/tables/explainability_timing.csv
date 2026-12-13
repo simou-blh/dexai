@@ -1,0 +1,4 @@
+model,n_rows,shap_seconds,shap_s_per_1000_rows
+logreg,3000,0.001,0.0
+random_forest,1000,1.532,1.532
+xgboost,3000,0.13,0.043

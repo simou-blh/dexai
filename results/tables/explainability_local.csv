@@ -1,0 +1,5 @@
+case,qname,label,p_malicious,entropy,digit_ratio,special_ratio,unique_char_ratio,vowel_ratio,max_digit_run
+missed_attack,43626.l0ThOw2Hh0-_qB46gkWM9y8JA_u9FhtH,1,7.680544e-05,-2.2526646,-0.052503306,-2.482142,-5.7299037,-0.13201599,0.11067819
+caught_attack,33681.59-HLGLxNAAvUZ8XqUXOeph6KbBaryHC,1,0.999995,8.409845,0.6971541,0.09130309,-1.1279778,0.34413686,2.7183568
+benign_correct,90oo.com,0,1.2264829e-06,-9.64374,-0.1473978,-0.09955334,-2.3435018,-0.6901525,-1.7514064
+most_uncertain,40569.xdT_ZUICeXF5du5-bTBh-Bzn7zvcqAQk,1,0.5014129,1.6593359,0.85444987,-1.0223441,-2.854365,0.22864267,0.07553562
