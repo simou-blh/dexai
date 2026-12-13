@@ -1,0 +1,75 @@
+[light_to_heavy] train=43776 (pos 0.66)  test=253917 (pos 0.88)
+[heavy_to_light] train=253917 (pos 0.88)  test=43776 (pos 0.66)
+[leave_out_audio] train=188997 (pos 0.66)  test=63537 (pos 0.67)
+[leave_out_compressed] train=190075 (pos 0.67)  test=61810 (pos 0.66)
+[leave_out_exe] train=186112 (pos 0.66)  test=68270 (pos 0.69)
+[leave_out_image] train=188948 (pos 0.66)  test=63653 (pos 0.67)
+[leave_out_text] train=196808 (pos 0.68)  test=50573 (pos 0.58)
+[leave_out_video] train=184942 (pos 0.66)  test=70783 (pos 0.70)
+[benign_session_shift] train=186743 (pos 0.81)  test=96442 (pos 0.52)
+
+=== SHIFT METRICS (threshold 0.5) ===
+            scenario      feature_set         model  accuracy  recall     fpr      f1  roc_auc   brier     ece  fp  fn
+      light_to_heavy     full_lexical        logreg   0.99999 1.00000 0.00010 0.99999  1.00000 0.00001 0.00013   3   0
+      light_to_heavy     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00001 0.00005   0   1
+      light_to_heavy     full_lexical       xgboost   0.99999 0.99999 0.00000 1.00000  1.00000 0.00001 0.00003   0   2
+      light_to_heavy case_insensitive        logreg   0.99997 1.00000 0.00026 0.99998  0.99996 0.00004 0.00016   8   0
+      light_to_heavy case_insensitive random_forest   0.99995 0.99999 0.00029 0.99997  1.00000 0.00006 0.00030   9   3
+      light_to_heavy case_insensitive       xgboost   0.99998 1.00000 0.00013 0.99999  1.00000 0.00002 0.00013   4   0
+      heavy_to_light     full_lexical        logreg   0.99973 1.00000 0.00080 0.99979  1.00000 0.00019 0.00030  12   0
+      heavy_to_light     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00002 0.00009   0   0
+      heavy_to_light     full_lexical       xgboost   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00001   0   0
+      heavy_to_light case_insensitive        logreg   0.99947 1.00000 0.00153 0.99960  0.99982 0.00043 0.00057  23   0
+      heavy_to_light case_insensitive random_forest   0.99945 0.99979 0.00120 0.99958  0.99976 0.00049 0.00029  18   6
+      heavy_to_light case_insensitive       xgboost   0.99945 0.99969 0.00100 0.99958  0.99985 0.00046 0.00036  15   9
+     leave_out_audio     full_lexical        logreg   0.99995 1.00000 0.00014 0.99996  1.00000 0.00002 0.00018   3   0
+     leave_out_audio     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00002   0   0
+     leave_out_audio     full_lexical       xgboost   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00001   0   0
+     leave_out_audio case_insensitive        logreg   0.99981 1.00000 0.00057 0.99986  0.99997 0.00017 0.00013  12   0
+     leave_out_audio case_insensitive random_forest   0.99983 1.00000 0.00052 0.99987  0.99998 0.00014 0.00011  11   0
+     leave_out_audio case_insensitive       xgboost   0.99991 1.00000 0.00028 0.99993  0.99998 0.00010 0.00010   6   0
+leave_out_compressed     full_lexical        logreg   0.99995 1.00000 0.00014 0.99996  1.00000 0.00002 0.00020   3   0
+leave_out_compressed     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00003   0   0
+leave_out_compressed     full_lexical       xgboost   0.99998 0.99998 0.00000 0.99999  0.99999 0.00002 0.00001   0   1
+leave_out_compressed case_insensitive        logreg   0.99981 1.00000 0.00057 0.99985  0.99996 0.00018 0.00016  12   0
+leave_out_compressed case_insensitive random_forest   0.99982 1.00000 0.00052 0.99986  0.99998 0.00014 0.00013  11   0
+leave_out_compressed case_insensitive       xgboost   0.99989 1.00000 0.00033 0.99991  0.99997 0.00011 0.00009   7   0
+       leave_out_exe     full_lexical        logreg   0.99996 1.00000 0.00014 0.99997  1.00000 0.00002 0.00018   3   0
+       leave_out_exe     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00002   0   0
+       leave_out_exe     full_lexical       xgboost   0.99997 0.99996 0.00000 0.99998  0.99998 0.00003 0.00002   0   2
+       leave_out_exe case_insensitive        logreg   0.99982 1.00000 0.00057 0.99987  0.99997 0.00016 0.00011  12   0
+       leave_out_exe case_insensitive random_forest   0.99985 1.00000 0.00047 0.99989  1.00000 0.00013 0.00010  10   0
+       leave_out_exe case_insensitive       xgboost   0.99990 0.99998 0.00028 0.99993  0.99998 0.00011 0.00010   6   1
+     leave_out_image     full_lexical        logreg   0.99995 1.00000 0.00014 0.99996  1.00000 0.00002 0.00017   3   0
+     leave_out_image     full_lexical random_forest   0.99998 0.99998 0.00000 0.99999  1.00000 0.00001 0.00003   0   1
+     leave_out_image     full_lexical       xgboost   0.99998 0.99998 0.00000 0.99999  0.99999 0.00002 0.00001   0   1
+     leave_out_image case_insensitive        logreg   0.99981 1.00000 0.00057 0.99986  0.99997 0.00017 0.00008  12   0
+     leave_out_image case_insensitive random_forest   0.99981 0.99998 0.00052 0.99986  0.99998 0.00014 0.00015  11   1
+     leave_out_image case_insensitive       xgboost   0.99986 1.00000 0.00042 0.99989  0.99999 0.00012 0.00012   9   0
+      leave_out_text     full_lexical        logreg   0.99994 1.00000 0.00014 0.99995  1.00000 0.00003 0.00018   3   0
+      leave_out_text     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00002   0   0
+      leave_out_text     full_lexical       xgboost   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00001   0   0
+      leave_out_text case_insensitive        logreg   0.99976 1.00000 0.00057 0.99980  0.99996 0.00021 0.00013  12   0
+      leave_out_text case_insensitive random_forest   0.99980 1.00000 0.00047 0.99983  0.99998 0.00017 0.00015  10   0
+      leave_out_text case_insensitive       xgboost   0.99984 0.99993 0.00028 0.99986  0.99997 0.00014 0.00012   6   2
+     leave_out_video     full_lexical        logreg   0.99996 1.00000 0.00014 0.99997  1.00000 0.00002 0.00017   3   0
+     leave_out_video     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00002   0   0
+     leave_out_video     full_lexical       xgboost   1.00000 1.00000 0.00000 1.00000  1.00000 0.00000 0.00001   0   0
+     leave_out_video case_insensitive        logreg   0.99983 1.00000 0.00057 0.99988  0.99997 0.00014 0.00012  12   0
+     leave_out_video case_insensitive random_forest   0.99984 1.00000 0.00052 0.99989  0.99998 0.00012 0.00012  11   0
+     leave_out_video case_insensitive       xgboost   0.99992 1.00000 0.00028 0.99994  0.99998 0.00009 0.00008   6   0
+benign_session_shift     full_lexical        logreg   0.99988 1.00000 0.00026 0.99988  1.00000 0.00007 0.00015  12   0
+benign_session_shift     full_lexical random_forest   1.00000 1.00000 0.00000 1.00000  1.00000 0.00001 0.00005   0   0
+benign_session_shift     full_lexical       xgboost   0.99999 0.99998 0.00000 0.99999  0.99999 0.00001 0.00001   0   1
+benign_session_shift case_insensitive        logreg   0.99964 1.00000 0.00076 0.99965  0.99997 0.00031 0.00013  35   0
+benign_session_shift case_insensitive random_forest   0.99966 1.00000 0.00072 0.99967  0.99998 0.00025 0.00015  33   0
+benign_session_shift case_insensitive       xgboost   0.99978 1.00000 0.00046 0.99979  0.99997 0.00020 0.00019  21   0
+
+=== WORST CASE PER MODEL x FEATURE SET (lowest f1) ===
+     feature_set         model        scenario      f1  recall     fpr     ece
+case_insensitive        logreg  heavy_to_light 0.99960 1.00000 0.00153 0.00057
+case_insensitive random_forest  heavy_to_light 0.99958 0.99979 0.00120 0.00029
+case_insensitive       xgboost  heavy_to_light 0.99958 0.99969 0.00100 0.00036
+    full_lexical        logreg  heavy_to_light 0.99979 1.00000 0.00080 0.00030
+    full_lexical random_forest leave_out_image 0.99999 0.99998 0.00000 0.00003
+    full_lexical       xgboost   leave_out_exe 0.99998 0.99996 0.00000 0.00002
