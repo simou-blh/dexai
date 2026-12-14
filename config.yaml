@@ -6,7 +6,7 @@ project:
   name: "DEXAI"
   full_title: "Confidence-Aware and Explainable Artificial Intelligence for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts"
   version: "2.0"
-  status: "Initialized - awaiting Phase 1 (dataset inspection and validation)"
+  status: "Experiments, dashboard and report draft complete"
 
 paths:
   raw_dir: "data/raw"
