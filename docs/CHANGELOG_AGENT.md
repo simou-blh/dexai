@@ -16,3 +16,15 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - The report also lists each session's start time and duration, needed for the time windows of step 2.
 - New `tests/test_events_table.py` (5 tests) for the label rule and the schema.
 - IP addresses are grouping keys only, never model features.
+
+## Step 2: aggregation and alerts (2026-12-18)
+- `src/experiments/export_artifacts.py`: fitting moved into `fit_artifacts(cfg, models, df)` so the alert layer uses the same detector, calibrators and policy-B thresholds as the dashboard. `main()` behaves as before.
+- New `src/response/aggregation.py`. Detector: Logistic Regression. Reason, from existing tables: on UFU it keeps recall 0.9995 +/- 0.0003 (Random Forest 0.7080, XGBoost 0.7146) and 0.9818 without the literal "dnscat." text (RF 0.0295, XGBoost 0.1140) (`cross_dataset_seeds_report.txt`); under synthetic mimicry 0.2 its recall is 0.9985 against 0.7312 for XGBoost, and it met the 0.5% target in 5 of 5 seeds against 0 of 5 for XGBoost (`seed_stability_summary.csv`).
+- Calibration chosen on validation events: sigmoid, Brier 0.000361 against 0.000362 uncalibrated (difference 1.44e-06, negligible); tau (policy B) 0.51 (`alerts_report.txt`).
+- Split by session: validation = 6 light-day attack sessions + `benign` + `benign_1`; test = 6 heavy-day attack sessions + `benign_heavy_1/2/3` + `benign_2`.
+- Grid (validation only): window 10/30/60/120/300 s, N 1/2/3/5/10/20/50, p 0.05 to 0.9. Rule: zero false-alert windows, then fewest missed sessions, then smallest mean delay. Chosen for both groupings: W = 10 s, N = 5, p = 0.9. Best with the default 60 s window: N = 20, p = 0.9, mean validation delay 37.2 s.
+- Test results (`alerts_summary.csv`, `alerts_sessions.csv`): 6 of 6 attack sessions detected for both groupings, mean delay 6.6 s (max 9.3 s), 0 false-alert windows in 18.4 benign hours (src_dst) and 17.2 benign hours (src_only).
+- Leakage check: 60% of events have a name that is in the training split. Event-level decisions are almost the same for seen and unseen names (test malicious rate on rule_label 0: 0.0005 seen, 0.0007 unseen; rule_label 1: 1.0 both) (`alerts_events.csv`). Windowed on unseen names only, mean delay rises to 11.2 s and 94% of attack windows alert.
+- The script and the report state that this is a demonstration: one client, the destination IP separates the classes, names cut to 41 visible characters (not 53, which was an old error).
+- The window timeline is written to `data/processed/alerts_windows.parquet` (git-ignored, about 1 MB) because the CSV was 7.6 MB.
+- New `tests/test_aggregation.py` (7 tests on synthetic events).

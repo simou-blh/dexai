@@ -1,0 +1,80 @@
+DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features.
+
+events: 425,141   validation sessions: 8   test sessions: 10
+=== CALIBRATION CHOICE (validation events only) ===
+calibration  tau_B  brier_validation_events  review_rate_validation_events
+       none   0.50                 0.000362                            0.0
+    sigmoid   0.51                 0.000361                            0.0
+chosen: sigmoid (lower Brier on validation events; difference 1.44e-06)
+
+detector: logreg, calibration: sigmoid, tau (policy B): 0.51
+events whose name is in the training split: 0.6006 (rule_label 1: 0.6000, rule_label 0: 0.6015)
+
+=== EVENT DECISIONS BY SPLIT, SUBSET AND RULE LABEL ===
+     split        subset  rule_label  events  malicious  review  benign  malicious_rate  review_rate  benign_rate
+validation           all           0   72791         39       0   72752          0.0005          0.0       0.9995
+validation           all           1   28719      28719       0       0          1.0000          0.0       0.0000
+validation seen_in_train           0   43679         21       0   43658          0.0005          0.0       0.9995
+validation seen_in_train           1   17124      17124       0       0          1.0000          0.0       0.0000
+validation        unseen           0   29112         18       0   29094          0.0006          0.0       0.9994
+validation        unseen           1   11595      11595       0       0          1.0000          0.0       0.0000
+      test           all           0  100782         57       0  100725          0.0006          0.0       0.9994
+      test           all           1  222849     222849       0       0          1.0000          0.0       0.0000
+      test seen_in_train           0   60719         30       0   60689          0.0005          0.0       0.9995
+      test seen_in_train           1  133814     133814       0       0          1.0000          0.0       0.0000
+      test        unseen           0   40063         27       0   40036          0.0007          0.0       0.9993
+      test        unseen           1   89035      89035       0       0          1.0000          0.0       0.0000
+
+=== src_dst: chosen on validation W=10s N=5 p=0.9 ===
+    best with the default W=60s: N=20 p=0.9 mean delay 37.2s, missed 0
+=== src_only: chosen on validation W=10s N=5 p=0.9 ===
+    best with the default W=60s: N=20 p=0.9 mean delay 37.2s, missed 0
+
+=== SUMMARY (validation = tuning, test = evaluated once) ===
+grouping      split        subset  window  n_min  share_min  attack_sessions  missed_sessions  delay_mean_s  delay_max_s  alert_windows_per_attack_session  attack_windows_alerted_share  benign_hours  false_alert_windows  false_alerts_per_benign_hour
+ src_dst validation           all      10      5        0.9                6                0         5.563        8.375                           247.500                         1.000        12.217                    0                         0.000
+ src_dst       test           all      10      5        0.9                6                0         6.629        9.338                          1886.000                         1.000        18.356                    0                         0.000
+ src_dst       test seen_in_train      10      5        0.9                6                0         8.126       12.883                          1884.833                         0.999        17.950                    1                         0.056
+ src_dst       test        unseen      10      5        0.9                6                0        11.201       22.878                          1777.833                         0.943        17.017                    0                         0.000
+src_only validation           all      10      5        0.9                6                0         7.229       13.042                           247.000                         0.998        12.103                    0                         0.000
+src_only       test           all      10      5        0.9                6                0         6.629        9.338                          1881.000                         0.997        17.233                    0                         0.000
+src_only       test seen_in_train      10      5        0.9                6                0         9.792       15.377                          1870.333                         0.992        17.094                    1                         0.058
+src_only       test        unseen      10      5        0.9                6                0        11.201       22.878                          1765.833                         0.936        16.708                    0                         0.000
+
+=== PER ATTACK SESSION ===
+grouping      split          session  detected  delay_s  alert_windows  attack_windows  alerted_attack_windows
+ src_dst validation      light_audio      True      5.8            222             222                     222
+ src_dst validation light_compressed      True      8.4            519             519                     519
+ src_dst validation        light_exe      True      2.2            339             339                     339
+ src_dst validation      light_image      True      6.1             26              26                      26
+ src_dst validation       light_text      True      7.9            129             129                     129
+ src_dst validation      light_video      True      3.0            250             250                     250
+ src_dst       test      heavy_audio      True      5.4           1949            1949                    1949
+ src_dst       test heavy_compressed      True      5.9           1568            1568                    1568
+ src_dst       test        heavy_exe      True      2.9           2042            2042                    2042
+ src_dst       test      heavy_image      True      8.4           2141            2142                    2141
+ src_dst       test       heavy_text      True      9.3           1362            1362                    1362
+ src_dst       test      heavy_video      True      7.9           2254            2254                    2254
+src_only validation      light_audio      True      5.8            222             222                     222
+src_only validation light_compressed      True      8.4            518             519                     518
+src_only validation        light_exe      True      2.2            338             339                     338
+src_only validation      light_image      True      6.1             26              26                      26
+src_only validation       light_text      True      7.9            129             129                     129
+src_only validation      light_video      True     13.0            249             250                     249
+src_only       test      heavy_audio      True      5.4           1948            1949                    1948
+src_only       test heavy_compressed      True      5.9           1568            1568                    1568
+src_only       test        heavy_exe      True      2.9           2037            2042                    2037
+src_only       test      heavy_image      True      8.4           2140            2142                    2140
+src_only       test       heavy_text      True      9.3           1358            1362                    1358
+src_only       test      heavy_video      True      7.9           2235            2254                    2235
+
+Notes:
+- Validation and test are disjoint sessions, but the detector was trained on a random
+  60% of unique names drawn from ALL sessions, so many test names were seen in training;
+  the seen_in_train / unseen rows show how much this matters.
+- In the seen/unseen rows each subset is windowed on its own, so window counts differ.
+- alert_windows counts every alerted window; consecutive alert windows are merged
+  into incidents by src.response.planner.
+- The detection delay includes waiting for the window to close, so it cannot be
+  smaller than the time left in the first attack window.
+- DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features.
