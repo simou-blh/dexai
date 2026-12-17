@@ -1,0 +1,151 @@
+CIC -> UFU, 5 seeds. Mean and sample standard deviation.
+                                        recall_mean  recall_std
+view      model         calibration                            
+matched   logreg        none                 0.9995      0.0003
+                        isotonic_shift       1.0000      0.0000
+no_prefix logreg        none                 0.9818      0.0092
+                        isotonic_shift       0.9987      0.0008
+matched   random_forest none                 0.7080      0.0309
+                        isotonic_shift       1.0000      0.0000
+no_prefix random_forest none                 0.0295      0.0134
+                        isotonic_shift       0.9986      0.0022
+matched   xgboost       none                 0.7146      0.1001
+                        isotonic_shift       0.9859      0.0049
+no_prefix xgboost       none                 0.1140      0.0517
+                        isotonic_shift       0.9483      0.0125
+
+                                        fpr_mean  fpr_std
+view      model         calibration                      
+matched   logreg        none              0.0166   0.0044
+                        isotonic_shift    0.1804   0.0494
+no_prefix logreg        none              0.0166   0.0044
+                        isotonic_shift    0.1804   0.0494
+matched   random_forest none              0.0273   0.0014
+                        isotonic_shift    0.1498   0.0156
+no_prefix random_forest none              0.0273   0.0014
+                        isotonic_shift    0.1498   0.0156
+matched   xgboost       none              0.0391   0.0103
+                        isotonic_shift    0.5211   0.0771
+no_prefix xgboost       none              0.0391   0.0103
+                        isotonic_shift    0.5211   0.0771
+
+                                        roc_auc_mean  roc_auc_std
+view      model         calibration                              
+matched   logreg        none                  0.9996       0.0001
+                        isotonic_shift        0.9996       0.0001
+no_prefix logreg        none                  0.9977       0.0007
+                        isotonic_shift        0.9976       0.0006
+matched   random_forest none                  0.9805       0.0011
+                        isotonic_shift        0.9801       0.0011
+no_prefix random_forest none                  0.9463       0.0079
+                        isotonic_shift        0.9450       0.0075
+matched   xgboost       none                  0.9525       0.0161
+                        isotonic_shift        0.9478       0.0160
+no_prefix xgboost       none                  0.8275       0.0624
+                        isotonic_shift        0.8165       0.0639
+
+                                        brier_mean  brier_std
+view      model         calibration                          
+matched   logreg        none                0.0105     0.0034
+                        isotonic_shift      0.0765     0.0196
+no_prefix logreg        none                0.0149     0.0026
+                        isotonic_shift      0.0770     0.0194
+matched   random_forest none                0.0699     0.0056
+                        isotonic_shift      0.0787     0.0043
+no_prefix random_forest none                0.1618     0.0085
+                        isotonic_shift      0.0837     0.0060
+matched   xgboost       none                0.0863     0.0259
+                        isotonic_shift      0.3236     0.0340
+no_prefix xgboost       none                0.2571     0.0495
+                        isotonic_shift      0.3311     0.0324
+
+                                        ece_mean  ece_std
+view      model         calibration                      
+matched   logreg        none              0.0162   0.0061
+                        isotonic_shift    0.0922   0.0306
+no_prefix logreg        none              0.0189   0.0065
+                        isotonic_shift    0.0914   0.0307
+matched   random_forest none              0.0491   0.0114
+                        isotonic_shift    0.0767   0.0094
+no_prefix random_forest none              0.2041   0.0100
+                        isotonic_shift    0.0626   0.0194
+matched   xgboost       none              0.0771   0.0193
+                        isotonic_shift    0.3491   0.0350
+no_prefix xgboost       none              0.2708   0.0386
+                        isotonic_shift    0.3476   0.0276
+
+                                        tau_mean  tau_std
+view      model         calibration                      
+matched   logreg        none               0.516   0.0358
+                        isotonic_shift     0.500   0.0000
+no_prefix logreg        none               0.516   0.0358
+                        isotonic_shift     0.500   0.0000
+matched   random_forest none               0.960   0.0071
+                        isotonic_shift     0.838   0.0295
+no_prefix random_forest none               0.960   0.0071
+                        isotonic_shift     0.838   0.0295
+matched   xgboost       none               0.999   0.0000
+                        isotonic_shift     0.886   0.0559
+no_prefix xgboost       none               0.999   0.0000
+                        isotonic_shift     0.886   0.0559
+
+                                        exfil_missed_mean  exfil_missed_std
+view      model         calibration                                        
+matched   logreg        none                       0.0004            0.0002
+                        isotonic_shift             0.0000            0.0000
+no_prefix logreg        none                       0.0170            0.0078
+                        isotonic_shift             0.0013            0.0008
+matched   random_forest none                       0.0000            0.0000
+                        isotonic_shift             0.0000            0.0000
+no_prefix random_forest none                       0.0000            0.0000
+                        isotonic_shift             0.0000            0.0000
+matched   xgboost       none                       0.0402            0.0128
+                        isotonic_shift             0.0001            0.0003
+no_prefix xgboost       none                       0.1625            0.0584
+                        isotonic_shift             0.0006            0.0010
+
+                                        exfil_review_mean  exfil_review_std
+view      model         calibration                                        
+matched   logreg        none                       0.0001            0.0003
+                        isotonic_shift             0.0000            0.0000
+no_prefix logreg        none                       0.0027            0.0061
+                        isotonic_shift             0.0000            0.0000
+matched   random_forest none                       0.9598            0.0365
+                        isotonic_shift             0.0327            0.0218
+no_prefix random_forest none                       1.0000            0.0000
+                        isotonic_shift             0.2834            0.2482
+matched   xgboost       none                       0.9046            0.0391
+                        isotonic_shift             0.0257            0.0153
+no_prefix xgboost       none                       0.8371            0.0587
+                        isotonic_shift             0.0919            0.0650
+
+                                        benign_review_mean  benign_review_std
+view      model         calibration                                          
+matched   logreg        none                        0.0011             0.0024
+                        isotonic_shift              0.0000             0.0000
+no_prefix logreg        none                        0.0011             0.0024
+                        isotonic_shift              0.0000             0.0000
+matched   random_forest none                        0.1948             0.0152
+                        isotonic_shift              0.1871             0.0526
+no_prefix random_forest none                        0.1948             0.0152
+                        isotonic_shift              0.1871             0.0526
+matched   xgboost       none                        0.3634             0.0460
+                        isotonic_shift              0.2747             0.1200
+no_prefix xgboost       none                        0.3634             0.0460
+                        isotonic_shift              0.2747             0.1200
+
+recall range
+                                           min     max
+view      model         calibration                   
+matched   logreg        none            0.9992  0.9999
+                        isotonic_shift  1.0000  1.0000
+no_prefix logreg        none            0.9716  0.9923
+                        isotonic_shift  0.9978  0.9997
+matched   random_forest none            0.6791  0.7417
+                        isotonic_shift  1.0000  1.0000
+no_prefix random_forest none            0.0075  0.0431
+                        isotonic_shift  0.9950  1.0000
+matched   xgboost       none            0.6034  0.8327
+                        isotonic_shift  0.9822  0.9912
+no_prefix xgboost       none            0.0570  0.1664
+                        isotonic_shift  0.9381  0.9636
