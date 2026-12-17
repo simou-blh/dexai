@@ -276,8 +276,8 @@ A Streamlit interface for inspecting results and analyzing DNS observations. **T
 
 ```powershell
 # 1. Clone
-git clone https://github.com/simou-blh/dexai.git
-cd dexai
+git clone https://github.com/simou-blh/dexai-dns-exfiltration-detection.git
+cd dexai-dns-exfiltration-detection
 
 # 2. Virtual environment
 python -m venv .venv

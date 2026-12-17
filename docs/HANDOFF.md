@@ -6,7 +6,7 @@ Read this file first. It summarises everything done from project creation to 202
 - Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
 - User: Windows 10/11, PowerShell, VS Code, Git. Project root: `D:\projects\algerian president award\DEXAI` (path contains spaces; always quote paths).
 - Python 3.13.18 (Astral/uv build) in `.venv`. Python 3.14 is installed but NOT used (dependency wheels risk). Activate with `.\.venv\Scripts\Activate.ps1`.
-- Remote: https://github.com/simou-blh/dexai.git (branch `main`). A GitHub-created LICENSE was merged in. GitHub now reports that the repository moved to https://github.com/simou-blh/dexai-dns-exfiltration-detection.git; pushes to the old URL still work through the redirect, and the local remote URL was not changed.
+- Remote: https://github.com/simou-blh/dexai-dns-exfiltration-detection.git (branch `main`). The repository was renamed from `dexai` on GitHub; the local remote was updated on 2026-12-18 with `git remote set-url origin https://github.com/simou-blh/dexai-dns-exfiltration-detection.git`. A GitHub-created LICENSE was merged in.
 - The user replies in Algerian Darija; ask/answer to them in Darija written in ARABIC letters. Code, docs and reports stay in English.
 
 ## 2. How the user wants you to work (important)
