@@ -1,0 +1,37 @@
+=== DISTINCT SOURCE / DESTINATION ADDRESSES BY LABEL ===
+       src_ips  dst_ips  queries
+label                           
+0            1        1   173573
+1            1        1   251568
+
+=== TOP 12 (src, dst, label) BY QUERIES ===
+src            dst            label
+192.168.20.38  192.168.20.72  1        251568
+               8.8.8.8        0        173573
+
+=== DISTINCT SOURCES PER FILE ===
+                                                   src_ips  dst_ips  queries
+file                                                                        
+Attack_Light_Benign\Attacks\light_audio.pcap             1        2     4322
+Attack_Light_Benign\Attacks\light_compressed.pcap        1        2    10085
+Attack_Light_Benign\Attacks\light_exe.pcap               1        2     6572
+Attack_Light_Benign\Attacks\light_image.pcap             1        1      489
+Attack_Light_Benign\Attacks\light_text.pcap              1        2     2497
+Attack_Light_Benign\Attacks\light_video.pcap             1        2     4835
+Attack_Light_Benign\Benign\benign.pcap                   1        1    22105
+Attack_heavy_Benign\Attacks\heavy_audio.pcap             1        2    38171
+Attack_heavy_Benign\Attacks\heavy_compressed.pcap        1        2    30672
+Attack_heavy_Benign\Attacks\heavy_exe.pcap               1        2    40657
+Attack_heavy_Benign\Attacks\heavy_image.pcap             1        2    42081
+Attack_heavy_Benign\Attacks\heavy_text.pcap              1        2    27142
+Attack_heavy_Benign\Attacks\heavy_video.pcap             1        2    44924
+Attack_heavy_Benign\Benign\benign_heavy_1.pcap           1        1    23127
+Attack_heavy_Benign\Benign\benign_heavy_2.pcap           1        1    18187
+Attack_heavy_Benign\Benign\benign_heavy_3.pcap           1        1    25235
+benign_1.pcap                                            1        1    50605
+benign_2.pcap                                            1        1    33435
+
+=== SOURCES THAT SEND LABEL-1 QUERIES: share of their queries that are label 1 ===
+label               0       1  pct_label1
+src                                      
+192.168.20.38  173573  251568       59.17
