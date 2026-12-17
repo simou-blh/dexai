@@ -28,3 +28,9 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - The script and the report state that this is a demonstration: one client, the destination IP separates the classes, names cut to 41 visible characters (not 53, which was an old error).
 - The window timeline is written to `data/processed/alerts_windows.parquet` (git-ignored, about 1 MB) because the CSV was 7.6 MB.
 - New `tests/test_aggregation.py` (7 tests on synthetic events).
+
+## Step 3: response planner, dry-run only (2026-12-18)
+- New `src/response/planner.py`. Consecutive alert windows of the same session and host (gap at most 300 s) are merged into one incident. Each incident gets one recommendation, as JSON and as text: host, destination, evidence (events, MALICIOUS and REVIEW counts, share, alert windows, first and last event, duration, rule), suggested analyst actions (investigate, check the process, check the destination, block only after approval, record and roll back) and example Windows netsh and Linux iptables rules with rollback lines, rendered as plain text and marked "NOT EXECUTED".
+- Output: `results/tables/response_plan.json` and `response_plan.txt`. 24 recommendations: one incident for each of the 12 attack sessions (6 validation, 6 test) in each of the two groupings, every one pointing at 192.168.20.72. No incident in benign sessions.
+- New `tests/test_response_guard.py`: parses every module of `src/response` and fails on imports of subprocess, os, socket, network or process modules and on calls such as system(), eval() or exec(); a second test checks that the guard catches such code.
+- New `tests/test_planner.py` (4 tests on synthetic alert windows).

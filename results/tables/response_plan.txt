@@ -1,0 +1,386 @@
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features.
+
+--- Recommendation 1 [src_dst, test, session heavy_audio] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 38068 of 38068 events MALICIOUS (share 1.0), 0 REVIEW, 1949 alert windows of 10 s, 2020-11-22 14:52:34 UTC to 2020-11-22 20:17:17 UTC (19482.9 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 2 [src_dst, test, session heavy_compressed] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 30568 of 30568 events MALICIOUS (share 1.0), 0 REVIEW, 1568 alert windows of 10 s, 2020-11-22 20:46:04 UTC to 2020-11-23 01:07:15 UTC (15671.4 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 3 [src_dst, test, session heavy_exe] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 40539 of 40539 events MALICIOUS (share 1.0), 0 REVIEW, 2042 alert windows of 10 s, 2020-11-24 23:18:37 UTC to 2020-11-25 04:58:46 UTC (20409.0 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 4 [src_dst, test, session heavy_image] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 41985 of 41985 events MALICIOUS (share 1.0), 0 REVIEW, 2141 alert windows of 10 s, 2020-11-23 18:27:01 UTC to 2020-11-24 00:23:49 UTC (21408.3 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 5 [src_dst, test, session heavy_text] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 26907 of 26907 events MALICIOUS (share 1.0), 0 REVIEW, 1362 alert windows of 10 s, 2020-11-24 00:28:10 UTC to 2020-11-24 04:15:02 UTC (13611.9 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 6 [src_dst, test, session heavy_video] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 44780 of 44780 events MALICIOUS (share 1.0), 0 REVIEW, 2254 alert windows of 10 s, 2020-11-24 17:00:52 UTC to 2020-11-24 23:16:26 UTC (22534.5 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 7 [src_dst, validation, session light_audio] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 4292 of 4292 events MALICIOUS (share 1.0), 0 REVIEW, 222 alert windows of 10 s, 2020-11-21 19:13:34 UTC to 2020-11-21 19:50:25 UTC (2211.2 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 8 [src_dst, validation, session light_compressed] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 10065 of 10065 events MALICIOUS (share 1.0), 0 REVIEW, 519 alert windows of 10 s, 2020-11-21 22:09:11 UTC to 2020-11-21 23:35:39 UTC (5188.1 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 9 [src_dst, validation, session light_exe] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 6558 of 6558 events MALICIOUS (share 1.0), 0 REVIEW, 339 alert windows of 10 s, 2020-11-21 23:52:17 UTC to 2020-11-22 00:48:37 UTC (3379.9 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 10 [src_dst, validation, session light_image] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 489 of 489 events MALICIOUS (share 1.0), 0 REVIEW, 26 alert windows of 10 s, 2020-11-22 01:46:23 UTC to 2020-11-22 01:50:34 UTC (250.5 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 11 [src_dst, validation, session light_text] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 2489 of 2489 events MALICIOUS (share 1.0), 0 REVIEW, 129 alert windows of 10 s, 2020-11-22 02:21:42 UTC to 2020-11-22 02:43:03 UTC (1281.8 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 12 [src_dst, validation, session light_video] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 4826 of 4826 events MALICIOUS (share 1.0), 0 REVIEW, 250 alert windows of 10 s, 2020-11-22 02:56:06 UTC to 2020-11-22 03:37:33 UTC (2486.5 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 13 [src_only, test, session heavy_audio] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 38048 of 38141 events MALICIOUS (share 0.9976), 0 REVIEW, 1948 alert windows of 10 s, 2020-11-22 14:52:34 UTC to 2020-11-22 20:17:17 UTC (19482.9 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 14 [src_only, test, session heavy_compressed] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 30568 of 30632 events MALICIOUS (share 0.9979), 0 REVIEW, 1568 alert windows of 10 s, 2020-11-22 20:46:04 UTC to 2020-11-23 01:07:15 UTC (15671.4 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 15 [src_only, test, session heavy_exe] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 40444 of 40533 events MALICIOUS (share 0.9978), 0 REVIEW, 2037 alert windows of 10 s, 2020-11-24 23:18:37 UTC to 2020-11-25 04:58:39 UTC (20402.8 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 16 [src_only, test, session heavy_image] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 41965 of 42054 events MALICIOUS (share 0.9979), 0 REVIEW, 2140 alert windows of 10 s, 2020-11-23 18:27:01 UTC to 2020-11-24 00:23:49 UTC (21408.3 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 17 [src_only, test, session heavy_text] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 26842 of 26912 events MALICIOUS (share 0.9974), 0 REVIEW, 1358 alert windows of 10 s, 2020-11-24 00:28:10 UTC to 2020-11-24 04:14:59 UTC (13608.9 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 18 [src_only, test, session heavy_video] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 44404 of 44454 events MALICIOUS (share 0.9989), 0 REVIEW, 2235 alert windows of 10 s, 2020-11-24 17:00:52 UTC to 2020-11-24 23:16:26 UTC (22534.5 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 19 [src_only, validation, session light_audio] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 4292 of 4300 events MALICIOUS (share 0.9981), 0 REVIEW, 222 alert windows of 10 s, 2020-11-21 19:13:34 UTC to 2020-11-21 19:50:25 UTC (2211.2 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 20 [src_only, validation, session light_compressed] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 10046 of 10062 events MALICIOUS (share 0.9984), 0 REVIEW, 518 alert windows of 10 s, 2020-11-21 22:09:11 UTC to 2020-11-21 23:35:39 UTC (5188.1 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 21 [src_only, validation, session light_exe] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 6539 of 6548 events MALICIOUS (share 0.9986), 0 REVIEW, 338 alert windows of 10 s, 2020-11-21 23:52:17 UTC to 2020-11-22 00:48:37 UTC (3379.9 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 22 [src_only, validation, session light_image] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 489 of 489 events MALICIOUS (share 1.0), 0 REVIEW, 26 alert windows of 10 s, 2020-11-22 01:46:23 UTC to 2020-11-22 01:50:34 UTC (250.5 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 23 [src_only, validation, session light_text] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 2489 of 2492 events MALICIOUS (share 0.9988), 0 REVIEW, 129 alert windows of 10 s, 2020-11-22 02:21:42 UTC to 2020-11-22 02:43:03 UTC (1281.8 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)
+
+--- Recommendation 24 [src_only, validation, session light_video] ---
+DRY-RUN: recommendations only. Nothing is blocked and no command is executed.
+Host: 192.168.20.38    Destination: 192.168.20.72
+Evidence: 4819 of 4827 events MALICIOUS (share 0.9983), 0 REVIEW, 249 alert windows of 10 s, 2020-11-22 02:56:10 UTC to 2020-11-22 03:37:33 UTC (2483.4 s)
+Suggested analyst actions:
+  1. Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.
+  2. Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).
+  3. Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.
+  4. Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.
+  5. Record the decision, and remove any temporary rule when the investigation ends.
+Example firewall rules (NOT EXECUTED - example text for an analyst, to be reviewed before any use):
+  netsh:    netsh advfirewall firewall add rule name="DEXAI-review-192.168.20.72" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53
+  netsh:    netsh advfirewall firewall delete rule name="DEXAI-review-192.168.20.72"   (rollback)
+  iptables: iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP
+  iptables: iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)

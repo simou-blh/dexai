@@ -1,0 +1,1015 @@
+{
+  "banner": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+  "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features.",
+  "incident_gap_s": 300,
+  "recommendations": [
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "test",
+      "session": "heavy_audio",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 1949,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 38068,
+        "malicious_events": 38068,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 38068
+        },
+        "first_event": "2020-11-22 14:52:34 UTC",
+        "last_event": "2020-11-22 20:17:17 UTC",
+        "duration_s": 19482.9
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "test",
+      "session": "heavy_compressed",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 1568,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 30568,
+        "malicious_events": 30568,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 30568
+        },
+        "first_event": "2020-11-22 20:46:04 UTC",
+        "last_event": "2020-11-23 01:07:15 UTC",
+        "duration_s": 15671.4
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "test",
+      "session": "heavy_exe",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 2042,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 40539,
+        "malicious_events": 40539,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 40539
+        },
+        "first_event": "2020-11-24 23:18:37 UTC",
+        "last_event": "2020-11-25 04:58:46 UTC",
+        "duration_s": 20409.0
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "test",
+      "session": "heavy_image",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 2141,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 41985,
+        "malicious_events": 41985,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 41985
+        },
+        "first_event": "2020-11-23 18:27:01 UTC",
+        "last_event": "2020-11-24 00:23:49 UTC",
+        "duration_s": 21408.3
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "test",
+      "session": "heavy_text",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 1362,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 26907,
+        "malicious_events": 26907,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 26907
+        },
+        "first_event": "2020-11-24 00:28:10 UTC",
+        "last_event": "2020-11-24 04:15:02 UTC",
+        "duration_s": 13611.9
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "test",
+      "session": "heavy_video",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 2254,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 44780,
+        "malicious_events": 44780,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 44780
+        },
+        "first_event": "2020-11-24 17:00:52 UTC",
+        "last_event": "2020-11-24 23:16:26 UTC",
+        "duration_s": 22534.5
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "validation",
+      "session": "light_audio",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 222,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 4292,
+        "malicious_events": 4292,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 4292
+        },
+        "first_event": "2020-11-21 19:13:34 UTC",
+        "last_event": "2020-11-21 19:50:25 UTC",
+        "duration_s": 2211.2
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "validation",
+      "session": "light_compressed",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 519,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 10065,
+        "malicious_events": 10065,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 10065
+        },
+        "first_event": "2020-11-21 22:09:11 UTC",
+        "last_event": "2020-11-21 23:35:39 UTC",
+        "duration_s": 5188.1
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "validation",
+      "session": "light_exe",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 339,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 6558,
+        "malicious_events": 6558,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 6558
+        },
+        "first_event": "2020-11-21 23:52:17 UTC",
+        "last_event": "2020-11-22 00:48:37 UTC",
+        "duration_s": 3379.9
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "validation",
+      "session": "light_image",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 26,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 489,
+        "malicious_events": 489,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 489
+        },
+        "first_event": "2020-11-22 01:46:23 UTC",
+        "last_event": "2020-11-22 01:50:34 UTC",
+        "duration_s": 250.5
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "validation",
+      "session": "light_text",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 129,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 2489,
+        "malicious_events": 2489,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 2489
+        },
+        "first_event": "2020-11-22 02:21:42 UTC",
+        "last_event": "2020-11-22 02:43:03 UTC",
+        "duration_s": 1281.8
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_dst",
+      "split": "validation",
+      "session": "light_video",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 250,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 4826,
+        "malicious_events": 4826,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 4826
+        },
+        "first_event": "2020-11-22 02:56:06 UTC",
+        "last_event": "2020-11-22 03:37:33 UTC",
+        "duration_s": 2486.5
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "test",
+      "session": "heavy_audio",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 1948,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 38141,
+        "malicious_events": 38048,
+        "review_events": 0,
+        "malicious_share": 0.9976,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 38048
+        },
+        "first_event": "2020-11-22 14:52:34 UTC",
+        "last_event": "2020-11-22 20:17:17 UTC",
+        "duration_s": 19482.9
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "test",
+      "session": "heavy_compressed",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 1568,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 30632,
+        "malicious_events": 30568,
+        "review_events": 0,
+        "malicious_share": 0.9979,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 30568
+        },
+        "first_event": "2020-11-22 20:46:04 UTC",
+        "last_event": "2020-11-23 01:07:15 UTC",
+        "duration_s": 15671.4
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "test",
+      "session": "heavy_exe",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 2037,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 40533,
+        "malicious_events": 40444,
+        "review_events": 0,
+        "malicious_share": 0.9978,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 40444
+        },
+        "first_event": "2020-11-24 23:18:37 UTC",
+        "last_event": "2020-11-25 04:58:39 UTC",
+        "duration_s": 20402.8
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "test",
+      "session": "heavy_image",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 2140,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 42054,
+        "malicious_events": 41965,
+        "review_events": 0,
+        "malicious_share": 0.9979,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 41965
+        },
+        "first_event": "2020-11-23 18:27:01 UTC",
+        "last_event": "2020-11-24 00:23:49 UTC",
+        "duration_s": 21408.3
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "test",
+      "session": "heavy_text",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 1358,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 26912,
+        "malicious_events": 26842,
+        "review_events": 0,
+        "malicious_share": 0.9974,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 26842
+        },
+        "first_event": "2020-11-24 00:28:10 UTC",
+        "last_event": "2020-11-24 04:14:59 UTC",
+        "duration_s": 13608.9
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "test",
+      "session": "heavy_video",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 2235,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 44454,
+        "malicious_events": 44404,
+        "review_events": 0,
+        "malicious_share": 0.9989,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 44404
+        },
+        "first_event": "2020-11-24 17:00:52 UTC",
+        "last_event": "2020-11-24 23:16:26 UTC",
+        "duration_s": 22534.5
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "validation",
+      "session": "light_audio",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 222,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 4300,
+        "malicious_events": 4292,
+        "review_events": 0,
+        "malicious_share": 0.9981,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 4292
+        },
+        "first_event": "2020-11-21 19:13:34 UTC",
+        "last_event": "2020-11-21 19:50:25 UTC",
+        "duration_s": 2211.2
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "validation",
+      "session": "light_compressed",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 518,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 10062,
+        "malicious_events": 10046,
+        "review_events": 0,
+        "malicious_share": 0.9984,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 10046
+        },
+        "first_event": "2020-11-21 22:09:11 UTC",
+        "last_event": "2020-11-21 23:35:39 UTC",
+        "duration_s": 5188.1
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "validation",
+      "session": "light_exe",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 338,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 6548,
+        "malicious_events": 6539,
+        "review_events": 0,
+        "malicious_share": 0.9986,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 6539
+        },
+        "first_event": "2020-11-21 23:52:17 UTC",
+        "last_event": "2020-11-22 00:48:37 UTC",
+        "duration_s": 3379.9
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "validation",
+      "session": "light_image",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 26,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 489,
+        "malicious_events": 489,
+        "review_events": 0,
+        "malicious_share": 1.0,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 489
+        },
+        "first_event": "2020-11-22 01:46:23 UTC",
+        "last_event": "2020-11-22 01:50:34 UTC",
+        "duration_s": 250.5
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "validation",
+      "session": "light_text",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 129,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 2492,
+        "malicious_events": 2489,
+        "review_events": 0,
+        "malicious_share": 0.9988,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 2489
+        },
+        "first_event": "2020-11-22 02:21:42 UTC",
+        "last_event": "2020-11-22 02:43:03 UTC",
+        "duration_s": 1281.8
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    },
+    {
+      "status": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+      "grouping": "src_only",
+      "split": "validation",
+      "session": "light_video",
+      "host": "192.168.20.38",
+      "destination": "192.168.20.72",
+      "evidence": {
+        "alert_windows": 249,
+        "window_seconds": 10,
+        "rule": "MALICIOUS count >= 5 and share >= 0.9 per window",
+        "events": 4827,
+        "malicious_events": 4819,
+        "review_events": 0,
+        "malicious_share": 0.9983,
+        "malicious_events_by_destination": {
+          "192.168.20.72": 4819
+        },
+        "first_event": "2020-11-22 02:56:10 UTC",
+        "last_event": "2020-11-22 03:37:33 UTC",
+        "duration_s": 2483.4
+      },
+      "suggested_actions": [
+        "Investigate host 192.168.20.38: confirm the alert with the raw DNS log for this time range.",
+        "Check which process on 192.168.20.38 sends DNS queries to 192.168.20.72 (for example with the endpoint's process and connection logs).",
+        "Look up who operates 192.168.20.72 and whether this host is expected to use it as a resolver.",
+        "Consider blocking DNS from 192.168.20.38 to 192.168.20.72 only after approval by the responsible person, using the example rules below as a starting point.",
+        "Record the decision, and remove any temporary rule when the investigation ends."
+      ],
+      "example_firewall_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "windows_netsh": [
+          "netsh advfirewall firewall add rule name=\"DEXAI-review-192.168.20.72\" dir=out action=block protocol=UDP remoteip=192.168.20.72 remoteport=53",
+          "netsh advfirewall firewall delete rule name=\"DEXAI-review-192.168.20.72\"   (rollback)"
+        ],
+        "linux_iptables": [
+          "iptables -I FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP",
+          "iptables -D FORWARD -s 192.168.20.38 -d 192.168.20.72 -p udp --dport 53 -j DROP   (rollback)"
+        ]
+      },
+      "caveat": "DEMONSTRATION, NOT A BENCHMARK: one client sends every query, the destination IP alone separates the classes in this testbed (all rule matches go to 192.168.20.72, all other queries to 8.8.8.8), and names are cut to 41 visible characters. IP addresses are used for grouping only, never as model features."
+    }
+  ]
+}
