@@ -1,12 +1,12 @@
 # DEXAI: handoff document for the next agent
 
-Read this file first. It summarises everything done from project creation to the latest commit (`c17887f`), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
+Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 and 13 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
 
 ## 1. Project and user context
 - Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
 - User: Windows 10/11, PowerShell, VS Code, Git. Project root: `D:\projects\algerian president award\DEXAI` (path contains spaces; always quote paths).
 - Python 3.13.18 (Astral/uv build) in `.venv`. Python 3.14 is installed but NOT used (dependency wheels risk). Activate with `.\.venv\Scripts\Activate.ps1`.
-- Remote: https://github.com/simou-blh/dexai.git (branch `main`). A GitHub-created LICENSE was merged in.
+- Remote: https://github.com/simou-blh/dexai.git (branch `main`). A GitHub-created LICENSE was merged in. GitHub now reports that the repository moved to https://github.com/simou-blh/dexai-dns-exfiltration-detection.git; pushes to the old URL still work through the redirect, and the local remote URL was not changed.
 - The user replies in Algerian Darija; ask/answer to them in Darija written in ARABIC letters. Code, docs and reports stay in English.
 
 ## 2. How the user wants you to work (important)
@@ -21,24 +21,26 @@ Read this file first. It summarises everything done from project creation to the
 ## 3. Environment and repo layout
 Installed (see `requirements.txt`, exact versions in `requirements.lock.txt`): pandas 3.1, numpy 2.5, scikit-learn 1.10, xgboost 3.4, shap 0.54, streamlit 1.68, plotly, matplotlib, pyarrow, joblib, pyyaml, psutil, pytest, jupyter, dpkt 1.9.8 (added for PCAP parsing). seaborn left out.
 sklearn 1.10 prints a FutureWarning about `C` in LogisticRegression; experiment scripts silence it.
-## 3. Environment and repo layout
-Installed (see `requirements.txt`, exact versions in `requirements.lock.txt`): pandas 3.1, numpy 2.5, scikit-learn 1.10, xgboost 3.4, shap 0.54, streamlit 1.68, plotly, matplotlib, pyarrow, joblib, pyyaml, psutil, pytest, jupyter, dpkt 1.9.8 (added for PCAP parsing). seaborn left out.
-sklearn 1.10 prints a FutureWarning about `C` in LogisticRegression; experiment scripts silence it.
 
 config.yaml central config (seed 42, paths, label fields now filled, thresholds grid)
 src/data/ inspect_raw, inspect_quality, inspect_overlap, inspect_domains,
-                       inspect_pcap, inspect_pcap_failures, inspect_exfil_rule (read-only audits)
+                       inspect_pcap, inspect_pcap_failures, inspect_exfil_rule,
+                       inspect_hosts, inspect_ufu_payload (read-only audits)
                        build_query_table.py -> data/processed/dns_queries.parquet
                        build_features.py -> data/processed/dns_features.parquet
+                       build_ufu_table.py -> data/processed/ufu_queries.parquet
 src/models/ logistic_regression.py, random_forest.py, xgboost_model.py (builders)
 src/reliability/ calibration.py (Calibrator: none/sigmoid/isotonic), selective_classification.py
 src/evaluation/ detection_metrics, calibration_metrics (Brier, ECE), selective_metrics, performance_metrics
 src/explainability/ shap_analysis.py
 src/experiments/ baseline, distribution_shift, stress_shift, reliability, explainability,
-                       benchmark, ablation, export_artifacts
+                       benchmark, ablation, export_artifacts, seed_stability,
+                       cross_dataset, cross_dataset_seeds, plot_cross_dataset
 dashboard/app.py Streamlit, 6 pages
-tests/ 42 tests (environment, reliability, explainability, performance)
-docs/ DEXAI_report.md, dataset_cic_bell_dns_exf_2021.md, literature_review_plan.md, HANDOFF.md
+tests/ 45 tests (environment, reliability, explainability, performance, cross-dataset)
+docs/ DEXAI_report.md, dataset_cic_bell_dns_exf_2021.md, dataset_ufu_do53_exf.md,
+                       literature_review.md (literature_review_plan.md is superseded), HANDOFF.md
+docs/figures/ versioned copies of the result figures (referenced by README and report)
 results/tables/ all result CSV/TXT (versioned); results/figures/ (PNG, NOT versioned)
 
 Git-ignored: `data/raw|processed|external`, `models/*`, `results/figures|reports` contents, `*.parquet`, `*.joblib`, `.env`, `.venv`. Raw data and parquet files exist only on the user's machine.
@@ -59,7 +61,7 @@ Evidence (all in `results/tables/phase1_*`):
 - Stateless: with timestamp excluded, 294,300 of 294,353 attack-folder rows (100%) have a feature vector that also occurs in benign. `timestamp` alone separates classes (each file is a separate time block).
 - Dataset page: labels come from timestamps; several attack files extend beyond documented windows (heavy_text by about 7h50m, assuming files in UTC and page times in UTC-4).
 - Only 1 CSV row contains `cicresearch` although thousands of exfiltration queries exist.
-- PCAP finding: every capture has snaplen 96, so DNS payloads are cut (visible qname 53 chars); dpkt's full parser raises NeedData and the authors' extractor evidently dropped those packets. A manual question-section decoder recovers them.
+- PCAP finding: every capture has snaplen 96, so DNS payloads are cut (visible qname 41 chars; an earlier version said 53, which counted our 12-character marker); dpkt's full parser raises NeedData and the authors' extractor evidently dropped those packets. A manual question-section decoder recovers them.
 
 ## 6. Label rule and tables
 Rule (validated): UDP dst port 53 query, first label is `init` or all digits, and the name is truncated OR ends with `cicresearch.ca` -> label 1, else 0. Result: 251,568 matches in attack PCAPs, 0 in benign PCAPs; chunk indices contiguous in heavy files; matches reproduce the documented attack windows.
@@ -81,17 +83,17 @@ Rule (validated): UDP dst port 53 query, first label is `init` or all digits, an
 - Hypotheses: H1 supported only under synthetic stress; H2 partial; H3 conditional on shift-aware tau and costs coverage; H4 supported for natural shifts, not under mimicry; H5 supported (SHAP excepted).
 
 ## 8. Deviations from the v2.0 spec (also in the report)
-- Features come from the query name in PCAPs, not the 30 CSV features; labels from a packet rule, not folders/time windows. Stateful features dropped (need DNSDB). Cross-dataset (BCCC-CIC-Bell-DNS-2024, UFU Do53/DoH) NOT done. Isolation Forest NOT done. Synthetic stress and ablation added. Notebooks folder is empty (all work is scripts).
+- Features come from the query name in PCAPs, not the 30 CSV features; labels from a packet rule, not folders/time windows. Stateful features dropped (need DNSDB). Cross-dataset: UFU-Do53-EXF done (section 12); BCCC-CIC-Bell-DNS-2024 rejected (derived from the primary dataset); UFU DoH not used. Isolation Forest NOT done. Synthetic stress and ablation added. Notebooks folder is empty (all work is scripts).
 
 ## 9. Reproduce
-Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`). `python -m pytest -q` -> 42 passed (verified in a fresh clone).
+Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, seed_stability, then for UFU: build_ufu_table, inspect_ufu_payload, cross_dataset, cross_dataset_seeds, plot_cross_dataset; host audit: inspect_hosts. Then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`) and the UFU Do53 captures in `data/raw/UFU-EXF/Do53/` (see `docs/dataset_ufu_do53_exf.md`). `python -m pytest -q` -> 45 passed (42 were verified in a fresh clone before the cross-dataset work).
 
 ## 10. Open tasks (priority order)
-1. Presentation (about 10 slides). Outline: title; problem; CSV audit; PCAP label rebuild; method; natural shifts (easy task); synthetic stress; calibration and abstention; SHAP and cost; limitations and next steps. The user has NOT yet chosen format (pptx vs interactive deck), language (EN/FR/Arabic) or whether to include figures. Ask. Use the `pptx` skill if making .pptx.
-2. Literature review: `docs/literature_review_plan.md` has the decision rule and an empty table. Do NOT fill from memory; the user must supply paper abstracts/methods, or you must fetch the real papers. Then rewrite section 2 of the report.
-3. Copy figures from `results/figures/` (reliability_diagrams.png, risk_coverage.png, shap_global.png, shap_stability.png, shap_local.png) to a versioned folder (for example `docs/figures/`) and reference them in the report, because `results/figures` is git-ignored.
-4. Update README "Status" and `docs/DEXAI_report.md` when the above is done; proofreading pass.
-5. Optional: multiple split seeds with confidence intervals; calibration fitted on shift-aware validation data; cross-dataset evaluation; Isolation Forest; second feature set without `unique_char_ratio` chosen on validation data (not test); explain the 2-row benign gap and the repeated chunk indices in light attack PCAPs.
+0. In progress (user's plan of 2026-12-18): events table (one row per query, not deduplicated, with IPs), alert layer per (src_ip, dst_ip) time window, dry-run response planner (text recommendations only, nothing executed), dashboard page "Alerts and response (dry-run)", docs and docs/CHANGELOG_AGENT.md. See section 13 for the testbed limits that apply.
+1. Presentation (about 10 slides). The user has NOT yet chosen format (pptx or interactive deck) or language. Story: problem; both dataset audits; method; near-perfect in-domain scores; real cross-tool failure (docs/figures/cross_dataset.png); REVIEW as safety net and its cost; calibration does not transfer; limits and next steps.
+2. Systematic literature review: IEEE Xplore, ACM DL, Scopus with hit counts; the two blocked papers (see docs/literature_review.md).
+3. Stronger evaluation: several tools with data-carrying tunnels (github.com/ggyggy666/DNS-Tunnel-Datasets), leave-one-tool-out.
+4. Optional: REVIEW rate as drift alarm; conformal prediction; per-domain aggregation; Isolation Forest.
 
 ## 11. Things not to do
 - Do not use `art_*` columns, timestamps, source_file or visible length as model features.
@@ -99,3 +101,24 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Do not fit calibrators or choose thresholds on the test split.
 - Do not claim the project is the first to combine calibration, selective classification and SHAP.
 - Do not commit raw data, parquet or model files.
+- Do not call the UFU traffic "exfiltrated data": its dnscat2 packets are empty.
+- Do not quote single-seed cross-dataset numbers for the tree models (XGBoost recall ranges from 0.60 to 0.83). Use the five-seed means.
+
+## 12. Session of 2026-12-17
+- The README was redesigned on GitHub by the user (`2fd3590`); the local handoff commit was rebased on top of it. Keep that design.
+- New scripts: `seed_stability`, `build_ufu_table`, `inspect_ufu_payload`, `cross_dataset`, `cross_dataset_seeds`, `plot_cross_dataset`. Figures are now versioned in `docs/figures/`.
+- Cross-dataset (CIC -> UFU-Do53-EXF, dnscat2), five seeds, threshold 0.5: recall LogReg 0.9995, RF 0.708 +/- 0.031, XGB 0.715 +/- 0.100; without the "dnscat." text 0.982 / 0.030 / 0.114; FPR 0.017 / 0.027 / 0.039. H1 is now supported by real traffic.
+- REVIEW (policy B, uncalibrated) on UFU: missed 0.0004 / 0 / 0.040; tunnel queries to REVIEW 0.0001 / 0.960 / 0.905; benign to REVIEW 0.001 / 0.195 / 0.363.
+- Calibration: fitting on shift-aware validation data fixes isotonic under synthetic stress, but does not transfer to UFU (XGB Brier 0.086 -> 0.324, FPR 0.52).
+- Uncalibrated XGBoost never reaches the 0.5% target on validation (0 of 5 seeds); tau 0.999 is the fallback of `select_threshold`.
+- UFU audit: 3,446,975 dnscat2 queries and 3,446,973 answers, all 17 bytes = zero data.
+- Correction: visible names in CIC are 41 characters, not 53 (the old number counted our own "<truncated>" marker).
+- Literature: docs/literature_review.md. Prior art to credit: Mahdavifar's "suspicious" class, CONFIDERAI (conformal + rules on DNS tunnelling), GraphTunnel (CNN 99.71% -> 57.14% F1 on unseen data).
+- Memory: the UFU experiments need several GB of free RAM (16 GB machine); close other programs first.
+
+## 13. Phase 2 host audit and commits of 2026-12-18
+- `src/data/inspect_hosts.py` (read-only) counts UDP/53 queries by source, destination and rule label over the 18 distinct CIC PCAPs. Output: `results/tables/phase2_hosts.csv`, `phase2_hosts_report.txt`.
+- Result: ONE client, 192.168.20.38, sends all 425,141 queries. All 251,568 label-1 queries go to 192.168.20.72 and all 173,573 label-0 queries go to 8.8.8.8. Attack PCAPs also contain a few label-0 queries to 8.8.8.8 (0 to 235 per file); benign PCAPs contain no label-1 query.
+- Consequence: the destination address alone separates the classes in this testbed. Never use an IP as a model feature. Any grouping by (src_ip, dst_ip) is a demonstration of an alert layer, not a benchmark, and the docs must say so.
+- The pending work of sessions 2026-12-17 was committed and pushed as: c5c2a5e (seed stability), 09c7ad9 (UFU table and payload audit), 26ae16c (cross-dataset), 8b692f1 (host audit), 3025534 (dashboard tab), 91a6fc6 (docs and figures), then this handoff update.
+- Commit rules from the user: explicit paths only (never `git add .` or `-A`); run `python -m pytest -q` and `git ls-files | Select-String -Pattern 'data/raw|\.parquet|\.joblib|\.env$|\.venv'` before each commit; push after each commit; never force-push. The leak check always prints `data/raw/.gitkeep` and `data/raw/README.md`: these two placeholders hold no data and have been tracked since the first commit (661e2e2). Every other match is a real problem.
