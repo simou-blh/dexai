@@ -31,8 +31,8 @@ datasets:
     source_url: "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/malicious-dns-and-attacks-bccc-cic-bell-dns-2024/"
     file_format: null
   ufu_exf:
-    enabled: false
-    role: "candidate additional research dataset (Do53 / DoH)"
+    enabled: true
+    role: "independent evaluation (Do53 part only)"
     raw_path: "data/raw/UFU-EXF"
     source_url: "https://arxiv.org/abs/2611.36105"
     file_format: null

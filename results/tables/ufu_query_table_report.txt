@@ -1,0 +1,26 @@
+=== UFU-Do53-EXF: QUERIES PER CAPTURE (label = capture scenario) ===
+                           file  label  unique_names  packets  queries  truncated  unparsed  capture_ends_early
+      File01_Do53_Benign.pcapng      0          1123  4400700  2200350          0         0                   0
+      File02_Do53_Benign.pcapng      0        104392  4406787  2201219          2         0                   0
+      File03_Do53_Benign.pcapng      0          6272  4406928  2201178          2         0                   0
+      File04_Do53_Benign.pcapng      0          6265  4407246  2201221          1         0                   0
+      File05_Do53_Benign.pcapng      0          6272  4407466  2201384          2         0                   0
+      File06_Do53_Benign.pcapng      0        963116 14600677  7234682          8         0                   0
+File07_Do53_Exfiltration.pcapng      1          4367    93178     4489          0         0                   0
+File08_Do53_Exfiltration.pcapng      1       3359630  6731868  3366127         33         0                   0
+File09_Do53_Exfiltration.pcapng      1         25116   119350    25481          0         0                   0
+File10_Do53_Exfiltration.pcapng      1         58087   177983    58336          0         0                   0
+
+=== UNIQUE NAMES AND LENGTH BY LABEL ===
+         names   queries
+label                   
+0      1087440  18240034
+1      3447200   3454433
+           count       mean        std  min   25%   50%   75%    max
+label                                                               
+0      1087440.0  36.831202  15.423099  0.0  24.0  40.0  50.0  113.0
+1      3447200.0  41.001009   0.540017  0.0  41.0  41.0  41.0  171.0
+
+=== MOST FREQUENT PARENT DOMAINS (last two labels) BY LABEL ===
+label 0: {'amazonaws.com': 6633329, 'ec2.internal': 3316469, 'compute.internal': 3316387, 'in-addr.arpa': 1656931, 'amazon.com': 72520, 'co.uk': 44280, 'google.com': 37700, 'microsoft.com': 37362}
+label 1: {'amazonaws.com': 4086, 'ubuntu.com': 1439, 'snapcraft.io': 442, 'version.bind': 344, 'gsu.edu': 145, 'vtb.com': 98, 'sl': 65, 'parrotdns.com': 59}

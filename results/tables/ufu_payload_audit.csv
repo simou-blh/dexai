@@ -1,0 +1,6 @@
+file,q_MSG,q_msg_with_data,q_data_bytes,r_MSG,r_msg_with_data,r_data_bytes,q_ENC,q_SYN
+File07_Do53_Exfiltration.pcapng,4361,0,0,4360,0,0,0,0
+File08_Do53_Exfiltration.pcapng,3359438,0,0,3359438,0,0,51,0
+File09_Do53_Exfiltration.pcapng,25109,0,0,25108,0,0,0,0
+File10_Do53_Exfiltration.pcapng,58067,0,0,58067,0,0,2,1
+TOTAL,3446975,0,0,3446973,0,0,53,1

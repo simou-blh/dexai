@@ -1,0 +1,10 @@
+=== UFU-Do53-EXF: dnscat2 PACKETS AND DATA BYTES (q = query, r = answer) ===
+file             File07_Do53_Exfiltration.pcapng  File08_Do53_Exfiltration.pcapng  File09_Do53_Exfiltration.pcapng  File10_Do53_Exfiltration.pcapng    TOTAL
+q_MSG                                       4361                          3359438                            25109                            58067  3446975
+q_msg_with_data                                0                                0                                0                                0        0
+q_data_bytes                                   0                                0                                0                                0        0
+r_MSG                                       4360                          3359438                            25108                            58067  3446973
+r_msg_with_data                                0                                0                                0                                0        0
+r_data_bytes                                   0                                0                                0                                0        0
+q_ENC                                          0                               51                                0                                2       53
+q_SYN                                          0                                0                                0                                1        1

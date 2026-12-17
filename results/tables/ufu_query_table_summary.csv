@@ -1,0 +1,11 @@
+file,label,unique_names,packets,queries,truncated,unparsed,capture_ends_early
+File01_Do53_Benign.pcapng,0,1123,4400700,2200350,0,0,0
+File02_Do53_Benign.pcapng,0,104392,4406787,2201219,2,0,0
+File03_Do53_Benign.pcapng,0,6272,4406928,2201178,2,0,0
+File04_Do53_Benign.pcapng,0,6265,4407246,2201221,1,0,0
+File05_Do53_Benign.pcapng,0,6272,4407466,2201384,2,0,0
+File06_Do53_Benign.pcapng,0,963116,14600677,7234682,8,0,0
+File07_Do53_Exfiltration.pcapng,1,4367,93178,4489,0,0,0
+File08_Do53_Exfiltration.pcapng,1,3359630,6731868,3366127,33,0,0
+File09_Do53_Exfiltration.pcapng,1,25116,119350,25481,0,0,0
+File10_Do53_Exfiltration.pcapng,1,58087,177983,58336,0,0,0
