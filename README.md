@@ -44,7 +44,11 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 1. **A near-perfect score did not mean a reliable detector.** Every model exceeds 99.9% accuracy on its own dataset. On traffic from another tool, Random Forest and XGBoost detect only 71% of the tunnel queries. Logistic Regression keeps 99.9%.
 2. **`REVIEW` prevents most silent misses, at a high price.** Random Forest goes from missing 29% of the tunnel queries to missing none, but 96% of them, and 19% of benign queries, then need a human.
 3. **Calibration helps only for the kind of shift it was fitted on.** Tuned on synthetic stress, it works there and raises false positives on the real shift.
-4. **Public labels need checking.** The CIC CSV files lack the exfiltration queries, and the UFU-Do53-EXF tunnel packets carry no data.
+4. **Public labels need checking.** The CIC CSV files lack the exfiltration queries, and the UFU-Do53-EXF tunnel packets carry no data (the dnscat2 tunnel was idle, so this tests detection of another tool's tunnel, not of stolen data).
+5. **The tree models lean on one constant string.** Without the literal `dnscat.` text in the names, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
+6. **An alert layer works in the lab, with a thin margin (demonstration).** Grouping decisions per host in 10-second windows flags all 6 held-out attack sessions after 6.6 s on average, with no false alert in 17 to 18 hours of benign traffic. One benign burst of internationalised domain names came close to alerting. The testbed has one client and the destination address separates the classes, so this is not a benchmark. Recommendations are dry-run only: nothing is blocked.
+
+![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
 Full results, limits and evidence: [docs/DEXAI_report.md](docs/DEXAI_report.md).
 
@@ -170,13 +174,14 @@ flowchart TB
 
 | Layer | Path | Responsibility |
 | --- | --- | --- |
-| Data | `src/data/` | `inspect_*.py` (audits), `build_query_table.py`, `build_features.py`, `build_ufu_table.py` |
+| Data | `src/data/` | `inspect_*.py` (audits), `build_query_table.py`, `build_features.py`, `build_ufu_table.py`, `build_events_table.py` |
 | Models | `src/models/` | `random_forest.py`, `xgboost_model.py`, `logistic_regression.py` |
 | Reliability | `src/reliability/` | `calibration.py`, `selective_classification.py` |
 | Explainability | `src/explainability/` | `shap_analysis.py` |
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
-| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `export_artifacts` |
-| UI | `dashboard/` | `app.py`, a six-page Streamlit app |
+| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `export_artifacts`, `plot_*` (figures) |
+| Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
+| UI | `dashboard/` | `app.py`, a seven-page Streamlit app |
 
 ---
 
@@ -267,6 +272,7 @@ A Streamlit interface for inspecting results and analyzing DNS observations. **T
 | **4 · Selective Classification** | Coverage, selective risk, thresholds, accepted vs REVIEW, risk-coverage curves |
 | **5 · Explainability** | Global SHAP, local SHAP, contribution plots, observation comparison |
 | **6 · Experimental Results** | Model comparison, in-distribution vs shifted, calibration results, benchmarks |
+| **7 · Alerts and response (dry-run)** | Banner "Recommendations only. Nothing is blocked.", session selector, window timeline, alert windows, recommendations with example firewall rules marked NOT EXECUTED |
 
 ---
 
@@ -301,20 +307,28 @@ python -m pytest -v
 python -m src.data.build_query_table
 python -m src.data.build_features
 python -m src.data.build_ufu_table
+python -m src.data.inspect_ufu_payload
+python -m src.data.inspect_hosts
+python -m src.data.build_events_table
 python -m src.experiments.baseline
 python -m src.experiments.distribution_shift
 python -m src.experiments.stress_shift
 python -m src.experiments.reliability
 python -m src.experiments.seed_stability
 python -m src.experiments.cross_dataset
+python -m src.experiments.cross_dataset_seeds
+python -m src.experiments.plot_cross_dataset
 python -m src.experiments.explainability
 python -m src.experiments.benchmark
 python -m src.experiments.ablation
 python -m src.experiments.export_artifacts
-streamlit run dashboard/app.py
+python -m src.response.aggregation
+python -m src.response.planner
+python -m src.experiments.plot_alerts
+python -m streamlit run dashboard/app.py
 ```
 
-The dashboard needs the output of `export_artifacts`, so it does not start on a fresh clone without the data.
+On a fresh clone without the data, the dashboard still starts: the versioned tables and figures are shown, and pages that need the processed data or the fitted models say which command to run.
 
 Paths and experiment parameters live in [`config.yaml`](config.yaml).
 
@@ -325,10 +339,13 @@ Paths and experiment parameters live in [`config.yaml`](config.yaml).
 - [x] **Dataset audit:** CSVs rejected, labels rebuilt from the packet captures
 - [x] **Baseline models:** Logistic Regression, Random Forest, XGBoost
 - [x] **Reliability:** calibration, REVIEW mechanism, risk-coverage curves
-- [x] **Explainability and dashboard:** SHAP, six-page Streamlit app
+- [x] **Explainability and dashboard:** SHAP, seven-page Streamlit app
 - [x] **Evaluation:** held-out traffic, synthetic stress, five seeds, cost, cross-dataset test
 - [x] **Literature:** scoping review ([docs/literature_review.md](docs/literature_review.md))
-- [ ] **Presentation**
+- [x] **Alert layer and dry-run response:** time-window alerts per host, text recommendations only
+- [x] **Presentation outline** ([docs/PRESENTATION_OUTLINE.md](docs/PRESENTATION_OUTLINE.md))
+- [ ] **Presentation slides**
+- [ ] **Evaluation with several clients and several tunnelling tools**
 - [ ] **Systematic literature review** in IEEE Xplore, ACM DL and Scopus
 
 ---
@@ -351,7 +368,7 @@ Paths and experiment parameters live in [`config.yaml`](config.yaml).
 ## 📁 Repository Structure
 
 ```
-dexai/
+dexai-dns-exfiltration-detection/
 ├── config.yaml                  # paths & experiment parameters
 ├── requirements.txt             # direct dependencies
 ├── requirements.lock.txt        # pinned versions
@@ -368,7 +385,8 @@ dexai/
 │   ├── reliability/             # calibration · selective classification
 │   ├── explainability/          # SHAP analysis
 │   ├── evaluation/              # detection · calibration · selective · performance metrics
-│   └── experiments/             # one script per experiment
+│   ├── experiments/             # one script per experiment
+│   └── response/                # time-window alerts · dry-run recommendations (no execution)
 ├── dashboard/
 │   └── app.py
 ├── models/                      # trained models (git-ignored)

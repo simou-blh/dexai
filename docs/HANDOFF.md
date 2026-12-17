@@ -1,6 +1,6 @@
 # DEXAI: handoff document for the next agent
 
-Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 and 13 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
+Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 14 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
 
 ## 1. Project and user context
 - Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
@@ -34,9 +34,11 @@ src/reliability/ calibration.py (Calibrator: none/sigmoid/isotonic), selective_c
 src/evaluation/ detection_metrics, calibration_metrics (Brier, ECE), selective_metrics, performance_metrics
 src/explainability/ shap_analysis.py
 src/experiments/ baseline, distribution_shift, stress_shift, reliability, explainability,
-                       benchmark, ablation, export_artifacts, seed_stability,
-                       cross_dataset, cross_dataset_seeds, plot_cross_dataset
-dashboard/app.py Streamlit, 6 pages
+                       benchmark, ablation, export_artifacts (fit_artifacts), seed_stability,
+                       cross_dataset, cross_dataset_seeds, plot_cross_dataset, plot_alerts
+src/response/ aggregation.py (time-window alerts), planner.py (dry-run text only)
+src/data/build_events_table.py -> data/processed/dns_events.parquet (one row per query, with IPs)
+dashboard/app.py Streamlit, 7 pages (7th: "Alerts and response (dry-run)")
 tests/ 45 tests (environment, reliability, explainability, performance, cross-dataset)
 docs/ DEXAI_report.md, dataset_cic_bell_dns_exf_2021.md, dataset_ufu_do53_exf.md,
                        literature_review.md (literature_review_plan.md is superseded), HANDOFF.md
@@ -86,11 +88,11 @@ Rule (validated): UDP dst port 53 query, first label is `init` or all digits, an
 - Features come from the query name in PCAPs, not the 30 CSV features; labels from a packet rule, not folders/time windows. Stateful features dropped (need DNSDB). Cross-dataset: UFU-Do53-EXF done (section 12); BCCC-CIC-Bell-DNS-2024 rejected (derived from the primary dataset); UFU DoH not used. Isolation Forest NOT done. Synthetic stress and ablation added. Notebooks folder is empty (all work is scripts).
 
 ## 9. Reproduce
-Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, seed_stability, then for UFU: build_ufu_table, inspect_ufu_payload, cross_dataset, cross_dataset_seeds, plot_cross_dataset; host audit: inspect_hosts. Then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`) and the UFU Do53 captures in `data/raw/UFU-EXF/Do53/` (see `docs/dataset_ufu_do53_exf.md`). `python -m pytest -q` -> 45 passed (42 were verified in a fresh clone before the cross-dataset work).
+Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, seed_stability, then for UFU: build_ufu_table, inspect_ufu_payload, cross_dataset, cross_dataset_seeds, plot_cross_dataset; host audit: inspect_hosts; alert layer: build_events_table, `python -m src.response.aggregation`, `python -m src.response.planner`, plot_alerts. Then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`) and the UFU Do53 captures in `data/raw/UFU-EXF/Do53/` (see `docs/dataset_ufu_do53_exf.md`). `python -m pytest -q` -> 71 passed (see section 14 for the fresh-clone check).
 
 ## 10. Open tasks (priority order)
-0. In progress (user's plan of 2026-12-18): events table (one row per query, not deduplicated, with IPs), alert layer per (src_ip, dst_ip) time window, dry-run response planner (text recommendations only, nothing executed), dashboard page "Alerts and response (dry-run)", docs and docs/CHANGELOG_AGENT.md. See section 13 for the testbed limits that apply.
-1. Presentation (about 10 slides). The user has NOT yet chosen format (pptx or interactive deck) or language. Story: problem; both dataset audits; method; near-perfect in-domain scores; real cross-tool failure (docs/figures/cross_dataset.png); REVIEW as safety net and its cost; calibration does not transfer; limits and next steps.
+1. Presentation slides. The outline with numbers and sources is in `docs/PRESENTATION_OUTLINE.md`. The user has NOT yet chosen format (pptx or interactive deck) or language; do not build a pptx until asked.
+1b. Alert layer on harder data: several clients behind one resolver, a detector trained on captures kept out of the evaluation, explicit handling of internationalised (punycode) names.
 2. Systematic literature review: IEEE Xplore, ACM DL, Scopus with hit counts; the two blocked papers (see docs/literature_review.md).
 3. Stronger evaluation: several tools with data-carrying tunnels (github.com/ggyggy666/DNS-Tunnel-Datasets), leave-one-tool-out.
 4. Optional: REVIEW rate as drift alarm; conformal prediction; per-domain aggregation; Isolation Forest.
@@ -103,6 +105,8 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Do not commit raw data, parquet or model files.
 - Do not call the UFU traffic "exfiltrated data": its dnscat2 packets are empty.
 - Do not quote single-seed cross-dataset numbers for the tree models (XGBoost recall ranges from 0.60 to 0.83). Use the five-seed means.
+- Do not add code that executes commands or touches the network to `src/response` (tests/test_response_guard.py fails). Recommendations stay text; automatic blocking is out of scope.
+- Do not present the alert-layer numbers as a benchmark: one client, and the destination separates the classes.
 
 ## 12. Session of 2026-12-17
 - The README was redesigned on GitHub by the user (`2fd3590`); the local handoff commit was rebased on top of it. Keep that design.
@@ -122,3 +126,14 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Consequence: the destination address alone separates the classes in this testbed. Never use an IP as a model feature. Any grouping by (src_ip, dst_ip) is a demonstration of an alert layer, not a benchmark, and the docs must say so.
 - The pending work of sessions 2026-12-17 was committed and pushed as: c5c2a5e (seed stability), 09c7ad9 (UFU table and payload audit), 26ae16c (cross-dataset), 8b692f1 (host audit), 3025534 (dashboard tab), 91a6fc6 (docs and figures), then this handoff update.
 - Commit rules from the user: explicit paths only (never `git add .` or `-A`); run `python -m pytest -q` and `git ls-files | Select-String -Pattern 'data/raw|\.parquet|\.joblib|\.env$|\.venv'` before each commit; push after each commit; never force-push. The leak check always prints `data/raw/.gitkeep` and `data/raw/README.md`: these two placeholders hold no data and have been tracked since the first commit (661e2e2). Every other match is a real problem.
+
+## 14. Alert layer and dry-run response (2026-12-18)
+- Step log with commit hashes: `docs/CHANGELOG_AGENT.md`. Report section 5.8.
+- `build_events_table`: 425,141 events, 251,568 rule matches, identical to dns_queries row by row (`events_table_report.txt`).
+- `src/response/aggregation.py`: Logistic Regression + sigmoid (Brier difference with uncalibrated only 1.44e-06), policy-B tau 0.51. Validation sessions: light-day attacks + `benign` + `benign_1`; test: heavy-day attacks + `benign_heavy_1/2/3` + `benign_2`. Grid chosen W = 10 s, N = 5, p = 0.9 for both groupings. Test: 6/6 sessions detected, mean delay 6.6 s (max 9.3 s), 0 false-alert windows in 18.4 (src_dst) and 17.2 (src_only) benign hours (`alerts_summary.csv`).
+- Thin margin: a benign punycode burst (`xn--...` names) in `benign_heavy_1` reached 11 MALICIOUS of 14 events (share 0.79); only p = 0.9 kept it quiet. The same names appear in validation (14 of 18, share 0.78).
+- Leakage: 60% of event names are in the training split (the detector was trained on a random split of unique names from all captures). Unseen-only windows: mean delay 11.2 s, 94% of attack windows alerted; seen-only windows: 1 false alert.
+- Window timeline: `data/processed/alerts_windows.parquet` (git-ignored; the CSV was 7.6 MB). The dashboard page shows a rebuild hint when it is missing.
+- `src/response/planner.py`: 24 recommendations (one incident per attack session and grouping), all to 192.168.20.72; example netsh/iptables rules as text, marked NOT EXECUTED. `tests/test_response_guard.py` forbids command/network code in `src/response`.
+- Figure `docs/figures/alerts_timeline.png` (`python -m src.experiments.plot_alerts`).
+- The machine had only about 2 GB of free RAM at one point; the dashboard tests then took 774 s instead of about 12 s.

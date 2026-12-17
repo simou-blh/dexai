@@ -8,7 +8,9 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **REVIEW prevents most silent misses, at a high price.** With thresholds tuned on CIC only, Random Forest misses none of the tunnel queries and XGBoost 4%. But 90 to 96% of those queries go to REVIEW instead of raising an alert, and so do 19 to 36% of benign queries.
 - **Calibration helps only for the kind of shift it was fitted on.** Fitted on clean data, isotonic calibration is harmful under synthetic stress. Fitted on stressed data, it is the best or close to the best option there, yet it raises false positives sharply on the real shift.
 - **Two public datasets do not contain what their labels suggest.** The CIC CSV files lack the exfiltration queries, so we rebuilt the labels from the packet captures. The dnscat2 packets of UFU-Do53-EXF carry no data bytes in either direction.
+- **The tree models depend on one constant string.** dnscat2 starts its names with "dnscat." when no domain is set. Without that text, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
+- **An alert layer on top of the per-query decisions works in this lab, with a thin margin.** On the held-out heavy-day captures it flags all 6 attack sessions after 6.6 s on average and raises no false alert in 17 to 18 hours of benign traffic. One benign window of internationalised domain names reached 11 MALICIOUS queries out of 14 and stayed below the alert rule only because of the 90% share condition. This testbed has one client, so it is a demonstration, not a benchmark. The project only writes recommendations; nothing is blocked.
 
 ![Cross-dataset results](figures/cross_dataset.png)
 
@@ -76,6 +78,8 @@ Trained on CIC, tested on UFU-Do53-EXF, threshold 0.5, five seeds (mean +/- stan
 - This gain does not carry over to the real shift. On UFU, the same shift-aware isotonic calibration worsens the Brier score of LogReg (0.011 to 0.077), RF (0.070 to 0.079) and XGBoost (0.086 to 0.324). It finds nearly all tunnel queries but raises the false-positive rate to 0.18, 0.15 and 0.52.
 - H2 is conditionally supported: calibration improves reliability when the fitting data represent the shift, and can harm it otherwise.
 
+![Reliability diagrams](figures/reliability_diagrams.png)
+
 ### 5.5 Selective classification (RQ3)
 - Synthetic stress: a threshold from clean validation (policy A) never abstains. One from shift-aware validation (policy B) sends 54.4% to REVIEW at mimicry 0.2 and cuts the accepted false negatives of XGBoost from 13,800 to 288.
 - The target was not always reachable. For uncalibrated XGBoost no threshold met the 0.5% target on validation in any of five seeds, so the code used the largest value (0.999). Its results come without the intended guarantee.
@@ -91,6 +95,8 @@ Trained on CIC, tested on UFU-Do53-EXF, threshold 0.5, five seeds (mean +/- stan
 - REVIEW works as a safety net: Random Forest goes from missing 29% of the tunnel queries to missing none. It is not a detector: almost nothing raises an alert, and a fifth to a third of benign names would need inspection. In practice a jump in the REVIEW rate is best read as a warning that the traffic has changed and the model needs retraining.
 - H3 is supported, with a coverage cost that is too high for routine use of the tree models.
 
+![Risk and coverage](figures/risk_coverage.png)
+
 ### 5.6 Explainability (RQ4)
 - Entropy dominates (importance share 0.50 to 0.66), followed by longest digit run.
 - Under natural training scenarios the XGBoost importance ranking is stable (Spearman 0.94 to 1.0; with six features 0.943 is one adjacent swap).
@@ -99,12 +105,43 @@ Trained on CIC, tested on UFU-Do53-EXF, threshold 0.5, five seeds (mean +/- stan
 - The real shift agrees with this weakness: unique-character ratio falls from 0.62 in CIC attacks to 0.43 in dnscat2 names. Nearly all dnscat2 names lie below the 1st percentile of the training attacks, for this feature and for entropy.
 - SHAP values explain model behaviour, not causes.
 
+![Global SHAP importance](figures/shap_global.png)
+![SHAP stability across scenarios](figures/shap_stability.png)
+![Local SHAP explanation](figures/shap_local.png)
+
 ### 5.7 Cost (RQ5)
 - Calibrator fit 2 to 16 ms; apply about 0.02 to 0.03 ms per 1,000 queries; REVIEW decision about 0.07 ms per 1,000.
 - Training: LogReg 0.12 s, XGBoost 0.73 s, RF 6.8 s. Single-query latency: 0.26 ms, 0.72 ms, 28 ms. Model size: 1.3 KB, 252 KB, 2.7 MB.
 - End to end (feature extraction, detection, isotonic calibration, decision): 8.5 to 13.3 ms per 1,000 queries (about 75,000 to 117,000 queries per second on one machine).
 - SHAP per 1,000 rows: about 0.02 ms (LogReg), 57 ms (XGBoost), 1,376 ms (RF).
 - H5 is supported. Raw PCAP parsing is not included in these timings.
+
+### 5.8 Alert layer and dry-run response (demonstration)
+**Read this first.** In CIC-Bell-DNS-EXF-2021 one client (192.168.20.38) sends all 425,141 queries; all 251,568 rule matches go to 192.168.20.72 and all other queries to 8.8.8.8 (`results/tables/phase2_hosts_report.txt`, `events_table_report.txt`). The destination address alone therefore separates the classes, and the names are cut to 41 visible characters. Addresses are used only to group events, never as features. The results below show how an alert layer behaves; they do not measure how it would perform on a real network.
+
+Method (`src/response/aggregation.py`):
+- Event table: one row per query, not deduplicated, same label rule (`src/data/build_events_table.py`).
+- Detector: Logistic Regression on the six lexical features, fitted as in `export_artifacts`. It is the only model that keeps its recall on the other tool (0.9995, and 0.9818 without "dnscat."; `cross_dataset_seeds_report.txt`) and the only one that met the 0.5% selective-risk target in 5 of 5 seeds (`seed_stability_summary.csv`).
+- Calibration: sigmoid, chosen on validation events (Brier 0.000361 against 0.000362 uncalibrated, a negligible difference); REVIEW threshold 0.51 (policy B) (`alerts_report.txt`).
+- Each event becomes BENIGN, MALICIOUS or REVIEW. Events are counted in fixed windows per capture, grouped by (source, destination) or by source only. A window alerts when it holds at least N MALICIOUS events and their share of all events is at least p. REVIEW never alerts.
+- Sessions are split, never mixed: validation = the six light-day attack captures, `benign` and `benign_1`; test = the six heavy-day attack captures, `benign_heavy_1/2/3` and `benign_2`. Window (10 to 300 s), N (1 to 50) and p (0.05 to 0.9) are chosen on validation only: zero false-alert windows first, then fewest missed sessions, then smallest mean delay. Both groupings select W = 10 s, N = 5, p = 0.9. With the default 60 s window the best setting would be N = 20, p = 0.9, with a mean validation delay of 37.2 s.
+
+Results on the test sessions (`alerts_summary.csv`, `alerts_sessions.csv`):
+
+| Grouping | Attack sessions detected | Mean delay (max) | Attack windows alerted | False-alert windows | Benign hours |
+|---|---|---|---|---|---|
+| source and destination | 6 of 6 | 6.6 s (9.3 s) | 99.99% | 0 | 18.4 |
+| source only | 6 of 6 | 6.6 s (9.3 s) | 99.7% | 0 | 17.2 |
+
+- The delay counts until the end of the first alerted window, so most of it is the 10 s window itself.
+- "Benign hours" are non-empty benign windows times the window length (time with traffic, not clock time).
+- Grouping by source and destination is trivial here. Grouping by source only puts benign and attack queries in the same windows and is the more honest test; in this capture set the two give almost the same result because attack captures contain few benign queries (0 to 235 per file, `phase2_hosts.csv`).
+- **Thin margin.** The test session `benign_heavy_1` contains a window with 11 MALICIOUS events out of 14 (share 0.79). It did not alert only because p = 0.9. The names are internationalised domain names in punycode (`xn--...`, mostly Japanese sites), which look random to lexical features. The same names occur in a validation window (14 of 18, share 0.78), so the share threshold was in effect tuned on them. Seven validation and twelve test benign windows hold at least two MALICIOUS events.
+- **Leakage check.** 60% of the event names (both classes) are in the training split, because the detector was trained on a random 60% of unique names from all captures. Per event, results hardly change: on test, benign names are flagged MALICIOUS at a rate of 0.0005 when seen and 0.0007 when unseen, and every rule match is flagged in both groups (`alerts_events.csv`). Windowed on unseen names only, all 6 sessions are still detected, the mean delay grows to 11.2 s (max 22.9 s) and 94% of attack windows alert. Windowed on seen names only, one false-alert window appears (0.06 per benign hour), because removing the unseen benign queries raises the MALICIOUS share of the punycode window.
+
+![Alert timeline](figures/alerts_timeline.png)
+
+Dry-run response (`src/response/planner.py`): consecutive alert windows of one session and host are merged into an incident (gap of at most 300 s). Each incident gets one recommendation (`results/tables/response_plan.json`, `.txt`): host, destination, evidence (counts, share, time range, windows), analyst actions (investigate, find the process, check the destination, block only after approval, record and roll back) and example Windows `netsh` and Linux `iptables` rules written as text and marked NOT EXECUTED. There are 24 recommendations: one per attack session (6 validation, 6 test) for each grouping, all pointing at 192.168.20.72, and none for benign sessions. Nothing in `src/response` can run a command or open a connection; `tests/test_response_guard.py` enforces it.
 
 ## 6. Hypotheses
 | | Verdict | Evidence |
@@ -125,18 +162,23 @@ Trained on CIC, tested on UFU-Do53-EXF, threshold 0.5, five seeds (mean +/- stan
 - On CIC, long benign names (25 visible characters or more, 2.8% of benign test queries) have a false-positive rate of 1.2 to 1.8% with the full feature set, far above the headline FPR.
 - Detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation.
 - Stateful features could not be reproduced (DNSDB lookups).
-- This is a research prototype, not a production monitor.
+- The alert layer is tested on one lab client whose attack traffic goes to its own server; the destination address alone separates the classes. Its delays and false-alert counts are not estimates for a real network. Its share threshold sits only just above a benign burst of internationalised domain names seen in both splits.
+- The detector behind the alert layer was trained on a random 60% of unique names from all captures, including the test captures; 60% of test events have a name seen in training.
+- The response planner only writes text. The example firewall rules were never run or tested. Automatic blocking is out of scope.
+- This is a research prototype, not a production monitor, and it does not protect any network.
 
 ## 8. Future work
 - Train on several tools and test on one left out, with data-carrying tunnels (the public DNS-Tunnel-Datasets of Gao et al. cover about ten tools).
 - Use the REVIEW rate as a drift alarm and measure how fast it reacts.
 - Abstention with coverage guarantees (conformal prediction), already explored for DNS tunnelling.
 - Aggregate queries per domain. Complete the systematic literature review.
+- Test the alert layer on captures with several clients and a shared resolver, train the detector on captures that are kept out of the evaluation, and handle internationalised domain names (punycode) explicitly.
 
 ### Deviations from specification v2.0
 - Features come from the query name, not from the 30 CSV features; CIC labels come from a packet rule, not from folders or time windows.
 - Stateful features, Isolation Forest (optional) and the DoH data were not used. BCCC-CIC-Bell-DNS-2024 was rejected because it is derived from the primary dataset.
 - A synthetic stress test, an ablation, a five-seed study and two dataset audits were added.
+- An alert layer (time windows per host) and a response planner were added. The planner is dry-run only: it writes recommendations and example rules as text and never blocks or executes anything. Automatic blocking stays out of scope.
 
 ## 9. Reproducibility
 See the README for the ordered list of commands. Raw data are not distributed; see the dataset license and citation.

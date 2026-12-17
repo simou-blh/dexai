@@ -42,3 +42,10 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - New `tests/test_dashboard.py`: every one of the 7 pages runs under `streamlit.testing.v1.AppTest` without an exception, and the alert page shows the dry-run banner (8 tests).
 - Headless boot check: `python -m streamlit run dashboard/app.py --server.headless true --server.port 8599` answered `ok` on `/_stcore/health` after about 2 s and served the root page (HTTP 200); the server was then stopped. Nobody looked at the rendered page in a browser.
 - With only about 2 GB of free memory the dashboard tests took 774 s instead of about 11 s; the code did not change between the two runs.
+
+## Step 5: docs and figures (2026-12-18)
+- New figure `docs/figures/alerts_timeline.png` from `src/experiments/plot_alerts.py`: (a) first 5 minutes of the test attack session heavy_text, (b) the test benign session benign_heavy_1 with the alert count threshold. Drawing it exposed a near-miss: one benign window with 11 MALICIOUS of 14 events (share 0.79) made of punycode names (`xn--...`); the same names give 14 of 18 (share 0.78) in a validation window.
+- `docs/DEXAI_report.md`: summary bullets for the "dnscat." dependence and the alert layer; new section 5.8 (alert layer and dry-run response, with the testbed caveat, test table, near-miss and leakage check); all seven figures now shown next to their sections; limitations (one client, training names, dry-run only); future work; deviation from v2.0 (dry-run recommendations only, automatic blocking out of scope).
+- `README.md`: findings 5 and 6 and the new figure; module map with `src/response`; seven dashboard pages; full reproduce order; roadmap; repository tree.
+- `docs/HANDOFF.md`: module map, reproduce order, open tasks, things not to do, new section 14.
+- New `docs/PRESENTATION_OUTLINE.md`: 10 slides, each with three or four bullets, numbers with their source file, and the figure to show. No pptx built.
