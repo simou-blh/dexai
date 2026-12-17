@@ -64,18 +64,19 @@ def page_overview():
         "time-window based and mostly background traffic).\n"
         "- In-distribution and on natural held-out splits every model scores above "
         "99.9%: the task is easy (one tool, one domain, one encoding).\n"
-        "- Degradation appears only under SYNTHETIC feature-space stress, where models "
-        "become confidently wrong, mostly by missing attacks.\n"
-        "- Isotonic calibration fitted on clean validation data worsened calibration "
-        "under shift; sigmoid is close to uncalibrated.\n"
-        "- A threshold chosen on clean validation never abstains; one chosen on "
-        "shift-perturbed validation cuts accepted errors at a coverage cost.\n"
+        "- On another dataset and tool (UFU-Do53-EXF, dnscat2), recall falls to 71% for "
+        "Random Forest and XGBoost; Logistic Regression keeps 99.9% (five-seed means).\n"
+        "- With REVIEW, Random Forest misses no tunnel query there, but 96% of them and "
+        "19% of benign queries go to REVIEW.\n"
+        "- Calibration helps only for the kind of shift it was fitted on: tuned on "
+        "synthetic stress, it raises false positives on the real shift.\n"
         "- Calibration and the REVIEW decision add negligible cost; SHAP is the only "
         "expensive part (Random Forest most).")
     st.subheader("Limitations")
     st.markdown(
-        "- Single dataset, one exfiltration tool and domain; PCAPs are truncated "
-        "(96-byte snaplen), so the visible query name is cut.\n"
+        "- Trained on one dataset and tool; its PCAPs are truncated (96-byte snaplen), "
+        "so only 41 characters of a query name are visible.\n"
+        "- The UFU tunnel traffic is idle polling without data, not data exfiltration.\n"
         "- Stress tests are synthetic perturbations, not real traffic.\n"
         "- Long benign names have a much higher false-positive rate than the headline.\n"
         "- Research prototype only: not a production monitor.")
@@ -98,8 +99,8 @@ def page_detection():
     tau = st.slider("Confidence threshold (below it the decision is REVIEW)",
                     0.5, 0.999, tau0, 0.001, key=f"tau_{mname}_{method}")
     st.caption(f"Default = shift-aware validation threshold (policy B) = {tau0:.3f}. "
-               "Models were trained on capture-truncated names from one dataset; "
-               "results on other captures are unvalidated.")
+               "Models were trained on names cut at 41 characters, from one tool. On another "
+               "tool the tree models missed many tunnel queries (see Experiments).")
     default = ("www.google.com\n0.J4HgHlgzQH6j0ZYg822fnjet1rH6nhslzKFceUM\n"
                "init.KNUGC2CNMFTWQ43POVSC43LQGN6DGOBQGY3Q\ndns.google")
     text = st.text_area("Query names (one per line)", default, height=130)
@@ -200,7 +201,8 @@ def page_explainability():
 
 def page_experiments():
     st.header("Experimental results")
-    t1, t2, t3, t4 = st.tabs(["Baseline", "Natural shift", "Synthetic stress", "Cost"])
+    t1, t2, t5, t3, t4 = st.tabs(["Baseline", "Natural shift", "Other dataset",
+                                  "Synthetic stress", "Cost"])
     with t1:
         b = table("baseline_metrics")
         if b is not None:
@@ -209,6 +211,15 @@ def page_experiments():
         s = table("shift_metrics")
         if s is not None:
             st.dataframe(s.sort_values("f1").round(5))
+    with t5:
+        st.caption("Trained and tuned on CIC-Bell-DNS-EXF-2021, tested on UFU-Do53-EXF (dnscat2 "
+                   "polling, no data). 'no_prefix' removes the constant 'dnscat.' text. "
+                   "Mean of five seeds.")
+        image("cross_dataset.png", "Detection and REVIEW on another tool")
+        x = table("cross_dataset_seeds")
+        if x is not None:
+            st.dataframe(x.drop(columns="seed").groupby(["view", "model", "calibration"])
+                         .mean().round(4).reset_index())
     with t3:
         m = table("stress_metrics")
         if m is not None:
