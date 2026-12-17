@@ -49,3 +49,9 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - `README.md`: findings 5 and 6 and the new figure; module map with `src/response`; seven dashboard pages; full reproduce order; roadmap; repository tree.
 - `docs/HANDOFF.md`: module map, reproduce order, open tasks, things not to do, new section 14.
 - New `docs/PRESENTATION_OUTLINE.md`: 10 slides, each with three or four bullets, numbers with their source file, and the figure to show. No pptx built.
+
+## Step 6: final verification (2026-12-18)
+- Full suite in the working copy: 71 passed.
+- Fresh clone of https://github.com/simou-blh/dexai-dns-exfiltration-detection.git at 1bce9eb into a temporary folder, new venv with Python 3.13.18, `pip install -r requirements.txt` (exit 0), `python -m pytest -q`: 71 passed in 22.90 s, without any dataset, model or processed file. The temporary folder was then deleted.
+- Leak check: only `data/raw/.gitkeep` and `data/raw/README.md` (the two allowed placeholders).
+- README status line added. `git status` clean and `main` equal to `origin/main` after the last push (checked after this commit).

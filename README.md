@@ -14,6 +14,8 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-research%20prototype%20v2.0-blue)
 
+**Status (2026-12-18):** research prototype complete: detection, calibration, REVIEW, SHAP, cross-dataset test, alert layer and dry-run recommendations. 71 tests pass, also in a fresh clone. Not a production system; it blocks nothing.
+
 [Overview](#-overview) · [Findings](#-key-findings) · [The Problem](#-the-problem) · [Approach](#-approach) · [Architecture](#-architecture) · [Datasets](#-datasets) · [Experiments](#-experiments) · [Dashboard](#-dashboard) · [Quick Start](#-quick-start) · [Roadmap](#-roadmap) · [Limitations](#-scope-limitations--ethics)
 
 </div>
