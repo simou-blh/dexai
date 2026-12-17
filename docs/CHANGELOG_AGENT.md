@@ -34,3 +34,11 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - Output: `results/tables/response_plan.json` and `response_plan.txt`. 24 recommendations: one incident for each of the 12 attack sessions (6 validation, 6 test) in each of the two groupings, every one pointing at 192.168.20.72. No incident in benign sessions.
 - New `tests/test_response_guard.py`: parses every module of `src/response` and fails on imports of subprocess, os, socket, network or process modules and on calls such as system(), eval() or exec(); a second test checks that the guard catches such code.
 - New `tests/test_planner.py` (4 tests on synthetic alert windows).
+
+## Step 4: dashboard page (2026-12-18)
+- New page "Alerts and response (dry-run)" in `dashboard/app.py`: red banner "Recommendations only. Nothing is blocked.", testbed caveat, summary table (`alerts_summary.csv`), grouping and session selectors, window timeline (events, MALICIOUS and REVIEW per window, alert windows marked), alert-window table and the recommendations of `response_plan.json` with their example rules marked NOT EXECUTED.
+- The window timeline needs `data/processed/alerts_windows.parquet` (not versioned); without it the page shows how to rebuild it instead of failing.
+- Figures now fall back to `docs/figures` when `results/figures` (git-ignored) is empty, so a fresh clone shows them.
+- New `tests/test_dashboard.py`: every one of the 7 pages runs under `streamlit.testing.v1.AppTest` without an exception, and the alert page shows the dry-run banner (8 tests).
+- Headless boot check: `python -m streamlit run dashboard/app.py --server.headless true --server.port 8599` answered `ok` on `/_stcore/health` after about 2 s and served the root page (HTTP 200); the server was then stopped. Nobody looked at the rendered page in a browser.
+- With only about 2 GB of free memory the dashboard tests took 774 s instead of about 11 s; the code did not change between the two runs.

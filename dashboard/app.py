@@ -4,6 +4,7 @@ Run from the project root:  python -m streamlit run dashboard/app.py
 The scientific contribution is the experimental methodology and results,
 not this interface. REVIEW means "abstain"; it is not an attack label.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -19,7 +20,10 @@ import streamlit as st
 
 TABLES = ROOT / "results" / "tables"
 FIGS = ROOT / "results" / "figures"
+DOC_FIGS = ROOT / "docs" / "figures"
 ART = ROOT / "models" / "dexai_artifacts.joblib"
+ALERT_WINDOWS = ROOT / "data" / "processed" / "alerts_windows.parquet"
+PLAN = TABLES / "response_plan.json"
 MAX_ROWS = 20000
 
 
@@ -32,9 +36,11 @@ def table(name):
 
 
 def image(name, caption):
-    p = FIGS / name
-    if p.exists():
-        st.image(str(p), caption=caption)
+    for folder in (FIGS, DOC_FIGS):      # results/figures is git-ignored; docs/figures is versioned
+        p = folder / name
+        if p.exists():
+            st.image(str(p), caption=caption)
+            return
 
 
 def level(s):
@@ -234,11 +240,109 @@ def page_experiments():
                 st.dataframe(d.round(3))
 
 
+@st.cache_data
+def load_alert_windows():
+    return pd.read_parquet(ALERT_WINDOWS) if ALERT_WINDOWS.exists() else None
+
+
+@st.cache_data
+def load_plan():
+    return json.loads(PLAN.read_text(encoding="utf-8")) if PLAN.exists() else None
+
+
+def page_alerts():
+    st.header("Alerts and response (dry-run)")
+    st.error("Recommendations only. Nothing is blocked.")
+    st.caption("Demonstration on CIC-Bell-DNS-EXF-2021, not a benchmark: one client sends every "
+               "query and the destination address alone separates the classes in this testbed. "
+               "IP addresses are used for grouping only, never as model features. Settings were "
+               "chosen on validation sessions (light day + benign_1) and evaluated once on test "
+               "sessions (heavy day + benign_2). REVIEW never raises an alert.")
+    summ = table("alerts_summary")
+    if summ is not None:
+        st.subheader("Summary")
+        st.dataframe(summ[["grouping", "split", "subset", "window", "n_min", "share_min",
+                           "attack_sessions", "missed_sessions", "delay_mean_s", "delay_max_s",
+                           "benign_hours", "false_alert_windows",
+                           "false_alerts_per_benign_hour"]].round(3), hide_index=True)
+
+    w = load_alert_windows()
+    if w is None:
+        st.info("Window timeline not found: run `python -m src.response.aggregation` "
+                "(it writes data/processed/alerts_windows.parquet, which is not versioned).")
+        return
+    c1, c2 = st.columns(2)
+    grouping = c1.radio("Grouping", ["src_only", "src_dst"], horizontal=True,
+                        help="src_only mixes benign and attack events in the same windows; "
+                             "src_dst is trivial here because the destination separates the classes.")
+    sessions = sorted(w["session"].unique())
+    session = c2.selectbox("Session", sessions,
+                           index=sessions.index("heavy_audio") if "heavy_audio" in sessions else 0)
+    d = w[(w["grouping"] == grouping) & (w["session"] == session)].copy()
+    d["time"] = pd.to_datetime(d["win_start"], unit="s")
+    split = d["split"].iloc[0] if len(d) else "?"
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Split", split)
+    k2.metric("Windows", f"{d['win_start'].nunique():,}")
+    k3.metric("Alert windows", f"{int(d['alert'].sum()):,}")
+    k4.metric("False-alert windows", f"{int((d['alert'] & ~d['attack_window']).sum()):,}")
+
+    st.subheader("Window timeline")
+    t = d.groupby("time", as_index=False).agg(events=("n_events", "sum"),
+                                              malicious=("n_malicious", "sum"),
+                                              review=("n_review", "sum"), alert=("alert", "max"))
+    long = t.melt(id_vars=["time", "alert"], value_vars=["events", "malicious", "review"],
+                  var_name="count", value_name="value")
+    fig = px.line(long, x="time", y="value", color="count",
+                  labels={"time": "window start (UTC)", "value": "events per window"})
+    alerts = t[t["alert"]]
+    if len(alerts):
+        fig.add_scatter(x=alerts["time"], y=alerts["malicious"], mode="markers",
+                        name="alert window", marker={"symbol": "triangle-up", "size": 8})
+    st.plotly_chart(fig)
+
+    st.subheader("Alert windows")
+    a = d[d["alert"]]
+    if a.empty:
+        st.write("No alert in this session.")
+    else:
+        cols = ["time", "group_key", "n_events", "n_malicious", "n_review", "mal_share",
+                "mal_top_dst", "attack_window"]
+        st.dataframe(a[cols].head(MAX_ROWS).assign(mal_share=lambda x: x["mal_share"].round(3)),
+                     hide_index=True)
+
+    st.subheader("Recommendations")
+    plan = load_plan()
+    if plan is None:
+        st.info("No recommendations file: run `python -m src.response.planner`.")
+        return
+    recs = [r for r in plan["recommendations"]
+            if r["session"] == session and r["grouping"] == grouping]
+    if not recs:
+        st.write("No recommendation for this session.")
+    for i, r in enumerate(recs, 1):
+        e = r["evidence"]
+        with st.expander(f"Incident {i}: host {r['host']} -> {r['destination']} "
+                         f"({e['malicious_events']:,} MALICIOUS events, {e['alert_windows']} windows)",
+                         expanded=(i == 1)):
+            st.warning(r["status"])
+            st.write(f"From {e['first_event']} to {e['last_event']} ({e['duration_s']} s). "
+                     f"{e['malicious_events']:,} of {e['events']:,} events MALICIOUS "
+                     f"(share {e['malicious_share']}), {e['review_events']:,} REVIEW. "
+                     f"Rule: {e['rule']}.")
+            st.markdown("**Suggested analyst actions**")
+            st.markdown("\n".join(f"{k}. {x}" for k, x in enumerate(r["suggested_actions"], 1)))
+            fw = r["example_firewall_rules"]
+            st.markdown(f"**Example firewall rules: {fw['status']}**")
+            st.code("\n".join(fw["windows_netsh"] + [""] + fw["linux_iptables"]), language="text")
+
+
 def main():
     st.set_page_config(page_title="DEXAI", layout="wide")
     pages = {"Overview": page_overview, "Detection": page_detection,
              "Reliability": page_reliability, "Selective classification": page_selective,
-             "Explainability": page_explainability, "Experiments": page_experiments}
+             "Explainability": page_explainability, "Experiments": page_experiments,
+             "Alerts and response (dry-run)": page_alerts}
     choice = st.sidebar.radio("Page", list(pages))
     pages[choice]()
 
