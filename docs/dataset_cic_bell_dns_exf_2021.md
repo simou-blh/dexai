@@ -20,7 +20,7 @@ Filled from the dataset page and from our own inspection reports in
 - Attack tool: DNSExfiltrator, base64URL, 500 ms throttling, attacker domain cicresearch.ca
 - Light and heavy file transfers (audio, compressed, exe, image, text, video) over five days; benign queries to Alexa-top domains
 - Captured with TCPDump on the victim side; the authors label by timestamp
-- Capture snap length measured by us: 96 bytes in every file (query names are cut at 53 characters)
+- Capture snap length measured by us: 96 bytes in every file (query names are cut at 41 characters)
 - Day-1 benign traffic is reused in both the light and the heavy groups in the authors' tables
 
 ## 4. Schema used by this project
@@ -47,4 +47,5 @@ Filled from the dataset page and from our own inspection reports in
 - Stateful features need DNSDB lookups and cannot be reproduced; stateful attack rows are about 99% duplicates
 
 ## 8. Compatibility with other datasets
-- Not evaluated. BCCC-CIC-Bell-DNS-2024 and UFU-Do53/DoH-EXF were not used (future work).
+- UFU-Do53-EXF: compatible after cutting its names to 41 characters; used as independent test data (see `dataset_ufu_do53_exf.md`).
+- BCCC-CIC-Bell-DNS-2024: derived from this dataset, so not independent; not used.

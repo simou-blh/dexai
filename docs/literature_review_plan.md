@@ -1,6 +1,8 @@
 # Literature review plan (novelty check)
 
-Status: NOT DONE. The references below come from the v2.0 specification and have
+Status: SUPERSEDED by `literature_review.md` (scoping review, 2026-12-17). Kept for the decision rule.
+
+Original status: NOT DONE. The references below come from the v2.0 specification and have
 not been verified or read by the project team. Do not cite them as support for
 any claim until the "Answers" table is filled in from the papers themselves.
 

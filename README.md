@@ -14,7 +14,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-research%20prototype%20v2.0-blue)
 
-[Overview](#-overview) · [The Problem](#-the-problem) · [Approach](#-approach) · [Architecture](#-architecture) · [Datasets](#-datasets) · [Experiments](#-experiments) · [Dashboard](#-dashboard) · [Quick Start](#-quick-start) · [Roadmap](#-roadmap) · [Limitations](#-scope-limitations--ethics)
+[Overview](#-overview) · [Findings](#-key-findings) · [The Problem](#-the-problem) · [Approach](#-approach) · [Architecture](#-architecture) · [Datasets](#-datasets) · [Experiments](#-experiments) · [Dashboard](#-dashboard) · [Quick Start](#-quick-start) · [Roadmap](#-roadmap) · [Limitations](#-scope-limitations--ethics)
 
 </div>
 
@@ -33,7 +33,20 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 | 🔍 **Explainability** | *Which DNS features drove this decision?* | SHAP (global + local) |
 | 🌊 **Distribution Shift** | *Does it still work on traffic it has not seen?* | Cross-condition / cross-dataset evaluation |
 
-> **Scientific positioning.** DEXAI does **not** claim to be the first to use calibration, selective prediction, or SHAP in cybersecurity. Its contribution is the **experimental study of these mechanisms together, for DNS exfiltration, under changing traffic conditions**. Originality remains provisional until a systematic literature review confirms it.
+> **Scientific positioning.** DEXAI does **not** claim to be the first to use calibration, selective prediction, or SHAP in cybersecurity. Its contribution is the **experimental study of these mechanisms together, for DNS exfiltration, under changing traffic conditions**. Our scoping review found earlier work on each mechanism separately ([details](docs/literature_review.md)).
+
+---
+
+## 📈 Key Findings
+
+![Cross-dataset results](docs/figures/cross_dataset.png)
+
+1. **A near-perfect score did not mean a reliable detector.** Every model exceeds 99.9% accuracy on its own dataset. On traffic from another tool, Random Forest and XGBoost detect only 71% of the tunnel queries. Logistic Regression keeps 99.9%.
+2. **`REVIEW` prevents most silent misses, at a high price.** Random Forest goes from missing 29% of the tunnel queries to missing none, but 96% of them, and 19% of benign queries, then need a human.
+3. **Calibration helps only for the kind of shift it was fitted on.** Tuned on synthetic stress, it works there and raises false positives on the real shift.
+4. **Public labels need checking.** The CIC CSV files lack the exfiltration queries, and the UFU-Do53-EXF tunnel packets carry no data.
+
+Full results, limits and evidence: [docs/DEXAI_report.md](docs/DEXAI_report.md).
 
 ---
 
@@ -115,8 +128,8 @@ flowchart LR
 flowchart TB
     subgraph DATA["① Data"]
         D1[("DNS datasets<br/>CIC-Bell-DNS-EXF-2021 and others")] --> D2["Acquisition<br/>load · validate · label check"]
-        D2 --> D3["Preprocessing<br/>missing · duplicates · encoding · scaling<br/>(fit on train only)"]
-        D3 --> D4["Feature analysis"]
+        D2 --> D3["Preprocessing<br/>labels rebuilt from PCAPs · deduplication"]
+        D3 --> D4["Six lexical features<br/>of the query name"]
     end
 
     subgraph ML["② Detection engine"]
@@ -157,13 +170,13 @@ flowchart TB
 
 | Layer | Path | Responsibility |
 | --- | --- | --- |
-| Data | `src/data/` | `loader.py`, `preprocessing.py`, `validation.py` |
+| Data | `src/data/` | `inspect_*.py` (audits), `build_query_table.py`, `build_features.py`, `build_ufu_table.py` |
 | Models | `src/models/` | `random_forest.py`, `xgboost_model.py`, `logistic_regression.py` |
 | Reliability | `src/reliability/` | `calibration.py`, `selective_classification.py` |
 | Explainability | `src/explainability/` | `shap_analysis.py` |
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
-| Experiments | `src/experiments/` | `baseline.py`, `distribution_shift.py`, `comparison.py` |
-| UI | `dashboard/` | Streamlit app and pages |
+| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `export_artifacts` |
+| UI | `dashboard/` | `app.py`, a six-page Streamlit app |
 
 ---
 
@@ -171,9 +184,9 @@ flowchart TB
 
 | Dataset | Role | Notes |
 | --- | --- | --- |
-| **[CIC-Bell-DNS-EXF-2021](https://www.unb.ca/cic/datasets/dns-exf-2021.html)** | 🥇 Primary | 641,642 benign · 53,978 light-attack · 323,698 heavy-attack · 30 features (14 stateless + 16 stateful) |
-| **[BCCC-CIC-Bell-DNS-2024](https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/malicious-dns-and-attacks-bccc-cic-bell-dns-2024/)** | Candidate independent evaluation | Usable only if features and labels are truly compatible |
-| **UFU-Do53-EXF / UFU-DoH-EXF** ([paper](https://arxiv.org/abs/2611.36105)) | Candidate stress test | DoH has different observability; DEXAI does **not** inspect encrypted payloads |
+| **[CIC-Bell-DNS-EXF-2021](https://www.unb.ca/cic/datasets/dns-exf-2021.html)** | 🥇 Primary | We use the **PCAPs**, not the provided CSVs: 425,141 queries, 357,450 after deduplication ([why](docs/dataset_cic_bell_dns_exf_2021.md)) |
+| **[BCCC-CIC-Bell-DNS-2024](https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/malicious-dns-and-attacks-bccc-cic-bell-dns-2024/)** | Not used | Derived from the primary dataset, so not an independent test |
+| **UFU-Do53-EXF** ([paper](https://arxiv.org/abs/2611.36105), [data](https://github.com/CborgesUFU/DNS-360-Dataset)) | 🧪 Independent evaluation | Different tool (dnscat2), lab and benign domains. CC BY-NC 4.0. The DoH part is not used |
 
 **Selection rule:** a dataset is used for independent evaluation *only if* its feature definitions allow a technically meaningful comparison. Matching column names are not enough.
 
@@ -280,9 +293,28 @@ copy .env.example .env              # cp .env.example .env on Linux / macOS
 # 5. Verify the setup
 python -m pytest -v
 
-# 6. Launch the dashboard
+```
+
+**Reproduce the results.** Download the PCAPs of CIC-Bell-DNS-EXF-2021 into `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` and the UFU-Do53-EXF captures into `data/raw/UFU-EXF/Do53/`, then run in this order:
+
+```powershell
+python -m src.data.build_query_table
+python -m src.data.build_features
+python -m src.data.build_ufu_table
+python -m src.experiments.baseline
+python -m src.experiments.distribution_shift
+python -m src.experiments.stress_shift
+python -m src.experiments.reliability
+python -m src.experiments.seed_stability
+python -m src.experiments.cross_dataset
+python -m src.experiments.explainability
+python -m src.experiments.benchmark
+python -m src.experiments.ablation
+python -m src.experiments.export_artifacts
 streamlit run dashboard/app.py
 ```
+
+The dashboard needs the output of `export_artifacts`, so it does not start on a fresh clone without the data.
 
 Paths and experiment parameters live in [`config.yaml`](config.yaml).
 
@@ -290,14 +322,14 @@ Paths and experiment parameters live in [`config.yaml`](config.yaml).
 
 ## 🗺️ Roadmap
 
-Implementation target: **~5 development days**, assuming dataset access and compatibility checks go smoothly. Cross-dataset experiments are **postponed rather than done incorrectly** if datasets turn out to be incompatible.
-
-- [x] **Day 0: Environment & project skeleton:** repo structure, config, requirements, environment tests (33 passing)
-- [ ] **Day 1: Dataset inspection & preparation:** schema, class balance, missing values, duplicates, leakage check, split definition
-- [ ] **Day 2: Baseline models:** Logistic Regression, Random Forest, XGBoost, saved models
-- [ ] **Day 3: Calibration & selective classification:** sigmoid/isotonic, Brier/ECE, REVIEW mechanism, risk-coverage plots
-- [ ] **Day 4: Explainability & dashboard:** SHAP integration, Streamlit pages
-- [ ] **Day 5: Experimental evaluation & documentation:** shift experiments, computational benchmarks, figures, report, presentation
+- [x] **Dataset audit:** CSVs rejected, labels rebuilt from the packet captures
+- [x] **Baseline models:** Logistic Regression, Random Forest, XGBoost
+- [x] **Reliability:** calibration, REVIEW mechanism, risk-coverage curves
+- [x] **Explainability and dashboard:** SHAP, six-page Streamlit app
+- [x] **Evaluation:** held-out traffic, synthetic stress, five seeds, cost, cross-dataset test
+- [x] **Literature:** scoping review ([docs/literature_review.md](docs/literature_review.md))
+- [ ] **Presentation**
+- [ ] **Systematic literature review** in IEEE Xplore, ACM DL and Scopus
 
 ---
 
@@ -329,18 +361,16 @@ dexai/
 │   ├── raw/                     # original datasets (git-ignored)
 │   ├── processed/               # cleaned data (git-ignored)
 │   └── external/                # independent evaluation data
-├── docs/                        # dataset documentation, specification
-├── notebooks/                   # exploration & analysis
+├── docs/                        # report, dataset notes, literature review, figures
 ├── src/
-│   ├── data/                    # loader · preprocessing · validation
+│   ├── data/                    # audits · query tables · features
 │   ├── models/                  # RF · XGBoost · Logistic Regression
 │   ├── reliability/             # calibration · selective classification
 │   ├── explainability/          # SHAP analysis
 │   ├── evaluation/              # detection · calibration · selective · performance metrics
-│   └── experiments/             # baseline · distribution shift · comparison
+│   └── experiments/             # one script per experiment
 ├── dashboard/
-│   ├── app.py
-│   └── pages/
+│   └── app.py
 ├── models/                      # trained models (git-ignored)
 ├── results/
 │   ├── figures/
@@ -373,7 +403,7 @@ dexai/
 
 9. *Benchmark-shift-aware intrusion detection research* (2026): <https://www.mdpi.com/2079-9292/15/17/3761>
 
-> These references form the *initial* literature base and must be reviewed in detail (protocols, datasets, features, limitations) before the literature review is considered complete.
+> What each paper does and does not cover, and which ones we could read, is in [docs/literature_review.md](docs/literature_review.md).
 
 ---
 
@@ -385,6 +415,6 @@ Released under the [MIT License](LICENSE).
 
 **DEXAI** · Reliability-oriented AI cybersecurity research · Built by [@simou-blh](https://github.com/simou-blh)
 
-*Research Specification v2.0: ready for dataset and methodology validation.*
+*Research prototype, not a production monitor.*
 
 </div>
