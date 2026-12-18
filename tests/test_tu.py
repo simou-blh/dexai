@@ -30,6 +30,28 @@ def test_names_are_normalised_as_in_training():
     assert normalise("A.b.com" + TRUNC) == "a.b.com"
 
 
+def test_tcp_queries_are_read_once():
+    import io
+
+    from collections import Counter
+
+    import dpkt
+    from src.data.build_tu_events import queries, tcp_messages
+    from tests.test_korving import dns_query, pcap_bytes
+    q = dns_query(b"a.example.attack")
+    framed = len(q).to_bytes(2, "big") + q
+    assert list(tcp_messages(framed * 2)) == [q, q] and list(tcp_messages(framed[:-1])) == []
+
+    def seg(data, seq):
+        t = dpkt.tcp.TCP(sport=4000, dport=53, seq=seq, data=data)
+        ip = dpkt.ip.IP(src=b"\x0a\0\0\x01", dst=b"\x0a\0\0\x02", p=6, data=t)
+        ip.len = 20 + len(t)
+        return bytes(dpkt.ethernet.Ethernet(src=b"\0" * 6, dst=b"\0" * 6, type=0x0800, data=bytes(ip)))
+    st = Counter()
+    ev = list(queries(io.BytesIO(pcap_bytes([seg(b"", 1), seg(framed, 1), seg(framed, 1)])), st))
+    assert [e[2] for e in ev] == ["a.example.attack"] and st["tcp_queries"] == 1
+
+
 def test_only_the_client_side_of_the_tunnel_is_kept():
     names = ["www.bing.com", "a1.t.org", "a1.t.org", "a2.t.org", "a2.t.org", "a3.t.org", "a3.t.org"]
     mask, share, senders = tunnel_mask([0, 0, 1, 0, 1, 0, 1], names)       # source 1 forwards

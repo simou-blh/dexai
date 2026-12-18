@@ -1,6 +1,6 @@
 # Blind-test protocol: Tu et al. captures (both layers)
 
-Status: **written before any capture was downloaded.** Only the file tree (names, sizes, blob ids) and the README have been read. Changes must be committed, with the reason, before the first score.
+Status: amended once (section 8) after the download and before any score. **Sections 1 to 6 were written before any capture was downloaded**, when only the file tree (names, sizes, blob ids) and the README had been read. Changes must be committed, with the reason, before the first score.
 
 ## 1. Data
 [dataset_tu.md](dataset_tu.md): commit `5d71ddeddf84f8a7c7a024ce40a92891235bc3ce`, 65 distinct captures. No licence; permission asked, no reply yet; never redistributed. A file whose git blob id differs stops the test.
@@ -43,7 +43,7 @@ The target of 80% tunnels alerted at FPR under 1% counts as met only if both hol
 Few blind tunnels: 11 captures of 4 tools, from one simulated environment, so one tunnel is 9 points. Attack and benign traffic come from different networks. The benign captures were filtered by hand by the authors, which may remove hard cases. The attack captures are mostly heartbeats.
 
 ## 7. Frozen blob ids
-The detector files are identical to commit e4541fc (checked). The last three files are new and belong to this test only.
+The detector files are identical to commit e4541fc (checked). The last three files are new (`build_tu_events.py` as amended in section 8) and belong to this test only.
 
 | File | git blob id |
 |---|---|
@@ -64,5 +64,12 @@ The detector files are identical to commit e4541fc (checked). The last three fil
 | `results/tables/two_layer_final_reference.csv` | `3ea72e988ff368229fe7fbeee2a7517a9df43e67` |
 | `src/data/build_tunnel_events.py` | `2df3eebd61cc73cd8874039dc7e43ba40bc1d596` |
 | `src/data/download_tu.py` | `219de4940be255eec8590f8954b3f24d91872e7a` |
-| `src/data/build_tu_events.py` | `59db3a450339f349a1e069e37d4cc82b217cb602` |
+| `src/data/build_tu_events.py` | `8f5d835ea9f3961c15619c8b5cd3468a41f19470` |
 | `src/experiments/blind_tu.py` | `f2999b0b3d3844b3cf9ab067bec2349efb0e1bad` |
+
+## 8. Amendment C1 (2026-12-18, after the download, before any score)
+All 65 captures matched their blob ids. The event builder then stopped by itself: ALEXA has no UDP query. Only packet structure (link type, ports, lengths) and the counts in `blind_tu_counts.csv` were looked at; no name was printed and no model was run on these data.
+- **TCP queries to port 53 are read too**, by the same rule for every capture; a segment sent twice is read once. Only ALEXA has any: all of its 68,710 queries are TCP, from one client. Leaving it out would have removed the benign capture expected to be the hardest.
+- Queries whose name contains a compression pointer cannot be read and are dropped: 10,888 of 809,281 in the daily captures (1.3%), none elsewhere.
+- Facts for the reading of the results: the tunnel group holds over 99.9% of the distinct names in every attack capture, so the 90% rule is never triggered. Attack captures hold 5,200 to 62,500 queries sent in 1 minute to 2.2 hours, almost all with a new name each time. These tunnels are fast. ALEXA has 9,683 distinct names, not the 100,000 of the README.
+- The expectations of section 5 are unchanged. Only the blob id of `src/data/build_tu_events.py` changes in section 7.
