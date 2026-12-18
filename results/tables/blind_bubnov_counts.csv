@@ -1,0 +1,6 @@
+class,rows,distinct,dropped_ambiguous,dropped_in_training_data,scored,scored_non_empty
+regular,9070,9070,0,416,8654,8033
+dns2tcp,9070,4555,0,0,4555,4555
+dnscapy,9071,8786,0,0,8786,8786
+iodine,9071,5707,0,0,5707,5707
+tuns,9070,8755,0,0,8755,8755
