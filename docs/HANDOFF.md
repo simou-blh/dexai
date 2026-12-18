@@ -1,6 +1,6 @@
 # DEXAI: handoff document for the next agent
 
-Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 15 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
+Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 16 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
 
 ## 1. Project and user context
 - Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
@@ -96,6 +96,7 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 2. Systematic literature review: IEEE Xplore, ACM DL, Scopus with hit counts; the two blocked papers (see docs/literature_review.md).
 3. Stronger evaluation: several tools with data-carrying tunnels (github.com/ggyggy666/DNS-Tunnel-Datasets), leave-one-tool-out.
 4. Optional: REVIEW rate as drift alarm; conformal variants for shift (weighted/adaptive); per-domain aggregation; Isolation Forest.
+5. Waiting for the user: datasets for leave-one-tool-out. Korving-F MIT licence NOT confirmed (README names DACA, no LICENSE file): do not download. GraphTunnel: no licence; evaluation only, never redistributed; a permission email was drafted for the user (not sent). Belgrade and Bubnov file contents are behind a Cloudflare browser check; do not try to bypass it. See `docs/dataset_candidates.md`, section "Read-only checks".
 
 ## 11. Things not to do
 - Do not use `art_*` columns, timestamps, source_file or visible length as model features.
@@ -145,3 +146,9 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - CONFIDERAI is cited with the differences in `docs/literature_review.md` section 4b. Do not present policy C as a new method.
 - `src/experiments/encoding_robustness.py`: SYNTHETIC names generated in memory (no traffic) with base64url, base32, hex and dictionary words, cut to 41 chars, scored by the frozen `models/dexai_artifacts.joblib`. Dictionary words without a number: recall LogReg 0.025, RF and XGB 0.000. Hex: trees 0.11 to 0.17. Report section 5.9. Always label these results SYNTHETIC.
 - The conformal run needs the UFU parquet and several GB of free RAM; it ran with about 1.6 GB free and finished, but slowly.
+## 16. Session-level detector (2026-12-18)
+- User decisions: group by (capture, source, time window) only; no registered domain and no tldextract; headline features without length and numeric-first share (full set = ablation); UFU events rebuilt from PCAPs; CIC split by capture file; 5 seeds; SYNTHETIC dictionary-word sessions injected offline.
+- `src/data/build_ufu_events.py` -> `data/processed/ufu_events/<capture>.parquet` (git-ignored), streamed in chunks of 500,000 rows, stops if a capture's query count differs from `ufu_query_table_summary.csv`. 21,694,467 events, label 1 (dnscat2 query in an exfiltration capture) 3,447,029. File08: one tunnel client (10.0.30.164) polling about 1 query/s for 39 days; 559 other sources send 6,638 background queries.
+- `src/sessions/features.py` (features, windows, capture split), `src/experiments/session_detector.py`. `--cic-only` skips UFU for a quick check (outputs tagged `_cic_only`, not versioned).
+- Result (60 s, `session_detection_summary.csv`): CIC test perfect for all. UFU 41 chars: per-query share LogReg recall 1.000 / FPR 0.006; session LogReg 0.999 / 0.604; session trees recall 0. SYNTHETIC words same timing: session LogReg 0.999, per-query 0; one query in ten: 0 for all. Report section 5.10.
+- Needs several GB of free RAM for the UFU part (it ran with about 2 to 3 GB free).

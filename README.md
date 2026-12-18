@@ -176,12 +176,13 @@ flowchart TB
 
 | Layer | Path | Responsibility |
 | --- | --- | --- |
-| Data | `src/data/` | `inspect_*.py` (audits), `build_query_table.py`, `build_features.py`, `build_ufu_table.py`, `build_events_table.py` |
+| Data | `src/data/` | `inspect_*.py` (audits), `build_query_table.py`, `build_features.py`, `build_ufu_table.py`, `build_events_table.py`, `build_ufu_events.py` |
 | Models | `src/models/` | `random_forest.py`, `xgboost_model.py`, `logistic_regression.py` |
 | Reliability | `src/reliability/` | `calibration.py`, `selective_classification.py`, `conformal.py` (split conformal, policy C) |
+| Sessions | `src/sessions/` | `features.py` (queries grouped by source and time window; addresses and times are keys, never features) |
 | Explainability | `src/explainability/` | `shap_analysis.py` |
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
-| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `plot_*` (figures) |
+| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `session_detector`, `plot_*` (figures) |
 | Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
 | UI | `dashboard/` | `app.py`, a seven-page Streamlit app |
 
@@ -312,6 +313,7 @@ python -m src.data.build_ufu_table
 python -m src.data.inspect_ufu_payload
 python -m src.data.inspect_hosts
 python -m src.data.build_events_table
+python -m src.data.build_ufu_events
 python -m src.experiments.baseline
 python -m src.experiments.distribution_shift
 python -m src.experiments.stress_shift
@@ -326,6 +328,7 @@ python -m src.experiments.benchmark
 python -m src.experiments.ablation
 python -m src.experiments.export_artifacts
 python -m src.experiments.encoding_robustness
+python -m src.experiments.session_detector
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts

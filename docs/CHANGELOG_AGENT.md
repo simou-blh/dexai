@@ -68,3 +68,10 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - New `src/experiments/conformal.py`: policies A, B, C (alpha 0.005), C_mondrian, C with alpha 0.01 and 0.05; fitted on CIC validation only; tested on clean CIC, the SYNTHETIC stress scenarios and UFU; 5 seeds. Outputs `results/tables/conformal_runs.csv`, `conformal_summary.csv`, `conformal_report.txt`.
 - Result: set coverage on clean CIC 0.9950 to 0.9955 (guaranteed level 0.995); on UFU 0.37 to 0.56 (no guarantee under shift). UFU without "dnscat.", LogReg: missed 0.018 (A), 0.017 (B), 0.0001 (C); benign to REVIEW 0.000, 0.001, 0.607.
 - `docs/literature_review.md`: CONFIDERAI read in full (arXiv v3); new section 4b on what is the same and what differs. `docs/DEXAI_report.md`: method, section 5.5 (policy C), summary bullet, H3, future work. `README.md`, `docs/HANDOFF.md` (section 15).
+## Session-level detector (2026-12-18)
+- New `src/data/build_ufu_events.py`: UFU events (time, addresses, name, label) from the PCAPs, one capture at a time, streamed to Parquet; counts match `ufu_query_table_summary.csv` for all 10 captures (`results/tables/ufu_events_report.txt`).
+- New `src/sessions/features.py` and `tests/test_session_features.py` (7 tests): windows per capture, grouping, feature values, no address or timestamp in feature lists, capture split disjoint.
+- New `src/experiments/session_detector.py` and `tests/test_session_detector.py` (5 tests). Outputs `results/tables/session_detection_runs.csv`, `session_detection_summary.csv`, `session_features_summary.csv`, `session_report.txt`.
+- Result (60 s windows, 5 seeds): CIC test 1.000 recall, 0 FPR for all detectors. UFU (41 characters): per-query share LogReg 1.000 / 0.006; session LogReg 0.999 / 0.604; session RF and XGBoost recall 0.000. SYNTHETIC dictionary-word sessions: session LogReg 0.999 at the CIC tunnel speed, 0.000 at one query in ten; per-query 0.000.
+- Docs: report section 5.10, summary bullet, limitation, future work; README module map and reproduce order; HANDOFF section 16.
+- Datasets: read-only checks added to `docs/dataset_candidates.md`; nothing downloaded.

@@ -10,6 +10,7 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **Two public datasets do not contain what their labels suggest.** The CIC CSV files lack the exfiltration queries, so we rebuilt the labels from the packet captures. The dnscat2 packets of UFU-Do53-EXF carry no data bytes in either direction.
 - **The tree models depend on one constant string.** dnscat2 starts its names with "dnscat." when no domain is set. Without that text, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
 - **Conformal prediction keeps its promise only on unchanged traffic.** Split conformal (policy C, alpha 0.005) covers the true class for 99.5% of clean CIC test queries, as guaranteed. On UFU its coverage falls to 37 to 56%; it misses no more tunnel queries than policy B but sends 38 to 61% of benign queries to REVIEW.
+- **A session-level detector does not fix the cross-lab problem.** Grouping queries by source and minute catches the SYNTHETIC dictionary-word tunnel (Logistic Regression, 99.85% of sessions) only at the original tunnel speed, and nothing at one tenth of it. On UFU it flags 60% of benign sessions, because benign traffic there is far busier than in CIC; the per-query Logistic Regression stays at recall 1.000 and FPR 0.006 per session.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
 - **An alert layer on top of the per-query decisions works in this lab, with a thin margin.** On the held-out heavy-day captures it flags all 6 attack sessions after 6.6 s on average and raises no false alert in 17 to 18 hours of benign traffic. One benign window of internationalised domain names reached 11 MALICIOUS queries out of 14 and stayed below the alert rule only because of the 90% share condition. This testbed has one client, so it is a demonstration, not a benchmark. The project only writes recommendations; nothing is blocked.
@@ -195,6 +196,35 @@ Recall at threshold 0.5, mean over five seeds (`results/tables/encoding_robustne
 - With a chunk number the same words are found again (recall 0.955 to 0.999). The longest digit run of these names is 4.9 on average against 0 without the number, so the detection comes from the number, not from the words. A tool that numbers chunks in another way, or not at all, would not be caught by these features.
 - REVIEW does not help here: when a name looks ordinary, the models are confidently wrong, as with strong mimicry in section 5.2.
 
+### 5.10 Session-level detector
+Method (`src/sessions/features.py`, `src/experiments/session_detector.py`):
+- A session is all queries of one source in one fixed time window of one capture. The source address and the timestamp build this key only; they are never features. No registered-domain grouping: the tunnel names of both labs show no registered domain, and the fallback key would separate the classes on its own.
+- Headline features: number of distinct names, query rate (both log-scaled), mean and standard deviation of name entropy, all on names cut to 41 characters. The "full" set adds mean and standard deviation of length and the share of numeric first labels; in CIC these repeat the 41-character cut and the label rule, so it is an ablation only.
+- CIC is split by capture file (per seed 8/2/2 attack and 4/1/1 benign captures), five seeds; a session is positive if it holds at least one exfiltration query. The per-query models are refit on the names of the same training captures; their session score is the share of the session's queries flagged, and the session is flagged at a share of 0.5. Session models use the same three algorithms. Threshold 0.5 everywhere, nothing tuned on UFU.
+- UFU events were rebuilt from the captures (`src/data/build_ufu_events.py`): 21,694,467 queries, every capture matching the earlier query count; label 1 is a dnscat2 query in an exfiltration capture (3,447,029). File08 is one tunnel client polling about once per second for 39 days.
+
+Results, 60-second windows, mean over five seeds (`results/tables/session_detection_summary.csv`):
+
+| Test | Detector | LogReg recall / FPR | RF recall / FPR | XGBoost recall / FPR |
+|---|---|---|---|---|
+| CIC test (426 positive, 281 negative sessions) | per-query share | 1.000 / 0.000 | 1.000 / 0.000 | 1.000 / 0.000 |
+| CIC test | session, headline | 1.000 / 0.000 | 1.000 / 0.000 | 1.000 / 0.000 |
+| UFU, 41 characters (57,626 / 14,979) | per-query share | 1.000 / 0.006 | 0.987 / 0.004 | 0.947 / 0.001 |
+| UFU, 41 characters | session, headline | 0.999 / 0.604 | 0.000 / 0.001 | 0.000 / 0.000 |
+| UFU without "dnscat." | per-query share | 1.000 / 0.006 | 0.000 / 0.004 | 0.000 / 0.001 |
+| UFU without "dnscat." | session, headline | 0.406 / 0.604 | 0.000 / 0.001 | 0.000 / 0.000 |
+| SYNTHETIC words, same timing (426 sessions) | per-query share | 0.000 | 0.000 | 0.000 |
+| SYNTHETIC words, same timing | session, headline | 0.999 | 0.000 | 0.820 (std 0.319) |
+| SYNTHETIC words, one query in ten | session, headline | 0.000 | 0.000 | 0.000 |
+
+- In CIC every detector is perfect, so the comparison there says nothing.
+- The session detector does not transfer to UFU. Benign UFU sessions are much busier than anything in CIC (on average 1,218 queries per minute against 91 for CIC benign sessions; `session_features_summary.csv`), so the session Logistic Regression flags 60% of them (std 35% over seeds), and the tree models flag no tunnel session at all: dnscat2 polls about 60 queries per minute with an entropy of 3.88, both outside the range of the CIC attacks (118 queries per minute, entropy 4.47).
+- Per query, Logistic Regression keeps its UFU result at session level (recall 1.000, FPR 0.006 on both views); the per-query trees again depend on the "dnscat." text.
+- The full feature set (ablation) does not help on UFU: session Logistic Regression drops to 0.966 recall with FPR 0.725 (41 characters) and 0.000 without "dnscat."; the tree models stay at 0.
+- **SYNTHETIC answer (generated names in real CIC timestamps, not traffic).** The dictionary-word names that every per-query model misses are found at session level by Logistic Regression (0.999 at 60 s, 0.997 at 10 s, 0.987 at 300 s) when they keep the timing of the CIC tunnel. These sessions keep the CIC attack volume (117 queries per minute) and the low entropy spread of tunnel names (std 0.142), with a mean entropy of 3.81 between benign (3.08) and CIC attacks (4.47). With one tunnel query in ten (12 queries per minute) no detector finds them at 60 s, and at most 0.124 (XGBoost, 300 s, std 0.278) in any window. Even at full speed Random Forest finds none at 10 and 60 s (0.112 at 300 s).
+- Other windows do not change the picture: on UFU (41 characters) the session Logistic Regression has FPR 0.426 at 10 s and 0.229 at 300 s.
+- Reading: in these data a session detector helps only against a fast tunnel whose names look ordinary, and only with the linear model; it fails on the real cross-lab shift because traffic volume differs between labs. The per-query Logistic Regression remains the most robust detector we have.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -213,7 +243,7 @@ Recall at threshold 0.5, mean over five seeds (`results/tables/encoding_robustne
 - Stress tests are synthetic feature perturbations. Policy B is tuned on perturbations of the same kind.
 - The encoding test (section 5.9) uses generated strings, not traffic from real tools; it shows that names made of ordinary words, without numbers, are not detected by these lexical features.
 - On CIC, long benign names (25 visible characters or more, 2.8% of benign test queries) have a false-positive rate of 1.2 to 1.8% with the full feature set, far above the headline FPR.
-- Detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation.
+- Detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation. Our own session detector (section 5.10) uses simple volume and entropy statistics per source and window; it did not generalise from CIC to UFU, and CIC has only 18 captures to split.
 - Stateful features could not be reproduced (DNSDB lookups).
 - The alert layer is tested on one lab client whose attack traffic goes to its own server; the destination address alone separates the classes. Its delays and false-alert counts are not estimates for a real network. Its share threshold sits only just above a benign burst of internationalised domain names seen in both splits.
 - The detector behind the alert layer was trained on a random 60% of unique names from all captures, including the test captures; 60% of test events have a name seen in training.
@@ -224,7 +254,7 @@ Recall at threshold 0.5, mean over five seeds (`results/tables/encoding_robustne
 - Train on several tools and test on one left out, with data-carrying tunnels (the public DNS-Tunnel-Datasets of Gao et al. cover about ten tools).
 - Use the REVIEW rate as a drift alarm and measure how fast it reacts.
 - Conformal variants meant for shift (weighted or adaptive conformal prediction); plain split conformal (policy C) loses its guarantee on UFU.
-- Aggregate queries per domain. Complete the systematic literature review.
+- Session features that do not depend on the traffic volume of one lab (rates relative to the host's own history), and per-domain aggregation on data where the registered domain is visible. Complete the systematic literature review.
 - Test the alert layer on captures with several clients and a shared resolver, train the detector on captures that are kept out of the evaluation, and handle internationalised domain names (punycode) explicitly.
 
 ### Deviations from specification v2.0
