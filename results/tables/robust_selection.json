@@ -1,0 +1,94 @@
+{
+  "created_utc": "2026-12-18T04:42:12+00:00",
+  "protocol": "leave-one-encoding-out on CIC + SYNTHETIC hex/base32; independent test data not read",
+  "folds": [
+    "cic_base64",
+    "hex",
+    "base32"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "threshold": 0.5,
+  "fpr_budget": 0.005,
+  "selection_folds": [
+    "hex",
+    "base32"
+  ],
+  "cic_recall_floor": 0.99,
+  "selection_rule": "max mean worst recall over the hex and base32 folds, subject to mean worst-fold FPR <= budget and CIC validation recall >= floor in every seed; ties -> simpler; the cic_base64 fold is reported only",
+  "shortcut_rule": "A NEW candidate feature FAILS the shortcut check if it is a capture artifact (art_* family) or if |Spearman rho| between the feature and the visible name length is >= 0.7 on CIC training benign names. Failing candidates are ablation only. The six existing features are shown for reference and are not excluded by this rule.",
+  "features_failing_shortcut_check": [
+    "longest_label"
+  ],
+  "selected": {
+    "logreg": {
+      "family": "logreg",
+      "C": 0.1,
+      "aug": true,
+      "bigram": false
+    },
+    "random_forest": {
+      "family": "random_forest",
+      "max_depth": 10,
+      "aug": true,
+      "bigram": true
+    },
+    "xgboost": {
+      "family": "xgboost",
+      "max_depth": 3,
+      "n_estimators": 100,
+      "monotone": false,
+      "aug": true,
+      "bigram": true
+    }
+  },
+  "fpr_budget_met": {
+    "logreg": true,
+    "random_forest": true,
+    "xgboost": true
+  },
+  "xgboost_monotone_best": {
+    "family": "xgboost",
+    "max_depth": 6,
+    "n_estimators": 300,
+    "monotone": true,
+    "aug": true,
+    "bigram": true
+  },
+  "xgboost_unconstrained_best": {
+    "family": "xgboost",
+    "max_depth": 3,
+    "n_estimators": 100,
+    "monotone": false,
+    "aug": true,
+    "bigram": true
+  },
+  "current": {
+    "logreg": {
+      "family": "logreg",
+      "C": 1.0,
+      "aug": false,
+      "bigram": false
+    },
+    "random_forest": {
+      "family": "random_forest",
+      "max_depth": null,
+      "aug": false,
+      "bigram": false
+    },
+    "xgboost": {
+      "family": "xgboost",
+      "max_depth": 6,
+      "n_estimators": 200,
+      "monotone": false,
+      "aug": false,
+      "bigram": false
+    }
+  },
+  "caveat": "hex was chosen as a synthetic encoding while it was already known that hex names (dnscat2) break the tree models"
+}

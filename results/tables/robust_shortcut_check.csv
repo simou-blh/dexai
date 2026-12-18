@@ -1,0 +1,9 @@
+feature,auc_all,auc_long_benign,rho_length_benign,artifact,fails_shortcut_check,role
+ci_entropy,0.9999664012623676,0.9942936435193075,0.7544285026496834,False,True,existing (reference)
+ci_digit_ratio,0.9835592942392757,0.9760598970148815,-0.08322069248387122,False,False,existing (reference)
+ci_special_ratio,0.7802196986312361,0.587197826374017,0.16098724369797948,False,False,existing (reference)
+ci_unique_char_ratio,0.8113673334191354,0.9229004529225138,-0.6235220748183998,False,False,existing (reference)
+ci_vowel_ratio,0.8911052098649327,0.9439999570501887,-0.0226450608241288,False,False,existing (reference)
+ci_max_digit_run,0.9978225124921712,0.9873538316638498,-0.0779178692425971,False,False,existing (reference)
+bigram_llh,0.999853195504903,0.9878084409477409,0.24645219098161933,False,False,new candidate
+longest_label,0.999866112954401,0.975707779002812,0.8453175696113617,True,True,new candidate

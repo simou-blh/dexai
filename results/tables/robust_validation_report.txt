@@ -1,0 +1,59 @@
+Leave-one-encoding-out validation on CIC + SYNTHETIC names (hex, base32 generated offline).
+Independent test data not read. Threshold 0.5. FPR on CIC validation benign names.
+
+=== SHORTCUT CHECK (CIC training names, seed 42) ===
+A NEW candidate feature FAILS the shortcut check if it is a capture artifact (art_* family) or if |Spearman rho| between the feature and the visible name length is >= 0.7 on CIC training benign names. Failing candidates are ablation only. The six existing features are shown for reference and are not excluded by this rule.
+             feature  auc_all  auc_long_benign  rho_length_benign  artifact  fails_shortcut_check                 role
+          ci_entropy   1.0000           0.9943             0.7544     False                  True existing (reference)
+      ci_digit_ratio   0.9836           0.9761            -0.0832     False                 False existing (reference)
+    ci_special_ratio   0.7802           0.5872             0.1610     False                 False existing (reference)
+ci_unique_char_ratio   0.8114           0.9229            -0.6235     False                 False existing (reference)
+      ci_vowel_ratio   0.8911           0.9440            -0.0226     False                 False existing (reference)
+    ci_max_digit_run   0.9978           0.9874            -0.0779     False                 False existing (reference)
+          bigram_llh   0.9999           0.9878             0.2465     False                 False        new candidate
+       longest_label   0.9999           0.9757             0.8453      True                  True        new candidate
+
+=== TOP CONFIGS PER FAMILY (mean over seeds) ===
+                                config family  worst_recall_mean  worst_recall_std  max_fpr_mean  cic_val_recall_min  recall_base32  recall_cic_base64  recall_hex
+ logreg(C=0.1, aug=False, bigram=True) logreg                1.0               0.0        0.0005                 1.0            1.0             1.0000         1.0
+ logreg(C=0.1, aug=True, bigram=False) logreg                1.0               0.0        0.0007                 1.0            1.0             0.9571         1.0
+  logreg(C=0.1, aug=True, bigram=True) logreg                1.0               0.0        0.0005                 1.0            1.0             0.9732         1.0
+ logreg(C=1.0, aug=False, bigram=True) logreg                1.0               0.0        0.0004                 1.0            1.0             1.0000         1.0
+  logreg(C=1.0, aug=True, bigram=True) logreg                1.0               0.0        0.0004                 1.0            1.0             0.9180         1.0
+logreg(C=10.0, aug=False, bigram=True) logreg                1.0               0.0        0.0004                 1.0            1.0             1.0000         1.0
+ logreg(C=10.0, aug=True, bigram=True) logreg                1.0               0.0        0.0004                 1.0            1.0             0.9139         1.0
+ logreg(C=1.0, aug=True, bigram=False) logreg                1.0               0.0        0.0004                 1.0            1.0             0.8891         1.0
+
+                                                config        family  worst_recall_mean  worst_recall_std  max_fpr_mean  cic_val_recall_min  recall_base32  recall_cic_base64  recall_hex
+    random_forest(max_depth=10, aug=True, bigram=True) random_forest             0.9828            0.0130        0.0004              0.9999         0.9998             0.6962      0.9828
+  random_forest(max_depth=None, aug=True, bigram=True) random_forest             0.9786            0.0187        0.0003              0.9999         0.9998             0.6963      0.9786
+   random_forest(max_depth=10, aug=True, bigram=False) random_forest             0.8791            0.0892        0.0008              0.9999         0.9984             0.3496      0.8791
+ random_forest(max_depth=None, aug=True, bigram=False) random_forest             0.8657            0.1126        0.0004              0.9999         0.9984             0.3494      0.8657
+ random_forest(max_depth=None, aug=False, bigram=True) random_forest             0.4757            0.1584        0.0003              1.0000         0.9998             1.0000      0.4757
+   random_forest(max_depth=10, aug=False, bigram=True) random_forest             0.3829            0.2053        0.0003              1.0000         0.9998             1.0000      0.3829
+  random_forest(max_depth=10, aug=False, bigram=False) random_forest             0.1232            0.0234        0.0004              1.0000         0.9989             1.0000      0.1232
+random_forest(max_depth=None, aug=False, bigram=False) random_forest             0.1190            0.0260        0.0003              1.0000         0.9989             1.0000      0.1190
+
+                                                                        config  family  worst_recall_mean  worst_recall_std  max_fpr_mean  cic_val_recall_min  recall_base32  recall_cic_base64  recall_hex
+ xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) xgboost             0.9910            0.0062        0.0002                 1.0         0.9999             0.8929      0.9910
+ xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True) xgboost             0.9845            0.0216        0.0002                 1.0         1.0000             0.9321      0.9845
+ xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True) xgboost             0.9772            0.0255        0.0002                 1.0         1.0000             0.9782      0.9772
+ xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True) xgboost             0.9767            0.0125        0.0002                 1.0         0.9999             0.9719      0.9767
+xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True) xgboost             0.9715            0.0386        0.0002                 1.0         0.9999             1.0000      0.9715
+xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True) xgboost             0.9594            0.0474        0.0002                 1.0         1.0000             1.0000      0.9594
+xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True) xgboost             0.9437            0.0774        0.0001                 1.0         1.0000             1.0000      0.9437
+xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True) xgboost             0.9374            0.0868        0.0001                 1.0         0.9999             1.0000      0.9374
+
+=== CURRENT MODELS ===
+                                                config        family  worst_recall_mean  worst_recall_std  max_fpr_mean  cic_val_recall_min  recall_base32  recall_cic_base64  recall_hex
+                logreg(C=1.0, aug=False, bigram=False)        logreg             0.9992            0.0006        0.0004                 1.0         1.0000                1.0      0.9992
+random_forest(max_depth=None, aug=False, bigram=False) random_forest             0.1190            0.0260        0.0003                 1.0         0.9989                1.0      0.1190
+
+=== SELECTED ===
+logreg: logreg(C=0.1, aug=True, bigram=False) (FPR budget met: True)
+random_forest: random_forest(max_depth=10, aug=True, bigram=True) (FPR budget met: True)
+xgboost: xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) (FPR budget met: True)
+xgboost, best monotone: xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)
+xgboost, best unconstrained: xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)
+
+Caveat: hex was chosen as a synthetic encoding while it was already known that hex names (dnscat2) break the tree models.

@@ -1,0 +1,781 @@
+data,seed,config,family,fold,cic_seen_in_training,recall,fpr,cic_val_recall
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0006610945837465175,1.0
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=False, bigram=False)",logreg,hex,True,1.0,0.0006610945837465175,1.0
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=False, bigram=False)",logreg,base32,True,1.0,0.0006610945837465175,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=False, bigram=False)",logreg,hex,True,0.9987875896885496,0.0004722104169617982,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=False, bigram=False)",logreg,base32,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=False, bigram=False)",logreg,hex,True,0.9979130642179953,0.00042498937526561835,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=False, bigram=False)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,hex,True,0.14173275296643015,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,base32,True,0.9988273408463022,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,hex,True,0.13817502434758414,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,base32,True,0.9987677141096735,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.2206388011050822,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9981118200067577,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999403732633713,0.0006610945837465175,0.9999403732633713
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21803510027229542,0.0006610945837465175,0.9999403732633713
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9967602806431737,0.0006610945837465175,0.9999403732633713
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.20885258283147495,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9979130642179953,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999602488422475,0.0003777683335694385,0.9999602488422475
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21576928428040468,0.0003777683335694385,0.9999602488422475
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9968000318009262,0.0003777683335694385,0.9999602488422475
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.11863733031224534,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9976745572714806,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999403732633713,0.0006610945837465175,0.9999403732633713
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21561027964939478,0.0006610945837465175,0.9999403732633713
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9962633911712678,0.0006610945837465175,0.9999403732633713
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.10977282213344464,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9978931886391191,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999602488422475,0.00033054729187325873,0.9999602488422475
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21640530280444417,0.00033054729187325873,0.9999602488422475
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9967404050642975,0.00033054729187325873,0.9999602488422475
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.0005666525003541578,1.0
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=False, bigram=True)",logreg,hex,True,1.0,0.0005666525003541578,1.0
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=False, bigram=True)",logreg,base32,True,1.0,0.0005666525003541578,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,hex,True,0.5869258442152128,0.00033054729187325873,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,base32,True,0.9998211197901139,0.00033054729187325873,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,hex,True,0.6139566314868921,0.00033054729187325873,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,base32,True,0.9998211197901139,0.00033054729187325873,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9710015304195735,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9997217418957327,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.5346331961918391,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.999403732633713,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9574066344682289,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9997018663168564,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.5052769661916403,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9993639814759605,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9764275634527856,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9998807465267426,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.22065867668395842,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9998012442112376,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9695108620038558,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999006221056188,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.4645717806531115,0.00018888416678471926,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9992646035815793,0.00018888416678471926,1.0
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=True, bigram=False)",logreg,cic_base64,False,0.9733269731480929,0.00042498937526561835,
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=True, bigram=False)",logreg,hex,True,1.0,0.0006610945837465175,1.0
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=True, bigram=False)",logreg,base32,True,1.0,0.0008499787505312367,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=True, bigram=False)",logreg,cic_base64,False,0.9239361596406496,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=True, bigram=False)",logreg,cic_base64,False,0.9182517440820464,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,cic_base64,False,0.3512611054796971,4.7221041696179814e-05,
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,hex,True,0.7668992109395186,0.00042498937526561835,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,base32,True,0.9980720688490052,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,cic_base64,False,0.3509828473754298,0.00018888416678471926,
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,hex,True,0.8084192952119731,0.0006138735420503376,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,base32,True,0.9980323176912528,0.0008499787505312367,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.99509073201757,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.6278894122791326,0.00018888416678471926,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9988472164251784,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9783753701826565,0.000755536667138877,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.35913183471468607,0.0011333050007083156,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9870411225726949,0.001322189167493035,0.9999006221056188
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9954484924373422,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.4338043845527001,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9985689583209111,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9733070975692167,0.0004722104169617982,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.423806968377954,0.0008027577088350569,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9901218372985113,0.000519431458657978,0.9999006221056188
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9933615566553375,4.7221041696179814e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.7278238228688411,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9991254745294457,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.97714308429233,0.0006610945837465175,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.42197841512134043,0.001038862917315956,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9889491781448134,0.0009916418756197763,0.9999006221056188
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9960845109613817,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.7254586289825691,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9990658477928169,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9754934112456025,0.0004722104169617982,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.4249200007950232,0.0008027577088350569,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9926659113946694,0.0004722104169617982,0.9999006221056188
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=True, bigram=True)",logreg,cic_base64,False,0.9846163019497943,0.00018888416678471926,
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=True, bigram=True)",logreg,hex,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=0.1, aug=True, bigram=True)",logreg,base32,True,1.0,0.0006610945837465175,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9525768688013039,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,42,"logreg(C=1.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9490588913402103,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,42,"logreg(C=10.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,cic_base64,False,0.6971756802416871,4.7221041696179814e-05,
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,hex,True,0.9541867906902789,0.00033054729187325873,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,base32,True,0.9998012442112376,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,cic_base64,False,0.6971955558205633,4.7221041696179814e-05,
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,hex,True,0.9668475344344404,0.0003777683335694385,1.0
+CIC + SYNTHETIC,42,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,base32,True,0.9998012442112376,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9809393198576909,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9924274044481546,0.0002833262501770789,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999204976844951,0.0002833262501770789,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9653171148609703,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.6845745632341542,0.0002833262501770789,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999403732633713,0.0002833262501770789,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9896845745632341,4.7221041696179814e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9604475980362928,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999006221056188,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.965973008963886,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.6641424681493848,0.0002361052084808991,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9997018663168564,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9801641722815178,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9938584461272435,0.0002833262501770789,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.962753165185936,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.6881322918530002,0.0002833262501770789,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9998211197901139,0.0002833262501770789,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9896646989843579,4.7221041696179814e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9879355236221254,0.00014166312508853945,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999602488422475,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9694711108461034,9.444208339235963e-05,
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.799614413769801,0.0002833262501770789,1.0
+CIC + SYNTHETIC,42,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9996422395802278,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0006138735420503376,1.0
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=False, bigram=False)",logreg,hex,True,0.9999801244211237,0.0006138735420503376,1.0
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=False, bigram=False)",logreg,base32,True,0.9999403732633713,0.0006138735420503376,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=False, bigram=False)",logreg,hex,True,0.9997614930534852,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=False, bigram=False)",logreg,base32,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=False, bigram=False)",logreg,hex,True,0.9996223640013515,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=False, bigram=False)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,hex,True,0.13535269214715878,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,base32,True,0.999145350108322,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,hex,True,0.140281835708465,0.00042498937526561835,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,base32,True,0.9991254745294457,0.00042498937526561835,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.22616421203267545,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9984497048476537,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999204976844951,0.00042498937526561835,0.9999204976844951
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.22342138214775506,0.00042498937526561835,0.9999204976844951
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.996521773696659,0.00042498937526561835,0.9999204976844951
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.22286486593922047,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9985689583209111,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999403732633713,9.444208339235963e-05,0.9999403732633713
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21837298511319142,9.444208339235963e-05,0.9999403732633713
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9969590364319361,9.444208339235963e-05,0.9999403732633713
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.24148828334625247,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9984497048476537,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999403732633713,0.00042498937526561835,0.9999403732633713
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.22079780573609206,0.00042498937526561835,0.9999403732633713
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9969987875896885,0.00042498937526561835,0.9999403732633713
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.3369109375310556,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9986683362152923,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999602488422475,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.19058692584421522,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9966609027487926,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=False, bigram=True)",logreg,hex,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=False, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,hex,True,0.6965396617176475,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,base32,True,0.9998409953689901,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,hex,True,0.5974400254407409,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,base32,True,0.9998211197901139,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9984894560054062,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9998807465267426,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.9172778407171109,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9998807465267426,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9750362729314491,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9998807465267426,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.8774670562280127,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9994434837914654,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9864051040486554,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,1.0,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.8967463677379603,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9997217418957327,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.986623735416294,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999602488422475,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.9024109077176873,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9996223640013515,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=True, bigram=False)",logreg,cic_base64,False,0.954027786059269,0.00018888416678471926,
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=True, bigram=False)",logreg,hex,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=True, bigram=False)",logreg,base32,True,1.0,0.0005666525003541578,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=True, bigram=False)",logreg,cic_base64,False,0.8816806789497744,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=True, bigram=False)",logreg,cic_base64,False,0.8760956412855524,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,cic_base64,False,0.3559716176733647,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,hex,True,0.8864508178800707,0.0003777683335694385,0.9999403732633713
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,base32,True,0.9988869675829308,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,cic_base64,False,0.35575298630572616,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,hex,True,0.8637529068034107,0.0003777683335694385,0.9999403732633713
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,base32,True,0.9988670920040547,0.0006138735420503376,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9330789259237176,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.9418241806292609,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.998986345477312,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9032456820304892,0.00042498937526561835,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.3679367161568581,0.0009444208339235964,0.9999602488422475
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9890684316180709,0.0010860839590121358,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9799057897561266,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.7783872955299823,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9991055989505694,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.897640768787391,0.00033054729187325873,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.42770258183769605,0.0005666525003541578,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9931031741299465,0.0005666525003541578,0.9999403732633713
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9287261741498221,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.6429749766461949,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9991055989505694,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9031065529783555,0.00033054729187325873,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.39530538826943334,0.0008027577088350569,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9914932522409715,0.0008971997922274166,0.9999602488422475
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9798262874406217,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.8647069345894699,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9988074652674259,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.893407270486753,0.0002833262501770789,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.4662015781209628,0.0005666525003541578,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9939776996005009,0.0005666525003541578,0.9999403732633713
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=True, bigram=True)",logreg,cic_base64,False,0.9683183272712818,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=True, bigram=True)",logreg,hex,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"logreg(C=0.1, aug=True, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9028481704529644,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=1.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=True, bigram=True)",logreg,cic_base64,False,0.8983364140480592,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,43,"logreg(C=10.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,cic_base64,False,0.6977719476079741,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,hex,True,0.9671854192753364,0.0002361052084808991,0.9999403732633713
+CIC + SYNTHETIC,43,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,base32,True,0.9999602488422475,0.0002361052084808991,0.9999403732633713
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,cic_base64,False,0.6977520720290978,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,hex,True,0.979349273547592,0.0002833262501770789,0.9999403732633713
+CIC + SYNTHETIC,43,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,base32,True,0.9999602488422475,0.00033054729187325873,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9065649037028204,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9949714785443126,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9036431936080138,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9379683183272712,0.0002833262501770789,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9720350605211376,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9872796295192098,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9151909049351062,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9271361278397233,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999602488422475,4.7221041696179814e-05,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9066642815972015,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9963826446445253,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9034643133981277,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9045375946574444,0.0002361052084808991,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999204976844951,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9772822133444636,4.7221041696179814e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9965018981177827,0.00018888416678471926,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9258044640550156,9.444208339235963e-05,
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9144555085166856,0.00014166312508853945,1.0
+CIC + SYNTHETIC,43,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9997217418957327,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0007083156254426973,1.0
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=False, bigram=False)",logreg,hex,True,1.0,0.0007083156254426973,1.0
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=False, bigram=False)",logreg,base32,True,0.9999204976844951,0.0007083156254426973,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=False, bigram=False)",logreg,hex,True,0.9985093315842823,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=False, bigram=False)",logreg,base32,True,0.9999204976844951,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=False, bigram=False)",logreg,hex,True,0.9962037644346392,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=False, bigram=False)",logreg,base32,True,0.9999204976844951,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,hex,True,0.07958181782044402,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,base32,True,0.9985490827420349,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,hex,True,0.08510722874803729,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,base32,True,0.9985292071631586,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.2260250829805418,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9980323176912528,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999204976844951,0.0004722104169617982,0.9999204976844951
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.22097668594597816,0.0004722104169617982,0.9999204976844951
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9966012760121639,0.0004722104169617982,0.9999204976844951
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.18848011448333432,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9983105757955201,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999403732633713,0.0002833262501770789,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21948601753026056,0.0002833262501770789,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9969391608530599,0.0002833262501770789,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.1590841333253831,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9981714467433864,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999403732633713,0.00042498937526561835,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.22113569057698806,0.00042498937526561835,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9966410271699163,0.00042498937526561835,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.13264961341999085,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9981913223222626,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999403732633713,0.0002833262501770789,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21827360721881026,0.0002833262501770789,0.9999403732633713
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.997038538747441,0.0002833262501770789,0.9999403732633713
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=False, bigram=True)",logreg,hex,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=False, bigram=True)",logreg,base32,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,hex,True,0.33939538489058496,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,base32,True,0.9997018663168564,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,hex,True,0.19368751614890783,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,base32,True,0.9996819907379803,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9052332399181127,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999403732633713,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.2260250829805418,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9999204976844951,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.783773577405442,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999801244211237,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.2260250829805418,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9999006221056188,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.8750024844473595,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999801244211237,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.2260250829805418,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9998608709478664,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.8057559676425576,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999801244211237,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.4668574722238785,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9998807465267426,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=True, bigram=False)",logreg,cic_base64,False,0.9482241170274084,0.0002361052084808991,
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=True, bigram=False)",logreg,hex,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=True, bigram=False)",logreg,base32,True,1.0,0.0006610945837465175,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=True, bigram=False)",logreg,cic_base64,False,0.869795082781786,0.00018888416678471926,
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=True, bigram=False)",logreg,cic_base64,False,0.8632162661737524,0.00018888416678471926,
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,cic_base64,False,0.3492536720131974,9.444208339235963e-05,
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,hex,True,0.7330113489555383,0.000519431458657978,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,base32,True,0.9980919444278815,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,cic_base64,False,0.35050583348240016,0.00014166312508853945,
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,hex,True,0.7813487567825413,0.0006610945837465175,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,base32,True,0.9981118200067577,0.000755536667138877,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9521594816449029,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.68676087691054,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9982111979011389,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9332180549758512,0.0002833262501770789,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.30111501997495677,0.0008971997922274166,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9894858187744718,0.0006610945837465175,0.9999602488422475
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9699282491602568,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.4814262715401586,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9985888338997874,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.91839087313418,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.41657225766700456,0.0006610945837465175,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9935205612863475,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9056903782322661,9.444208339235963e-05,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.6544034345000298,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9986683362152923,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9225448691193131,0.0002361052084808991,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.30111501997495677,0.0008027577088350569,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9905789756126647,0.0006138735420503376,0.9999602488422475
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9617196350843719,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.6043766024685469,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9989068431618071,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9061673921252956,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.3992010017291754,0.0006138735420503376,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9942559577047682,0.00033054729187325873,0.9999403732633713
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=True, bigram=True)",logreg,cic_base64,False,0.9681990737980244,0.00014166312508853945,
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=True, bigram=True)",logreg,hex,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,44,"logreg(C=0.1, aug=True, bigram=True)",logreg,base32,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9072605489634885,0.00014166312508853945,
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=1.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9036233180291376,0.00014166312508853945,
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"logreg(C=10.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,cic_base64,False,0.6933198179396975,4.7221041696179814e-05,
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,hex,True,0.9782362411305229,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,base32,True,0.9997614930534852,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,cic_base64,False,0.6932601912030688,4.7221041696179814e-05,
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,hex,True,0.9758114205076223,0.00033054729187325873,1.0
+CIC + SYNTHETIC,44,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,base32,True,0.999741617474609,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9032655576093653,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9900622105618826,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999403732633713,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.8903464313398127,4.7221041696179814e-05,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9215709657543776,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9997813686323614,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9607656072983126,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9815952139606066,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9656351241229901,4.7221041696179814e-05,
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.8961699759505496,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9995428616858466,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9028481704529644,9.444208339235963e-05,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9459980521932702,0.00018888416678471926,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.8897104128157732,4.7221041696179814e-05,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9437322362013794,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9997217418957327,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9574662612048576,0.00014166312508853945,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9337546956055095,0.0002361052084808991,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9020531472979151,4.7221041696179814e-05,
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9566116113131795,0.00014166312508853945,1.0
+CIC + SYNTHETIC,44,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9995229861069703,0.00014166312508853945,1.0
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0008027577088350569,1.0
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=False, bigram=False)",logreg,hex,True,1.0,0.0008027577088350569,1.0
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=False, bigram=False)",logreg,base32,True,0.9999602488422475,0.0008027577088350569,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=False, bigram=False)",logreg,hex,True,0.999741617474609,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=False, bigram=False)",logreg,base32,True,0.9999403732633713,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=False, bigram=False)",logreg,hex,True,0.9994633593703417,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=False, bigram=False)",logreg,base32,True,0.9999204976844951,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,cic_base64,True,0.9999801244211237,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,hex,True,0.10559895056943533,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,base32,True,0.9990658477928169,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,cic_base64,True,0.9999801244211237,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,hex,True,0.11635163874147834,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,base32,True,0.9990857233716932,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.00033054729187325873,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.9281895335201638,0.00033054729187325873,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9984298292687774,0.00033054729187325873,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.0005666525003541578,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.2165841830143303,0.0005666525003541578,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9963230179078966,0.0005666525003541578,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.3672609464750661,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9988273408463022,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999602488422475,0.0002361052084808991,0.9999602488422475
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.2132053346053704,0.0002361052084808991,0.9999602488422475
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9965416492755351,0.0002361052084808991,0.9999602488422475
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.22234810088843837,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9984298292687774,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21525251922962257,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9970186631685648,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.3531492854729394,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9985093315842823,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999602488422475,0.0002361052084808991,0.9999602488422475
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.21284757418559816,0.0002361052084808991,0.9999602488422475
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9962832667501441,0.0002361052084808991,0.9999602488422475
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=False, bigram=True)",logreg,hex,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=False, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,hex,True,0.35100272295430607,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,base32,True,0.9997018663168564,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,hex,True,0.2695327251406197,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,base32,True,0.9997018663168564,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9869417446783137,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.22234810088843837,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9999602488422475,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9772225866078349,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.6027070538429432,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9998409953689901,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9830858823763242,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.22234810088843837,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9999204976844951,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9779977341840081,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.5848389084332081,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9997813686323614,0.00018888416678471926,1.0
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=True, bigram=False)",logreg,cic_base64,False,0.9680798203247669,0.00033054729187325873,
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=True, bigram=False)",logreg,hex,True,1.0,0.000519431458657978,0.9999801244211237
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=True, bigram=False)",logreg,base32,True,1.0,0.000755536667138877,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=True, bigram=False)",logreg,cic_base64,False,0.9055512491801324,0.0002361052084808991,
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=True, bigram=False)",logreg,cic_base64,False,0.900860612565341,0.0002361052084808991,
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=True, bigram=False)",logreg,hex,True,1.0,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,cic_base64,False,0.3532685389461968,9.444208339235963e-05,
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,hex,True,0.9516625921729971,0.0003777683335694385,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,base32,True,0.9985689583209111,0.0004722104169617982,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,cic_base64,False,0.35348717031383536,0.00018888416678471926,
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,hex,True,0.9615606304533619,0.000519431458657978,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,base32,True,0.9985292071631586,0.0008499787505312367,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9812573291197106,0.00018888416678471926,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.7804146045753583,0.00033054729187325873,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.999403732633713,0.0002361052084808991,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9658537554906287,0.0002361052084808991,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.3003199968199074,0.0006138735420503376,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9895454455111005,0.001038862917315956,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9917317591874864,0.00018888416678471926,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.7599626339117127,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9992049768449506,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9316876354023811,0.0002361052084808991,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.3510424741120585,0.000519431458657978,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9927652892890505,0.00042498937526561835,0.9999204976844951
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9792300200743347,0.00018888416678471926,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.9481644902907798,0.00033054729187325873,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9984695804265299,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9126865819967006,0.00018888416678471926,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.3297557291356111,0.0006138735420503376,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9913143720310854,0.0008499787505312367,0.9999602488422475
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9916522568719814,0.00018888416678471926,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.9648798521256932,0.0002833262501770789,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9987080873730447,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9297597042513863,0.0002361052084808991,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.3510424741120585,0.000519431458657978,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9936795659173573,0.000519431458657978,0.9999204976844951
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=True, bigram=True)",logreg,cic_base64,False,0.9783952457615328,0.0002833262501770789,
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=True, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=0.1, aug=True, bigram=True)",logreg,base32,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9240951642716594,0.00014166312508853945,
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=1.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9192852741836106,0.00014166312508853945,
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"logreg(C=10.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,cic_base64,False,0.69810983244887,9.444208339235963e-05,
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,hex,True,0.9996422395802278,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,base32,True,0.9998409953689901,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,cic_base64,False,0.69810983244887,9.444208339235963e-05,
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,hex,True,0.998648460636416,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,base32,True,0.9998012442112376,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9757915449287461,0.00018888416678471926,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9966012760121639,0.0002833262501770789,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,0.0002833262501770789,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9772623377655875,0.0002361052084808991,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.7241070896189852,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9815355872239779,0.00014166312508853945,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9877367678333632,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.966986663486574,0.0002361052084808991,
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.8181384532824518,0.0002361052084808991,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999204976844951,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9681593226402719,0.00014166312508853945,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9935603124440999,0.0002361052084808991,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,0.0002361052084808991,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9027487925585833,9.444208339235963e-05,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.7172500149066842,0.00033054729187325873,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,0.0003777683335694385,0.9999602488422475
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9861467215232643,0.00014166312508853945,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9919106393973725,0.0002361052084808991,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,1.0,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9671059169598315,0.0002361052084808991,
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9361198894917815,0.0002361052084808991,1.0
+CIC + SYNTHETIC,45,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9999204976844951,0.0002833262501770789,0.9999602488422475
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0005666525003541578,1.0
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=False, bigram=False)",logreg,hex,True,0.9999801244211237,0.0005666525003541578,1.0
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=False, bigram=False)",logreg,base32,True,1.0,0.0005666525003541578,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=False, bigram=False)",logreg,hex,True,0.9990062210561883,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=False, bigram=False)",logreg,base32,True,0.9999801244211237,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=False, bigram=False)",logreg,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=False, bigram=False)",logreg,hex,True,0.9982111979011389,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=False, bigram=False)",logreg,base32,True,0.9999801244211237,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,hex,True,0.13292787152425814,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=False, bigram=False)",random_forest,base32,True,0.9990260966350645,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,cic_base64,True,1.0,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,hex,True,0.13622721761771311,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=False, bigram=False)",random_forest,base32,True,0.9990459722139408,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.22244747878281956,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9979329397968716,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999006221056188,0.000519431458657978,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.22032079184306244,0.000519431458657978,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9958062528571144,0.000519431458657978,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,4.7221041696179814e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.1840081092361815,4.7221041696179814e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9987677141096735,4.7221041696179814e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999006221056188,0.00014166312508853945,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.22020153836980502,0.00014166312508853945,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9966211515910401,0.00014166312508853945,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999602488422475,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.16884304255361438,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.9977739351658617,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999006221056188,0.000519431458657978,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.22032079184306244,0.000519431458657978,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.995508119173971,0.000519431458657978,0.9999006221056188
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,cic_base64,True,0.9999801244211237,4.7221041696179814e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,hex,True,0.22473317035358656,4.7221041696179814e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=False)",xgboost,base32,True,0.998390078111025,4.7221041696179814e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,cic_base64,True,0.9998807465267426,0.00014166312508853945,0.9998807465267426
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,hex,True,0.1886391191143442,0.00014166312508853945,0.9998807465267426
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=False)",xgboost,base32,True,0.9968397829586787,0.00014166312508853945,0.9998807465267426
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=False, bigram=True)",logreg,hex,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=False, bigram=True)",logreg,base32,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=False, bigram=True)",logreg,cic_base64,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=False, bigram=True)",logreg,hex,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=False, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,hex,True,0.4046071591835112,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=False, bigram=True)",random_forest,base32,True,0.9997614930534852,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,cic_base64,True,1.0,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,hex,True,0.23981873472064874,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=False, bigram=True)",random_forest,base32,True,0.9997614930534852,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999602488422475,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9957267505416095,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9997813686323614,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.9218094727008924,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9995428616858466,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9933615566553375,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999801244211237,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999602488422475,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.6471289726313278,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9988273408463022,0.00014166312508853945,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00014166312508853945,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9760300518752608,0.00014166312508853945,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999602488422475,0.00014166312508853945,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,1.0,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.22570707371852206,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9998012442112376,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999801244211237,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,hex,True,0.9787331306024288,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=False, bigram=True)",xgboost,base32,True,0.9999602488422475,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,cic_base64,True,0.9999602488422475,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,hex,True,0.7438037882853338,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=False, bigram=True)",xgboost,base32,True,0.9992844791604556,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=True, bigram=False)",logreg,cic_base64,False,0.9417049271560034,0.00018888416678471926,
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=True, bigram=False)",logreg,hex,True,1.0,0.000519431458657978,1.0
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=True, bigram=False)",logreg,base32,True,1.0,0.0005666525003541578,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=True, bigram=False)",logreg,cic_base64,False,0.864627432273965,9.444208339235963e-05,
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=True, bigram=False)",logreg,hex,True,0.9999801244211237,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=True, bigram=False)",logreg,cic_base64,False,0.8574920994573967,9.444208339235963e-05,
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=True, bigram=False)",logreg,hex,True,0.9999801244211237,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=True, bigram=False)",logreg,base32,True,1.0,0.00033054729187325873,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,cic_base64,False,0.3374475781607139,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,hex,True,0.9904000954027786,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=True, bigram=False)",random_forest,base32,True,0.998390078111025,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,cic_base64,False,0.337030191004313,9.444208339235963e-05,
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,hex,True,0.9801840478603939,0.0003777683335694385,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=True, bigram=False)",random_forest,base32,True,0.998390078111025,0.0007083156254426973,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9718363047323754,9.444208339235963e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.7002365193886272,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9966410271699163,0.00018888416678471926,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9005028521455687,0.00018888416678471926,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.36638642100451174,0.000755536667138877,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9881144038320117,0.0008027577088350569,0.9999204976844951
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9867827400473039,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.5072048973426351,0.00014166312508853945,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9974956770615944,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.8920557311231689,0.00014166312508853945,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.44515334009103014,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9924870311847832,0.00042498937526561835,0.9999204976844951
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9046568481307018,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.8087969312106215,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.999145350108322,0.00018888416678471926,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.9003040963568064,0.00018888416678471926,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.3680559696301155,0.0006610945837465175,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9899628326675014,0.0007083156254426973,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,cic_base64,False,0.9828473754298094,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,hex,True,0.8098105857333094,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=False)",xgboost,base32,True,0.9987875896885496,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,cic_base64,False,0.8881998688211794,0.00014166312508853945,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,hex,True,0.4506588754397472,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=False)",xgboost,base32,True,0.9934013078130901,0.00042498937526561835,0.9999602488422475
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=True, bigram=True)",logreg,cic_base64,False,0.9664500228569157,0.00014166312508853945,
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=True, bigram=True)",logreg,hex,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,46,"logreg(C=0.1, aug=True, bigram=True)",logreg,base32,True,1.0,0.0004722104169617982,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=True, bigram=True)",logreg,cic_base64,False,0.9033053087671178,9.444208339235963e-05,
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,46,"logreg(C=1.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=True, bigram=True)",logreg,cic_base64,False,0.8992904418341184,9.444208339235963e-05,
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=True, bigram=True)",logreg,hex,True,1.0,0.0003777683335694385,1.0
+CIC + SYNTHETIC,46,"logreg(C=10.0, aug=True, bigram=True)",logreg,base32,True,1.0,0.00042498937526561835,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,cic_base64,False,0.6949098642497963,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,hex,True,0.9939578240216246,0.00018888416678471926,0.9999801244211237
+CIC + SYNTHETIC,46,"random_forest(max_depth=None, aug=True, bigram=True)",random_forest,base32,True,0.999741617474609,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,cic_base64,False,0.6949098642497963,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,hex,True,0.9931230497088228,0.00033054729187325873,1.0
+CIC + SYNTHETIC,46,"random_forest(max_depth=10, aug=True, bigram=True)",random_forest,base32,True,0.9997217418957327,0.00042498937526561835,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.6977520720290978,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9808399419633097,0.00014166312508853945,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9998608709478664,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.8984357919424403,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9394788623218652,0.00033054729187325873,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9996223640013515,0.00033054729187325873,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9552401963707193,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9665295251724206,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9998608709478664,9.444208339235963e-05,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.926261602369169,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9266591139466936,0.00014166312508853945,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=3, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9993441058970842,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9024506588754397,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9926659113946694,0.00018888416678471926,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.8992308150974897,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9049152306560928,0.0002361052084808991,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=100, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9995031105280942,0.0003777683335694385,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,cic_base64,False,0.9805616838590424,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,hex,True,0.9757517937709935,9.444208339235963e-05,0.9999801244211237
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=False, aug=True, bigram=True)",xgboost,base32,True,0.9999801244211237,9.444208339235963e-05,0.9999602488422475
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,cic_base64,False,0.9268181185777036,4.7221041696179814e-05,
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,hex,True,0.9598314550911295,0.0002833262501770789,1.0
+CIC + SYNTHETIC,46,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",xgboost,base32,True,0.9994434837914654,0.0002361052084808991,1.0
