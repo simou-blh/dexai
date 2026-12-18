@@ -1,0 +1,185 @@
+{
+  "rule": "and",
+  "inner_seeds": [
+    42,
+    43,
+    44
+  ],
+  "name_configs": [
+    "logreg(C=0.1)",
+    "logreg(C=1.0)",
+    "xgboost(n=200, depth=3)"
+  ],
+  "volume_configs": [
+    "logreg(C=1.0)",
+    "xgboost(n=100, depth=3, increasing=True)"
+  ],
+  "outer": {
+    "iodine": {
+      "CIC": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 0.514,
+        "mean_recall": 0.879
+      },
+      "UFU": {
+        "name": 1,
+        "volume": 1,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.963
+      },
+      "Tu": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.99,
+        "mean_recall": 0.996
+      }
+    },
+    "dns2tcp": {
+      "CIC": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 0.6,
+        "mean_recall": 0.869
+      },
+      "UFU": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.952,
+        "mean_recall": 0.992
+      },
+      "Tu": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 0.997,
+        "mean_recall": 0.999
+      }
+    },
+    "dnscat2": {
+      "CIC": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.907
+      },
+      "UFU": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.964
+      },
+      "Tu": {
+        "name": 2,
+        "volume": 1,
+        "worst_tool_recall": 0.851,
+        "mean_recall": 0.973
+      }
+    },
+    "DNSExfiltrator": {
+      "CIC": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.899
+      },
+      "UFU": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.964
+      },
+      "Tu": {
+        "name": 2,
+        "volume": 1,
+        "worst_tool_recall": 0.982,
+        "mean_recall": 0.996
+      }
+    },
+    "cobaltstrike": {
+      "CIC": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.892
+      },
+      "UFU": {
+        "name": 1,
+        "volume": 1,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.933
+      },
+      "Tu": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.81,
+        "mean_recall": 0.971
+      }
+    },
+    "dnsshell": {
+      "CIC": {
+        "name": 2,
+        "volume": 1,
+        "worst_tool_recall": 0.972,
+        "mean_recall": 0.992
+      },
+      "UFU": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 1.0,
+        "mean_recall": 1.0
+      },
+      "Tu": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 1.0,
+        "mean_recall": 1.0
+      }
+    },
+    "ozymandns": {
+      "CIC": {
+        "name": 0,
+        "volume": 0,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.937
+      },
+      "UFU": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.962
+      },
+      "Tu": {
+        "name": 2,
+        "volume": 0,
+        "worst_tool_recall": 0.833,
+        "mean_recall": 0.969
+      }
+    },
+    "det": {
+      "CIC": {
+        "name": 1,
+        "volume": 0,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.905
+      },
+      "UFU": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.75,
+        "mean_recall": 0.964
+      },
+      "Tu": {
+        "name": 0,
+        "volume": 1,
+        "worst_tool_recall": 0.893,
+        "mean_recall": 0.982
+      }
+    }
+  },
+  "final": {
+    "name": 0,
+    "volume": 0,
+    "worst_tool_recall": 0.776,
+    "mean_recall": 0.929
+  }
+}
