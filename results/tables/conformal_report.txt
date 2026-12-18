@@ -1,0 +1,135 @@
+Policies A, B, C on CIC (clean and SYNTHETIC stress) and UFU-Do53-EXF; seeds [42, 43, 44, 45, 46].
+Uncalibrated scores. Target selective risk (A, B) 0.005; conformal alpha (C) 0.005. Mean over seeds (std in conformal_summary.csv).
+Conformal coverage is guaranteed only on exchangeable data (clean CIC test).
+
+=== THRESHOLDS ON VALIDATION (mean over seeds) ===
+                            tau      q0      q1
+model         policy                           
+logreg        A           0.500     NaN     NaN
+              B           0.516     NaN     NaN
+              C             NaN  0.0049  0.0049
+              C_mondrian    NaN  0.0044  0.0051
+              C_a0.01       NaN  0.0026  0.0026
+              C_a0.05       NaN  0.0005  0.0005
+random_forest A           0.500     NaN     NaN
+              B           0.960     NaN     NaN
+              C             NaN  0.0030  0.0030
+              C_mondrian    NaN  0.0050  0.0020
+              C_a0.01       NaN  0.0000  0.0000
+              C_a0.05       NaN  0.0000  0.0000
+xgboost       A           0.500     NaN     NaN
+              B           0.999     NaN     NaN
+              C             NaN  0.0004  0.0004
+              C_mondrian    NaN  0.0001  0.0006
+              C_a0.01       NaN  0.0002  0.0002
+              C_a0.05       NaN  0.0000  0.0000
+seeds where the 0.5% target was met on validation:
+model          policy
+logreg         A         5
+               B         5
+random_forest  A         5
+               B         5
+xgboost        A         5
+               B         0
+
+=== MAIN COMPARISON (A, B, C, C_mondrian) ===
+         test         model     policy  coverage_mean  selective_risk_mean  review_benign_mean  review_attack_mean  missed_attack_mean  accepted_error_share_mean  set_coverage_mean
+        clean        logreg          A         1.0000               0.0001              0.0000              0.0000              0.0000                     0.0001                NaN
+        clean        logreg          B         1.0000               0.0001              0.0000              0.0000              0.0000                     0.0001                NaN
+        clean        logreg          C         0.9951               0.0001              0.0046              0.0049              0.0000                     0.0001             0.9951
+        clean        logreg C_mondrian         0.9952               0.0001              0.0050              0.0047              0.0000                     0.0001             0.9951
+    noise_0.5        logreg          A         1.0000               0.0133              0.0000              0.0000              0.0167                     0.0133                NaN
+    noise_0.5        logreg          B         0.9991               0.0129              0.0003              0.0011              0.0162                     0.0129                NaN
+    noise_0.5        logreg          C         0.8784               0.0007              0.0394              0.1562              0.0007                     0.0006             0.8778
+    noise_0.5        logreg C_mondrian         0.8792               0.0006              0.0413              0.1543              0.0006                     0.0006             0.8786
+    noise_1.0        logreg          A         1.0000               0.1084              0.0000              0.0000              0.1325                     0.1084                NaN
+    noise_1.0        logreg          B         0.9974               0.1074              0.0014              0.0031              0.1308                     0.1071                NaN
+    noise_1.0        logreg          C         0.7857               0.0458              0.1213              0.2535              0.0447                     0.0360             0.7496
+    noise_1.0        logreg C_mondrian         0.7847               0.0445              0.1240              0.2537              0.0430                     0.0349             0.7498
+  mimicry_0.2        logreg          A         1.0000               0.0012              0.0000              0.0000              0.0015                     0.0012                NaN
+  mimicry_0.2        logreg          B         0.9997               0.0011              0.0000              0.0004              0.0014                     0.0011                NaN
+  mimicry_0.2        logreg          C         0.5126               0.0001              0.0046              0.6906              0.0000                     0.0001             0.5126
+  mimicry_0.2        logreg C_mondrian         0.5208               0.0001              0.0050              0.6787              0.0000                     0.0001             0.5208
+  mimicry_0.4        logreg          A         1.0000               0.5814              0.0000              0.0000              0.8260                     0.5814                NaN
+  mimicry_0.4        logreg          B         0.9790               0.5820              0.0000              0.0299              0.8084                     0.5690                NaN
+  mimicry_0.4        logreg          C         0.2950               0.0005              0.0046              0.9998              0.0002                     0.0002             0.2948
+  mimicry_0.4        logreg C_mondrian         0.2948               0.0004              0.0050              0.9999              0.0001                     0.0001             0.2947
+  ufu_matched        logreg          A         1.0000               0.0114              0.0000              0.0000              0.0005                     0.0114                NaN
+  ufu_matched        logreg          B         0.9992               0.0111              0.0011              0.0001              0.0004                     0.0111                NaN
+  ufu_matched        logreg          C         0.5583               0.0010              0.6066              0.0925              0.0000                     0.0006             0.5577
+  ufu_matched        logreg C_mondrian         0.5470               0.0011              0.6245              0.0898              0.0000                     0.0006             0.5464
+ufu_no_prefix        logreg          A         1.0000               0.0171              0.0000              0.0000              0.0182                     0.0171                NaN
+ufu_no_prefix        logreg          B         0.9984               0.0165              0.0011              0.0027              0.0170                     0.0164                NaN
+ufu_no_prefix        logreg          C         0.4659               0.0013              0.6066              0.3807              0.0001                     0.0006             0.4653
+ufu_no_prefix        logreg C_mondrian         0.4554               0.0013              0.6245              0.3754              0.0001                     0.0006             0.4548
+        clean random_forest          A         1.0000               0.0001              0.0000              0.0000              0.0000                     0.0001                NaN
+        clean random_forest          B         0.9992               0.0000              0.0013              0.0006              0.0000                     0.0000                NaN
+        clean random_forest          C         0.9955               0.0000              0.0048              0.0043              0.0000                     0.0000             0.9955
+        clean random_forest C_mondrian         0.9962               0.0000              0.0038              0.0038              0.0000                     0.0000             0.9962
+    noise_0.5 random_forest          A         1.0000               0.0597              0.0000              0.0000              0.0833                     0.0597                NaN
+    noise_0.5 random_forest          B         0.6421               0.0151              0.1389              0.4501              0.0137                     0.0097                NaN
+    noise_0.5 random_forest          C         0.3119               0.0042              0.3743              0.8202              0.0019                     0.0014             0.3105
+    noise_0.5 random_forest C_mondrian         0.3393               0.0049              0.3231              0.8027              0.0023                     0.0017             0.3377
+    noise_1.0 random_forest          A         1.0000               0.1914              0.0000              0.0000              0.2566                     0.1914                NaN
+    noise_1.0 random_forest          B         0.4757               0.0944              0.3124              0.6135              0.0632                     0.0450                NaN
+    noise_1.0 random_forest          C         0.2028               0.0376              0.5657              0.8946              0.0110                     0.0078             0.1950
+    noise_1.0 random_forest C_mondrian         0.2230               0.0446              0.5282              0.8817              0.0140                     0.0099             0.2131
+  mimicry_0.2 random_forest          A         1.0000               0.0230              0.0000              0.0000              0.0325                     0.0230                NaN
+  mimicry_0.2 random_forest          B         0.4854               0.0004              0.0013              0.7306              0.0003                     0.0002                NaN
+  mimicry_0.2 random_forest          C         0.3072               0.0001              0.0048              0.9823              0.0000                     0.0000             0.3072
+  mimicry_0.2 random_forest C_mondrian         0.3085               0.0001              0.0038              0.9810              0.0000                     0.0000             0.3084
+  mimicry_0.4 random_forest          A         1.0000               0.6629              0.0000              0.0000              0.9417                     0.6629                NaN
+  mimicry_0.4 random_forest          B         0.3625               0.1812              0.0013              0.9053              0.0947                     0.0667                NaN
+  mimicry_0.4 random_forest          C         0.3035               0.0280              0.0048              0.9877              0.0123                     0.0087             0.2948
+  mimicry_0.4 random_forest C_mondrian         0.3068               0.0377              0.0038              0.9834              0.0166                     0.0117             0.2951
+  ufu_matched random_forest          A         1.0000               0.1122              0.0000              0.0000              0.2920                     0.1122                NaN
+  ufu_matched random_forest          B         0.5599               0.0009              0.1948              0.9598              0.0000                     0.0005                NaN
+  ufu_matched random_forest          C         0.4248               0.0001              0.3761              0.9970              0.0000                     0.0000             0.4247
+  ufu_matched random_forest C_mondrian         0.4573               0.0001              0.3286              0.9960              0.0000                     0.0000             0.4573
+ufu_no_prefix random_forest          A         1.0000               0.3298              0.0000              0.0000              0.9705                     0.3298                NaN
+ufu_no_prefix random_forest          B         0.5470               0.0010              0.1948              1.0000              0.0000                     0.0005                NaN
+ufu_no_prefix random_forest          C         0.4238               0.0001              0.3761              1.0000              0.0000                     0.0000             0.4238
+ufu_no_prefix random_forest C_mondrian         0.4561               0.0001              0.3286              1.0000              0.0000                     0.0000             0.4560
+        clean       xgboost          A         1.0000               0.0001              0.0000              0.0000              0.0000                     0.0001                NaN
+        clean       xgboost          B         0.9975               0.0000              0.0010              0.0031              0.0000                     0.0000                NaN
+        clean       xgboost          C         0.9951               0.0000              0.0014              0.0064              0.0000                     0.0000             0.9950
+        clean       xgboost C_mondrian         0.9953               0.0000              0.0045              0.0047              0.0000                     0.0000             0.9953
+    noise_0.5       xgboost          A         1.0000               0.1057              0.0000              0.0000              0.1488                     0.1057                NaN
+    noise_0.5       xgboost          B         0.8148               0.0468              0.0143              0.2571              0.0540                     0.0382                NaN
+    noise_0.5       xgboost          C         0.7739               0.0390              0.0183              0.3136              0.0427                     0.0301             0.7437
+    noise_0.5       xgboost C_mondrian         0.7689               0.0231              0.0395              0.3117              0.0250                     0.0177             0.7512
+    noise_1.0       xgboost          A         1.0000               0.2182              0.0000              0.0000              0.2942                     0.2182                NaN
+    noise_1.0       xgboost          B         0.7488               0.1674              0.0857              0.3208              0.1751                     0.1254                NaN
+    noise_1.0       xgboost          C         0.6957               0.1560              0.1009              0.3899              0.1521                     0.1086             0.5871
+    noise_1.0       xgboost C_mondrian         0.6635               0.1166              0.1504              0.4148              0.1076                     0.0775             0.5860
+  mimicry_0.2       xgboost          A         1.0000               0.1893              0.0000              0.0000              0.2688                     0.1893                NaN
+  mimicry_0.2       xgboost          B         0.4727               0.0355              0.0010              0.7488              0.0239                     0.0168                NaN
+  mimicry_0.2       xgboost          C         0.3922               0.0225              0.0014              0.8630              0.0122                     0.0086             0.3836
+  mimicry_0.2       xgboost C_mondrian         0.4181               0.0089              0.0045              0.8249              0.0051                     0.0036             0.4145
+  mimicry_0.4       xgboost          A         1.0000               0.7036              0.0000              0.0000              0.9996                     0.7036                NaN
+  mimicry_0.4       xgboost          B         0.9438               0.6857              0.0010              0.0795              0.9205                     0.6479                NaN
+  mimicry_0.4       xgboost          C         0.9009               0.6682              0.0014              0.1402              0.8598                     0.6051             0.2958
+  mimicry_0.4       xgboost C_mondrian         0.7411               0.5656              0.0045              0.3660              0.6340                     0.4462             0.2949
+  ufu_matched       xgboost          A         1.0000               0.1181              0.0000              0.0000              0.2854                     0.1181                NaN
+  ufu_matched       xgboost          B         0.4630               0.0293              0.3634              0.9046              0.0402                     0.0136                NaN
+  ufu_matched       xgboost          C         0.3857               0.0170              0.4502              0.9619              0.0193                     0.0065             0.3792
+  ufu_matched       xgboost C_mondrian         0.3200               0.0119              0.5493              0.9570              0.0107                     0.0039             0.3161
+ufu_no_prefix       xgboost          A         1.0000               0.3107              0.0000              0.0000              0.8860                     0.3107                NaN
+ufu_no_prefix       xgboost          B         0.4846               0.1078              0.3634              0.8371              0.1625                     0.0528                NaN
+ufu_no_prefix       xgboost          C         0.3939               0.0532              0.4502              0.9362              0.0638                     0.0208             0.3731
+ufu_no_prefix       xgboost C_mondrian         0.3191               0.0402              0.5493              0.9598              0.0401                     0.0133             0.3058
+
+=== ALPHA SENSITIVITY OF C (clean CIC test) ===
+ test         model     policy  coverage_mean  selective_risk_mean  review_benign_mean  review_attack_mean  missed_attack_mean  accepted_error_share_mean  set_coverage_mean
+clean        logreg          C         0.9951               0.0001              0.0046              0.0049                 0.0                     0.0001             0.9951
+clean        logreg C_mondrian         0.9952               0.0001              0.0050              0.0047                 0.0                     0.0001             0.9951
+clean        logreg    C_a0.01         0.9900               0.0000              0.0068              0.0113                 0.0                     0.0000             0.9900
+clean        logreg    C_a0.05         0.9496               0.0000              0.0188              0.0636                 0.0                     0.0000             0.9496
+clean random_forest          C         0.9955               0.0000              0.0048              0.0043                 0.0                     0.0000             0.9955
+clean random_forest C_mondrian         0.9962               0.0000              0.0038              0.0038                 0.0                     0.0000             0.9962
+clean random_forest    C_a0.01         0.9947               0.0000              0.0065              0.0048                 0.0                     0.0000             0.9947
+clean random_forest    C_a0.05         0.9947               0.0000              0.0065              0.0048                 0.0                     0.0000             0.9947
+clean       xgboost          C         0.9951               0.0000              0.0014              0.0064                 0.0                     0.0000             0.9950
+clean       xgboost C_mondrian         0.9953               0.0000              0.0045              0.0047                 0.0                     0.0000             0.9953
+clean       xgboost    C_a0.01         0.9899               0.0000              0.0026              0.0133                 0.0                     0.0000             0.9899
+clean       xgboost    C_a0.05         0.9497               0.0000              0.0507              0.0502                 0.0                     0.0000             0.9496
