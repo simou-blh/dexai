@@ -1,0 +1,1831 @@
+capture,tool,key,windows,eligible,client_hours,sampled,names_in_training_data,alerts,status,seed,method,threshold
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,42,two_layer,0.09879559118733544
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,42,two_layer,0.09879559118733544
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,42,two_layer,0.09879559118733544
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,42,two_layer,0.09879559118733544
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,42,two_layer,0.09879559118733544
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,42,two_layer,0.09879559118733544
+det_a_up,det,suffix,133,133,3,133,0,133,blind,42,two_layer,0.09879559118733544
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,42,two_layer,0.09879559118733544
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,0,blind,42,two_layer,0.09879559118733544
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,42,two_layer,0.09879559118733544
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,42,two_layer,0.09879559118733544
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,42,two_layer,0.09879559118733544
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,42,two_layer,0.09879559118733544
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,42,two_layer,0.09879559118733544
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,42,two_layer,0.09879559118733544
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,42,two_layer,0.09879559118733544
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,42,two_layer,0.09879559118733544
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,42,two_layer,0.09879559118733544
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,two_layer,0.09879559118733544
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,42,two_layer,0.09879559118733544
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,42,two_layer,0.09879559118733544
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,42,two_layer,0.09879559118733544
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,42,two_layer,0.09879559118733544
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,42,two_layer,0.09879559118733544
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,42,two_layer,0.09879559118733544
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,two_layer,0.09879559118733544
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,42,two_layer,0.09879559118733544
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,42,two_layer,0.09879559118733544
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,42,two_layer,0.09879559118733544
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,two_layer,0.09879559118733544
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,42,two_layer,0.09879559118733544
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,two_layer,0.09879559118733544
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,two_layer,0.09879559118733544
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,two_layer,0.09879559118733544
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,42,two_layer,0.09879559118733544
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,42,two_layer,0.09879559118733544
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,42,two_layer,0.09879559118733544
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,42,volume_only,0.3761296257960366
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,42,volume_only,0.3761296257960366
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,42,volume_only,0.3761296257960366
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,42,volume_only,0.3761296257960366
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,42,volume_only,0.3761296257960366
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,42,volume_only,0.3761296257960366
+det_a_up,det,suffix,133,133,3,133,0,133,blind,42,volume_only,0.3761296257960366
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,42,volume_only,0.3761296257960366
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,14,blind,42,volume_only,0.3761296257960366
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,42,volume_only,0.3761296257960366
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,42,volume_only,0.3761296257960366
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,42,volume_only,0.3761296257960366
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,42,volume_only,0.3761296257960366
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,42,volume_only,0.3761296257960366
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,42,volume_only,0.3761296257960366
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,42,volume_only,0.3761296257960366
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,42,volume_only,0.3761296257960366
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,42,volume_only,0.3761296257960366
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,volume_only,0.3761296257960366
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,42,volume_only,0.3761296257960366
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,42,volume_only,0.3761296257960366
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,42,volume_only,0.3761296257960366
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,42,volume_only,0.3761296257960366
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,42,volume_only,0.3761296257960366
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,42,volume_only,0.3761296257960366
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,volume_only,0.3761296257960366
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,42,volume_only,0.3761296257960366
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,42,volume_only,0.3761296257960366
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,42,volume_only,0.3761296257960366
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,volume_only,0.3761296257960366
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,42,volume_only,0.3761296257960366
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,volume_only,0.3761296257960366
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,volume_only,0.3761296257960366
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,volume_only,0.3761296257960366
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,42,volume_only,0.3761296257960366
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,42,volume_only,0.3761296257960366
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,42,volume_only,0.3761296257960366
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,42,count_rule,318.00000000000006
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,42,count_rule,318.00000000000006
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,42,count_rule,318.00000000000006
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,8,blind,42,count_rule,318.00000000000006
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,9,blind,42,count_rule,318.00000000000006
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,15,blind,42,count_rule,318.00000000000006
+det_a_up,det,suffix,133,133,3,133,0,33,blind,42,count_rule,318.00000000000006
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,42,count_rule,318.00000000000006
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,13,blind,42,count_rule,318.00000000000006
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,69,blind,42,count_rule,318.00000000000006
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,25,seen tool,42,count_rule,318.00000000000006
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,42,count_rule,318.00000000000006
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,3,seen tool,42,count_rule,318.00000000000006
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,42,count_rule,318.00000000000006
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,25,seen tool,42,count_rule,318.00000000000006
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,7,seen tool,42,count_rule,318.00000000000006
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,42,count_rule,318.00000000000006
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,9,seen tool,42,count_rule,318.00000000000006
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,count_rule,318.00000000000006
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,42,count_rule,318.00000000000006
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,42,count_rule,318.00000000000006
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,3,seen tool,42,count_rule,318.00000000000006
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,11,seen tool,42,count_rule,318.00000000000006
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,42,count_rule,318.00000000000006
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,42,count_rule,318.00000000000006
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,count_rule,318.00000000000006
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine32_private_down,iodine,suffix,13,13,2,13,0,11,seen tool,42,count_rule,318.00000000000006
+iodine32_private_up,iodine,suffix,9,9,2,9,0,6,seen tool,42,count_rule,318.00000000000006
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,42,count_rule,318.00000000000006
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,count_rule,318.00000000000006
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,42,count_rule,318.00000000000006
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,count_rule,318.00000000000006
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,42,count_rule,318.00000000000006
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,42,count_rule,318.00000000000006
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,42,count_rule,318.00000000000006
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,50,blind,42,count_rule,318.00000000000006
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,42,count_rule,318.00000000000006
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,42,two_layer,0.0009820676032859794
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,42,two_layer,0.0009820676032859794
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,42,two_layer,0.0009820676032859794
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,42,two_layer,0.0009820676032859794
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,42,two_layer,0.0009820676032859794
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,42,two_layer,0.0009820676032859794
+det_a_up,det,source,133,133,3,133,0,133,blind,42,two_layer,0.0009820676032859794
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,42,two_layer,0.0009820676032859794
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,0,blind,42,two_layer,0.0009820676032859794
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,42,two_layer,0.0009820676032859794
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,42,two_layer,0.0009820676032859794
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,42,two_layer,0.0009820676032859794
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,42,two_layer,0.0009820676032859794
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,42,two_layer,0.0009820676032859794
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,42,two_layer,0.0009820676032859794
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,42,two_layer,0.0009820676032859794
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,42,two_layer,0.0009820676032859794
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,42,two_layer,0.0009820676032859794
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,42,two_layer,0.0009820676032859794
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,42,two_layer,0.0009820676032859794
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,42,two_layer,0.0009820676032859794
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,42,two_layer,0.0009820676032859794
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,42,two_layer,0.0009820676032859794
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,42,two_layer,0.0009820676032859794
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,42,two_layer,0.0009820676032859794
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,42,two_layer,0.0009820676032859794
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,42,two_layer,0.0009820676032859794
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,42,two_layer,0.0009820676032859794
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,42,two_layer,0.0009820676032859794
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,42,two_layer,0.0009820676032859794
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,42,volume_only,0.9882570762340873
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,42,volume_only,0.9882570762340873
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,42,volume_only,0.9882570762340873
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,42,volume_only,0.9882570762340873
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,42,volume_only,0.9882570762340873
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,42,volume_only,0.9882570762340873
+det_a_up,det,source,133,133,3,133,0,133,blind,42,volume_only,0.9882570762340873
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,42,volume_only,0.9882570762340873
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,14,blind,42,volume_only,0.9882570762340873
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,42,volume_only,0.9882570762340873
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,42,volume_only,0.9882570762340873
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,42,volume_only,0.9882570762340873
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,42,volume_only,0.9882570762340873
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,42,volume_only,0.9882570762340873
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,42,volume_only,0.9882570762340873
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,7,seen tool,42,volume_only,0.9882570762340873
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,42,volume_only,0.9882570762340873
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,42,volume_only,0.9882570762340873
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,42,volume_only,0.9882570762340873
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,42,volume_only,0.9882570762340873
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,42,volume_only,0.9882570762340873
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,42,volume_only,0.9882570762340873
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,42,volume_only,0.9882570762340873
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,42,volume_only,0.9882570762340873
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,42,volume_only,0.9882570762340873
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,42,volume_only,0.9882570762340873
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,42,volume_only,0.9882570762340873
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,42,volume_only,0.9882570762340873
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,42,volume_only,0.9882570762340873
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,42,volume_only,0.9882570762340873
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,42,volume_only,0.9882570762340873
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,42,volume_only,0.9882570762340873
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,42,volume_only,0.9882570762340873
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,42,volume_only,0.9882570762340873
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,42,volume_only,0.9882570762340873
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,42,volume_only,0.9882570762340873
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,42,volume_only,0.9882570762340873
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,42,count_rule,841.0000000000001
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,42,count_rule,841.0000000000001
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,9,blind,42,count_rule,841.0000000000001
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,8,blind,42,count_rule,841.0000000000001
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,7,blind,42,count_rule,841.0000000000001
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,14,blind,42,count_rule,841.0000000000001
+det_a_up,det,source,133,133,3,133,0,0,blind,42,count_rule,841.0000000000001
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,42,count_rule,841.0000000000001
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,13,blind,42,count_rule,841.0000000000001
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,37,blind,42,count_rule,841.0000000000001
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,25,seen tool,42,count_rule,841.0000000000001
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,23,seen tool,42,count_rule,841.0000000000001
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,3,seen tool,42,count_rule,841.0000000000001
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,24,seen tool,42,count_rule,841.0000000000001
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,2,seen tool,42,count_rule,841.0000000000001
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,23,seen tool,42,count_rule,841.0000000000001
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,2,seen tool,42,count_rule,841.0000000000001
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,7,seen tool,42,count_rule,841.0000000000001
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,42,count_rule,841.0000000000001
+iodine128_cname_up,iodine,source,10,10,1,10,0,7,seen tool,42,count_rule,841.0000000000001
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,42,count_rule,841.0000000000001
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,42,count_rule,841.0000000000001
+iodine128_private_up,iodine,source,13,13,2,13,0,12,seen tool,42,count_rule,841.0000000000001
+iodine128_srv_down,iodine,source,4,4,2,4,0,3,seen tool,42,count_rule,841.0000000000001
+iodine128_srv_up,iodine,source,14,14,1,14,0,7,seen tool,42,count_rule,841.0000000000001
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,42,count_rule,841.0000000000001
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine32_cname_down,iodine,source,8,8,1,8,0,6,seen tool,42,count_rule,841.0000000000001
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,42,count_rule,841.0000000000001
+iodine32_null_down,iodine,source,2,2,1,2,0,1,seen tool,42,count_rule,841.0000000000001
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine32_private_down,iodine,source,13,13,2,13,0,9,seen tool,42,count_rule,841.0000000000001
+iodine32_private_up,iodine,source,9,9,2,9,0,6,seen tool,42,count_rule,841.0000000000001
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,42,count_rule,841.0000000000001
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,42,count_rule,841.0000000000001
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,42,count_rule,841.0000000000001
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,42,count_rule,841.0000000000001
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,42,count_rule,841.0000000000001
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,42,count_rule,841.0000000000001
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,42,count_rule,841.0000000000001
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,0,blind,42,count_rule,841.0000000000001
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,38,blind,42,count_rule,841.0000000000001
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,43,two_layer,0.0053882039407165344
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,43,two_layer,0.0053882039407165344
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,43,two_layer,0.0053882039407165344
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,43,two_layer,0.0053882039407165344
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,43,two_layer,0.0053882039407165344
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,43,two_layer,0.0053882039407165344
+det_a_up,det,suffix,133,133,3,133,0,133,blind,43,two_layer,0.0053882039407165344
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,43,two_layer,0.0053882039407165344
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,0,blind,43,two_layer,0.0053882039407165344
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,43,two_layer,0.0053882039407165344
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,43,two_layer,0.0053882039407165344
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,43,two_layer,0.0053882039407165344
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,43,two_layer,0.0053882039407165344
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,43,two_layer,0.0053882039407165344
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,43,two_layer,0.0053882039407165344
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,43,two_layer,0.0053882039407165344
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,43,two_layer,0.0053882039407165344
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,43,two_layer,0.0053882039407165344
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,43,two_layer,0.0053882039407165344
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,43,two_layer,0.0053882039407165344
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,43,two_layer,0.0053882039407165344
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,43,two_layer,0.0053882039407165344
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,43,two_layer,0.0053882039407165344
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,43,two_layer,0.0053882039407165344
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,43,two_layer,0.0053882039407165344
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,two_layer,0.0053882039407165344
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,two_layer,0.0053882039407165344
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,43,two_layer,0.0053882039407165344
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,43,two_layer,0.0053882039407165344
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,43,two_layer,0.0053882039407165344
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,43,volume_only,0.5411313280761437
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,43,volume_only,0.5411313280761437
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,43,volume_only,0.5411313280761437
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,43,volume_only,0.5411313280761437
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,43,volume_only,0.5411313280761437
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,43,volume_only,0.5411313280761437
+det_a_up,det,suffix,133,133,3,133,0,133,blind,43,volume_only,0.5411313280761437
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,43,volume_only,0.5411313280761437
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,14,blind,43,volume_only,0.5411313280761437
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,43,volume_only,0.5411313280761437
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,43,volume_only,0.5411313280761437
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,43,volume_only,0.5411313280761437
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,43,volume_only,0.5411313280761437
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,43,volume_only,0.5411313280761437
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,43,volume_only,0.5411313280761437
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,43,volume_only,0.5411313280761437
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,43,volume_only,0.5411313280761437
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,43,volume_only,0.5411313280761437
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,volume_only,0.5411313280761437
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,43,volume_only,0.5411313280761437
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,43,volume_only,0.5411313280761437
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,43,volume_only,0.5411313280761437
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,43,volume_only,0.5411313280761437
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,43,volume_only,0.5411313280761437
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,43,volume_only,0.5411313280761437
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,volume_only,0.5411313280761437
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,43,volume_only,0.5411313280761437
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,43,volume_only,0.5411313280761437
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,43,volume_only,0.5411313280761437
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,volume_only,0.5411313280761437
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,43,volume_only,0.5411313280761437
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,volume_only,0.5411313280761437
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,volume_only,0.5411313280761437
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,volume_only,0.5411313280761437
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,43,volume_only,0.5411313280761437
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,43,volume_only,0.5411313280761437
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,43,volume_only,0.5411313280761437
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,43,count_rule,346.00000000000006
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,43,count_rule,346.00000000000006
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,43,count_rule,346.00000000000006
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,8,blind,43,count_rule,346.00000000000006
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,8,blind,43,count_rule,346.00000000000006
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,15,blind,43,count_rule,346.00000000000006
+det_a_up,det,suffix,133,133,3,133,0,16,blind,43,count_rule,346.00000000000006
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,43,count_rule,346.00000000000006
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,13,blind,43,count_rule,346.00000000000006
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,69,blind,43,count_rule,346.00000000000006
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,25,seen tool,43,count_rule,346.00000000000006
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,43,count_rule,346.00000000000006
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,3,seen tool,43,count_rule,346.00000000000006
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,25,seen tool,43,count_rule,346.00000000000006
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,25,seen tool,43,count_rule,346.00000000000006
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,7,seen tool,43,count_rule,346.00000000000006
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,43,count_rule,346.00000000000006
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,9,seen tool,43,count_rule,346.00000000000006
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,count_rule,346.00000000000006
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,43,count_rule,346.00000000000006
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,43,count_rule,346.00000000000006
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,3,seen tool,43,count_rule,346.00000000000006
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,11,seen tool,43,count_rule,346.00000000000006
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,43,count_rule,346.00000000000006
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,43,count_rule,346.00000000000006
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,count_rule,346.00000000000006
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine32_private_down,iodine,suffix,13,13,2,13,0,11,seen tool,43,count_rule,346.00000000000006
+iodine32_private_up,iodine,suffix,9,9,2,9,0,6,seen tool,43,count_rule,346.00000000000006
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,43,count_rule,346.00000000000006
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,count_rule,346.00000000000006
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,43,count_rule,346.00000000000006
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,count_rule,346.00000000000006
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,43,count_rule,346.00000000000006
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,43,count_rule,346.00000000000006
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,43,count_rule,346.00000000000006
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,50,blind,43,count_rule,346.00000000000006
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,53,blind,43,count_rule,346.00000000000006
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,43,two_layer,0.0017772016682693664
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,43,two_layer,0.0017772016682693664
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,43,two_layer,0.0017772016682693664
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,43,two_layer,0.0017772016682693664
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,43,two_layer,0.0017772016682693664
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,43,two_layer,0.0017772016682693664
+det_a_up,det,source,133,133,3,133,0,133,blind,43,two_layer,0.0017772016682693664
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,43,two_layer,0.0017772016682693664
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,0,blind,43,two_layer,0.0017772016682693664
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,43,two_layer,0.0017772016682693664
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,43,two_layer,0.0017772016682693664
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,43,two_layer,0.0017772016682693664
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,43,two_layer,0.0017772016682693664
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,43,two_layer,0.0017772016682693664
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,43,two_layer,0.0017772016682693664
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,43,two_layer,0.0017772016682693664
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,43,two_layer,0.0017772016682693664
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,43,two_layer,0.0017772016682693664
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,43,two_layer,0.0017772016682693664
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,43,two_layer,0.0017772016682693664
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,43,two_layer,0.0017772016682693664
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,43,two_layer,0.0017772016682693664
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,43,two_layer,0.0017772016682693664
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,43,two_layer,0.0017772016682693664
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,43,two_layer,0.0017772016682693664
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,43,two_layer,0.0017772016682693664
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,43,two_layer,0.0017772016682693664
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,43,two_layer,0.0017772016682693664
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,43,two_layer,0.0017772016682693664
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,43,two_layer,0.0017772016682693664
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,43,volume_only,0.4183577732654021
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,43,volume_only,0.4183577732654021
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,43,volume_only,0.4183577732654021
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,43,volume_only,0.4183577732654021
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,43,volume_only,0.4183577732654021
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,43,volume_only,0.4183577732654021
+det_a_up,det,source,133,133,3,133,0,133,blind,43,volume_only,0.4183577732654021
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,43,volume_only,0.4183577732654021
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,14,blind,43,volume_only,0.4183577732654021
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,43,volume_only,0.4183577732654021
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,43,volume_only,0.4183577732654021
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,43,volume_only,0.4183577732654021
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,43,volume_only,0.4183577732654021
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,43,volume_only,0.4183577732654021
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,43,volume_only,0.4183577732654021
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,43,volume_only,0.4183577732654021
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,43,volume_only,0.4183577732654021
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,43,volume_only,0.4183577732654021
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,43,volume_only,0.4183577732654021
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,43,volume_only,0.4183577732654021
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,43,volume_only,0.4183577732654021
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,43,volume_only,0.4183577732654021
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,43,volume_only,0.4183577732654021
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,43,volume_only,0.4183577732654021
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,43,volume_only,0.4183577732654021
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,43,volume_only,0.4183577732654021
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,43,volume_only,0.4183577732654021
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,43,volume_only,0.4183577732654021
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,43,volume_only,0.4183577732654021
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,43,volume_only,0.4183577732654021
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,43,volume_only,0.4183577732654021
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,43,volume_only,0.4183577732654021
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,43,volume_only,0.4183577732654021
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,43,volume_only,0.4183577732654021
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,43,volume_only,0.4183577732654021
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,43,volume_only,0.4183577732654021
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,43,volume_only,0.4183577732654021
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,43,count_rule,896.0000000000001
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,43,count_rule,896.0000000000001
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,9,blind,43,count_rule,896.0000000000001
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,8,blind,43,count_rule,896.0000000000001
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,6,blind,43,count_rule,896.0000000000001
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,14,blind,43,count_rule,896.0000000000001
+det_a_up,det,source,133,133,3,133,0,0,blind,43,count_rule,896.0000000000001
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,43,count_rule,896.0000000000001
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,10,blind,43,count_rule,896.0000000000001
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,27,blind,43,count_rule,896.0000000000001
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,23,seen tool,43,count_rule,896.0000000000001
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,23,seen tool,43,count_rule,896.0000000000001
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,3,seen tool,43,count_rule,896.0000000000001
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,24,seen tool,43,count_rule,896.0000000000001
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,2,seen tool,43,count_rule,896.0000000000001
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,23,seen tool,43,count_rule,896.0000000000001
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,2,seen tool,43,count_rule,896.0000000000001
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,7,seen tool,43,count_rule,896.0000000000001
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,43,count_rule,896.0000000000001
+iodine128_cname_up,iodine,source,10,10,1,10,0,7,seen tool,43,count_rule,896.0000000000001
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,43,count_rule,896.0000000000001
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,43,count_rule,896.0000000000001
+iodine128_private_up,iodine,source,13,13,2,13,0,12,seen tool,43,count_rule,896.0000000000001
+iodine128_srv_down,iodine,source,4,4,2,4,0,3,seen tool,43,count_rule,896.0000000000001
+iodine128_srv_up,iodine,source,14,14,1,14,0,7,seen tool,43,count_rule,896.0000000000001
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,43,count_rule,896.0000000000001
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine32_cname_down,iodine,source,8,8,1,8,0,6,seen tool,43,count_rule,896.0000000000001
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,43,count_rule,896.0000000000001
+iodine32_null_down,iodine,source,2,2,1,2,0,1,seen tool,43,count_rule,896.0000000000001
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine32_private_down,iodine,source,13,13,2,13,0,9,seen tool,43,count_rule,896.0000000000001
+iodine32_private_up,iodine,source,9,9,2,9,0,6,seen tool,43,count_rule,896.0000000000001
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,43,count_rule,896.0000000000001
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,43,count_rule,896.0000000000001
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,43,count_rule,896.0000000000001
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,43,count_rule,896.0000000000001
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,43,count_rule,896.0000000000001
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,43,count_rule,896.0000000000001
+iodine64_txt_up,iodine,source,6,6,1,6,0,5,seen tool,43,count_rule,896.0000000000001
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,0,blind,43,count_rule,896.0000000000001
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,31,blind,43,count_rule,896.0000000000001
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,44,two_layer,0.08462814474019305
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,44,two_layer,0.08462814474019305
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,44,two_layer,0.08462814474019305
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,44,two_layer,0.08462814474019305
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,44,two_layer,0.08462814474019305
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,44,two_layer,0.08462814474019305
+det_a_up,det,suffix,133,133,3,133,0,133,blind,44,two_layer,0.08462814474019305
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,44,two_layer,0.08462814474019305
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,0,blind,44,two_layer,0.08462814474019305
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,44,two_layer,0.08462814474019305
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,44,two_layer,0.08462814474019305
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,44,two_layer,0.08462814474019305
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,44,two_layer,0.08462814474019305
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,44,two_layer,0.08462814474019305
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,44,two_layer,0.08462814474019305
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,44,two_layer,0.08462814474019305
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,44,two_layer,0.08462814474019305
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,44,two_layer,0.08462814474019305
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,two_layer,0.08462814474019305
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,44,two_layer,0.08462814474019305
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,44,two_layer,0.08462814474019305
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,44,two_layer,0.08462814474019305
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,44,two_layer,0.08462814474019305
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,44,two_layer,0.08462814474019305
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,44,two_layer,0.08462814474019305
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,two_layer,0.08462814474019305
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,44,two_layer,0.08462814474019305
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,44,two_layer,0.08462814474019305
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,44,two_layer,0.08462814474019305
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,two_layer,0.08462814474019305
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,44,two_layer,0.08462814474019305
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,two_layer,0.08462814474019305
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,two_layer,0.08462814474019305
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,two_layer,0.08462814474019305
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,44,two_layer,0.08462814474019305
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,44,two_layer,0.08462814474019305
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,44,two_layer,0.08462814474019305
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,44,volume_only,0.4354170297352197
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,44,volume_only,0.4354170297352197
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,44,volume_only,0.4354170297352197
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,44,volume_only,0.4354170297352197
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,44,volume_only,0.4354170297352197
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,44,volume_only,0.4354170297352197
+det_a_up,det,suffix,133,133,3,133,0,133,blind,44,volume_only,0.4354170297352197
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,44,volume_only,0.4354170297352197
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,14,blind,44,volume_only,0.4354170297352197
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,44,volume_only,0.4354170297352197
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,44,volume_only,0.4354170297352197
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,44,volume_only,0.4354170297352197
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,44,volume_only,0.4354170297352197
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,44,volume_only,0.4354170297352197
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,44,volume_only,0.4354170297352197
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,44,volume_only,0.4354170297352197
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,44,volume_only,0.4354170297352197
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,44,volume_only,0.4354170297352197
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,volume_only,0.4354170297352197
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,44,volume_only,0.4354170297352197
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,44,volume_only,0.4354170297352197
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,44,volume_only,0.4354170297352197
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,44,volume_only,0.4354170297352197
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,44,volume_only,0.4354170297352197
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,44,volume_only,0.4354170297352197
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,volume_only,0.4354170297352197
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,44,volume_only,0.4354170297352197
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,44,volume_only,0.4354170297352197
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,44,volume_only,0.4354170297352197
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,volume_only,0.4354170297352197
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,44,volume_only,0.4354170297352197
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,volume_only,0.4354170297352197
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,volume_only,0.4354170297352197
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,volume_only,0.4354170297352197
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,44,volume_only,0.4354170297352197
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,44,volume_only,0.4354170297352197
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,44,volume_only,0.4354170297352197
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,44,count_rule,418.00000000000006
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,44,count_rule,418.00000000000006
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,44,count_rule,418.00000000000006
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,8,blind,44,count_rule,418.00000000000006
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,7,blind,44,count_rule,418.00000000000006
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,14,blind,44,count_rule,418.00000000000006
+det_a_up,det,suffix,133,133,3,133,0,2,blind,44,count_rule,418.00000000000006
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,44,count_rule,418.00000000000006
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,13,blind,44,count_rule,418.00000000000006
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,69,blind,44,count_rule,418.00000000000006
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,25,seen tool,44,count_rule,418.00000000000006
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,44,count_rule,418.00000000000006
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,3,seen tool,44,count_rule,418.00000000000006
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,25,seen tool,44,count_rule,418.00000000000006
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,25,seen tool,44,count_rule,418.00000000000006
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,7,seen tool,44,count_rule,418.00000000000006
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,44,count_rule,418.00000000000006
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,9,seen tool,44,count_rule,418.00000000000006
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,count_rule,418.00000000000006
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,44,count_rule,418.00000000000006
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,44,count_rule,418.00000000000006
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,3,seen tool,44,count_rule,418.00000000000006
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,11,seen tool,44,count_rule,418.00000000000006
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,44,count_rule,418.00000000000006
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,44,count_rule,418.00000000000006
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,count_rule,418.00000000000006
+iodine32_null_down,iodine,suffix,2,2,1,2,0,1,seen tool,44,count_rule,418.00000000000006
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine32_private_down,iodine,suffix,13,13,2,13,0,11,seen tool,44,count_rule,418.00000000000006
+iodine32_private_up,iodine,suffix,9,9,2,9,0,6,seen tool,44,count_rule,418.00000000000006
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,44,count_rule,418.00000000000006
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,count_rule,418.00000000000006
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,44,count_rule,418.00000000000006
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,count_rule,418.00000000000006
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,44,count_rule,418.00000000000006
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,44,count_rule,418.00000000000006
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,44,count_rule,418.00000000000006
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,48,blind,44,count_rule,418.00000000000006
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,52,blind,44,count_rule,418.00000000000006
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,44,two_layer,0.0016977370484316167
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,44,two_layer,0.0016977370484316167
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,44,two_layer,0.0016977370484316167
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,44,two_layer,0.0016977370484316167
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,44,two_layer,0.0016977370484316167
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,44,two_layer,0.0016977370484316167
+det_a_up,det,source,133,133,3,133,0,133,blind,44,two_layer,0.0016977370484316167
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,44,two_layer,0.0016977370484316167
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,0,blind,44,two_layer,0.0016977370484316167
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,44,two_layer,0.0016977370484316167
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,44,two_layer,0.0016977370484316167
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,44,two_layer,0.0016977370484316167
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,44,two_layer,0.0016977370484316167
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,44,two_layer,0.0016977370484316167
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,44,two_layer,0.0016977370484316167
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,44,two_layer,0.0016977370484316167
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,44,two_layer,0.0016977370484316167
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,44,two_layer,0.0016977370484316167
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,44,two_layer,0.0016977370484316167
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,44,two_layer,0.0016977370484316167
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,44,two_layer,0.0016977370484316167
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,44,two_layer,0.0016977370484316167
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,44,two_layer,0.0016977370484316167
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,44,two_layer,0.0016977370484316167
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,44,two_layer,0.0016977370484316167
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,44,two_layer,0.0016977370484316167
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,44,two_layer,0.0016977370484316167
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,44,two_layer,0.0016977370484316167
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,44,two_layer,0.0016977370484316167
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,44,two_layer,0.0016977370484316167
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,44,volume_only,0.5897739866467118
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,44,volume_only,0.5897739866467118
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,44,volume_only,0.5897739866467118
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,44,volume_only,0.5897739866467118
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,44,volume_only,0.5897739866467118
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,44,volume_only,0.5897739866467118
+det_a_up,det,source,133,133,3,133,0,133,blind,44,volume_only,0.5897739866467118
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,44,volume_only,0.5897739866467118
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,14,blind,44,volume_only,0.5897739866467118
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,44,volume_only,0.5897739866467118
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,44,volume_only,0.5897739866467118
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,44,volume_only,0.5897739866467118
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,44,volume_only,0.5897739866467118
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,44,volume_only,0.5897739866467118
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,44,volume_only,0.5897739866467118
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,44,volume_only,0.5897739866467118
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,44,volume_only,0.5897739866467118
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,44,volume_only,0.5897739866467118
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,44,volume_only,0.5897739866467118
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,44,volume_only,0.5897739866467118
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,44,volume_only,0.5897739866467118
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,44,volume_only,0.5897739866467118
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,44,volume_only,0.5897739866467118
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,44,volume_only,0.5897739866467118
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,44,volume_only,0.5897739866467118
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,44,volume_only,0.5897739866467118
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,44,volume_only,0.5897739866467118
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,44,volume_only,0.5897739866467118
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,44,volume_only,0.5897739866467118
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,44,volume_only,0.5897739866467118
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,44,volume_only,0.5897739866467118
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,44,volume_only,0.5897739866467118
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,44,volume_only,0.5897739866467118
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,44,volume_only,0.5897739866467118
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,44,volume_only,0.5897739866467118
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,44,volume_only,0.5897739866467118
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,44,volume_only,0.5897739866467118
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,6,blind,44,count_rule,1066.0000000000002
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,44,count_rule,1066.0000000000002
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,9,blind,44,count_rule,1066.0000000000002
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,7,blind,44,count_rule,1066.0000000000002
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,6,blind,44,count_rule,1066.0000000000002
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,14,blind,44,count_rule,1066.0000000000002
+det_a_up,det,source,133,133,3,133,0,0,blind,44,count_rule,1066.0000000000002
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,44,count_rule,1066.0000000000002
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,0,blind,44,count_rule,1066.0000000000002
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,11,blind,44,count_rule,1066.0000000000002
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,0,seen tool,44,count_rule,1066.0000000000002
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,0,seen tool,44,count_rule,1066.0000000000002
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,3,seen tool,44,count_rule,1066.0000000000002
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,0,seen tool,44,count_rule,1066.0000000000002
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,2,seen tool,44,count_rule,1066.0000000000002
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,0,seen tool,44,count_rule,1066.0000000000002
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,2,seen tool,44,count_rule,1066.0000000000002
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,7,seen tool,44,count_rule,1066.0000000000002
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,44,count_rule,1066.0000000000002
+iodine128_cname_up,iodine,source,10,10,1,10,0,6,seen tool,44,count_rule,1066.0000000000002
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,44,count_rule,1066.0000000000002
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,44,count_rule,1066.0000000000002
+iodine128_private_up,iodine,source,13,13,2,13,0,11,seen tool,44,count_rule,1066.0000000000002
+iodine128_srv_down,iodine,source,4,4,2,4,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine128_srv_up,iodine,source,14,14,1,14,0,7,seen tool,44,count_rule,1066.0000000000002
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,44,count_rule,1066.0000000000002
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine32_cname_down,iodine,source,8,8,1,8,0,6,seen tool,44,count_rule,1066.0000000000002
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine32_mx_down,iodine,source,3,3,1,3,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine32_mx_up,iodine,source,4,4,1,4,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine32_null_down,iodine,source,2,2,1,2,0,1,seen tool,44,count_rule,1066.0000000000002
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine32_private_down,iodine,source,13,13,2,13,0,7,seen tool,44,count_rule,1066.0000000000002
+iodine32_private_up,iodine,source,9,9,2,9,0,6,seen tool,44,count_rule,1066.0000000000002
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine64_cname_down,iodine,source,5,5,1,5,0,4,seen tool,44,count_rule,1066.0000000000002
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine64_null_up,iodine,source,4,4,1,4,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,44,count_rule,1066.0000000000002
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine64_srv_up,iodine,source,4,4,1,4,0,3,seen tool,44,count_rule,1066.0000000000002
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,44,count_rule,1066.0000000000002
+iodine64_txt_up,iodine,source,6,6,1,6,0,5,seen tool,44,count_rule,1066.0000000000002
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,0,blind,44,count_rule,1066.0000000000002
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,13,blind,44,count_rule,1066.0000000000002
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,45,two_layer,0.13745458520484735
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,45,two_layer,0.13745458520484735
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,45,two_layer,0.13745458520484735
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,45,two_layer,0.13745458520484735
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,45,two_layer,0.13745458520484735
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,45,two_layer,0.13745458520484735
+det_a_up,det,suffix,133,133,3,133,0,133,blind,45,two_layer,0.13745458520484735
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,45,two_layer,0.13745458520484735
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,0,blind,45,two_layer,0.13745458520484735
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,45,two_layer,0.13745458520484735
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,45,two_layer,0.13745458520484735
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,45,two_layer,0.13745458520484735
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,45,two_layer,0.13745458520484735
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,45,two_layer,0.13745458520484735
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,45,two_layer,0.13745458520484735
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,45,two_layer,0.13745458520484735
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,45,two_layer,0.13745458520484735
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,45,two_layer,0.13745458520484735
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,two_layer,0.13745458520484735
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,45,two_layer,0.13745458520484735
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,45,two_layer,0.13745458520484735
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,45,two_layer,0.13745458520484735
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,45,two_layer,0.13745458520484735
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,45,two_layer,0.13745458520484735
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,45,two_layer,0.13745458520484735
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,two_layer,0.13745458520484735
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,45,two_layer,0.13745458520484735
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,45,two_layer,0.13745458520484735
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,45,two_layer,0.13745458520484735
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,two_layer,0.13745458520484735
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,45,two_layer,0.13745458520484735
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,two_layer,0.13745458520484735
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,two_layer,0.13745458520484735
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,two_layer,0.13745458520484735
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,45,two_layer,0.13745458520484735
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,45,two_layer,0.13745458520484735
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,45,two_layer,0.13745458520484735
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,45,volume_only,0.9147522093880859
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,45,volume_only,0.9147522093880859
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,45,volume_only,0.9147522093880859
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,45,volume_only,0.9147522093880859
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,10,blind,45,volume_only,0.9147522093880859
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,45,volume_only,0.9147522093880859
+det_a_up,det,suffix,133,133,3,133,0,133,blind,45,volume_only,0.9147522093880859
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,45,volume_only,0.9147522093880859
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,14,blind,45,volume_only,0.9147522093880859
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,45,volume_only,0.9147522093880859
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,45,volume_only,0.9147522093880859
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,45,volume_only,0.9147522093880859
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,45,volume_only,0.9147522093880859
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,45,volume_only,0.9147522093880859
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,45,volume_only,0.9147522093880859
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,45,volume_only,0.9147522093880859
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,45,volume_only,0.9147522093880859
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,45,volume_only,0.9147522093880859
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,volume_only,0.9147522093880859
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,45,volume_only,0.9147522093880859
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,45,volume_only,0.9147522093880859
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,45,volume_only,0.9147522093880859
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,45,volume_only,0.9147522093880859
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,45,volume_only,0.9147522093880859
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,45,volume_only,0.9147522093880859
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,volume_only,0.9147522093880859
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,45,volume_only,0.9147522093880859
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,45,volume_only,0.9147522093880859
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,45,volume_only,0.9147522093880859
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,volume_only,0.9147522093880859
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,45,volume_only,0.9147522093880859
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,volume_only,0.9147522093880859
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,volume_only,0.9147522093880859
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,volume_only,0.9147522093880859
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,45,volume_only,0.9147522093880859
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,45,volume_only,0.9147522093880859
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,45,volume_only,0.9147522093880859
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,45,count_rule,322.00000000000006
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,45,count_rule,322.00000000000006
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,45,count_rule,322.00000000000006
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,8,blind,45,count_rule,322.00000000000006
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,9,blind,45,count_rule,322.00000000000006
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,15,blind,45,count_rule,322.00000000000006
+det_a_up,det,suffix,133,133,3,133,0,28,blind,45,count_rule,322.00000000000006
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,45,count_rule,322.00000000000006
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,13,blind,45,count_rule,322.00000000000006
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,69,blind,45,count_rule,322.00000000000006
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,25,seen tool,45,count_rule,322.00000000000006
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,45,count_rule,322.00000000000006
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,3,seen tool,45,count_rule,322.00000000000006
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,45,count_rule,322.00000000000006
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,25,seen tool,45,count_rule,322.00000000000006
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,7,seen tool,45,count_rule,322.00000000000006
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,45,count_rule,322.00000000000006
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,9,seen tool,45,count_rule,322.00000000000006
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,count_rule,322.00000000000006
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,45,count_rule,322.00000000000006
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,45,count_rule,322.00000000000006
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,3,seen tool,45,count_rule,322.00000000000006
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,11,seen tool,45,count_rule,322.00000000000006
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,45,count_rule,322.00000000000006
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,45,count_rule,322.00000000000006
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,count_rule,322.00000000000006
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine32_private_down,iodine,suffix,13,13,2,13,0,11,seen tool,45,count_rule,322.00000000000006
+iodine32_private_up,iodine,suffix,9,9,2,9,0,6,seen tool,45,count_rule,322.00000000000006
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,45,count_rule,322.00000000000006
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,count_rule,322.00000000000006
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,45,count_rule,322.00000000000006
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,count_rule,322.00000000000006
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,45,count_rule,322.00000000000006
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,45,count_rule,322.00000000000006
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,45,count_rule,322.00000000000006
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,50,blind,45,count_rule,322.00000000000006
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,45,count_rule,322.00000000000006
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,45,two_layer,0.0037043170308395453
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,45,two_layer,0.0037043170308395453
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,45,two_layer,0.0037043170308395453
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,45,two_layer,0.0037043170308395453
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,45,two_layer,0.0037043170308395453
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,45,two_layer,0.0037043170308395453
+det_a_up,det,source,133,133,3,133,0,133,blind,45,two_layer,0.0037043170308395453
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,45,two_layer,0.0037043170308395453
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,0,blind,45,two_layer,0.0037043170308395453
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,45,two_layer,0.0037043170308395453
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,45,two_layer,0.0037043170308395453
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,45,two_layer,0.0037043170308395453
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,45,two_layer,0.0037043170308395453
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,45,two_layer,0.0037043170308395453
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,45,two_layer,0.0037043170308395453
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,45,two_layer,0.0037043170308395453
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,45,two_layer,0.0037043170308395453
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,45,two_layer,0.0037043170308395453
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,45,two_layer,0.0037043170308395453
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,45,two_layer,0.0037043170308395453
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,45,two_layer,0.0037043170308395453
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,45,two_layer,0.0037043170308395453
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,45,two_layer,0.0037043170308395453
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,45,two_layer,0.0037043170308395453
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,45,two_layer,0.0037043170308395453
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,45,two_layer,0.0037043170308395453
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,45,two_layer,0.0037043170308395453
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,45,two_layer,0.0037043170308395453
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,45,two_layer,0.0037043170308395453
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,45,two_layer,0.0037043170308395453
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,45,volume_only,0.20993072690373282
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,45,volume_only,0.20993072690373282
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,45,volume_only,0.20993072690373282
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,45,volume_only,0.20993072690373282
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,45,volume_only,0.20993072690373282
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,45,volume_only,0.20993072690373282
+det_a_up,det,source,133,133,3,133,0,133,blind,45,volume_only,0.20993072690373282
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,45,volume_only,0.20993072690373282
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,14,blind,45,volume_only,0.20993072690373282
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,45,volume_only,0.20993072690373282
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,45,volume_only,0.20993072690373282
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,45,volume_only,0.20993072690373282
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,45,volume_only,0.20993072690373282
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,45,volume_only,0.20993072690373282
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,45,volume_only,0.20993072690373282
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,45,volume_only,0.20993072690373282
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,45,volume_only,0.20993072690373282
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,45,volume_only,0.20993072690373282
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,45,volume_only,0.20993072690373282
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,45,volume_only,0.20993072690373282
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,45,volume_only,0.20993072690373282
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,45,volume_only,0.20993072690373282
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,45,volume_only,0.20993072690373282
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,45,volume_only,0.20993072690373282
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,45,volume_only,0.20993072690373282
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,45,volume_only,0.20993072690373282
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,45,volume_only,0.20993072690373282
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,45,volume_only,0.20993072690373282
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,45,volume_only,0.20993072690373282
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,45,volume_only,0.20993072690373282
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,45,volume_only,0.20993072690373282
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,45,volume_only,0.20993072690373282
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,45,volume_only,0.20993072690373282
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,45,volume_only,0.20993072690373282
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,45,volume_only,0.20993072690373282
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,45,volume_only,0.20993072690373282
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,45,volume_only,0.20993072690373282
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,45,count_rule,841.0000000000001
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,45,count_rule,841.0000000000001
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,9,blind,45,count_rule,841.0000000000001
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,8,blind,45,count_rule,841.0000000000001
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,7,blind,45,count_rule,841.0000000000001
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,14,blind,45,count_rule,841.0000000000001
+det_a_up,det,source,133,133,3,133,0,0,blind,45,count_rule,841.0000000000001
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,45,count_rule,841.0000000000001
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,13,blind,45,count_rule,841.0000000000001
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,37,blind,45,count_rule,841.0000000000001
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,25,seen tool,45,count_rule,841.0000000000001
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,23,seen tool,45,count_rule,841.0000000000001
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,3,seen tool,45,count_rule,841.0000000000001
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,24,seen tool,45,count_rule,841.0000000000001
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,2,seen tool,45,count_rule,841.0000000000001
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,23,seen tool,45,count_rule,841.0000000000001
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,2,seen tool,45,count_rule,841.0000000000001
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,7,seen tool,45,count_rule,841.0000000000001
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,45,count_rule,841.0000000000001
+iodine128_cname_up,iodine,source,10,10,1,10,0,7,seen tool,45,count_rule,841.0000000000001
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,45,count_rule,841.0000000000001
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,45,count_rule,841.0000000000001
+iodine128_private_up,iodine,source,13,13,2,13,0,12,seen tool,45,count_rule,841.0000000000001
+iodine128_srv_down,iodine,source,4,4,2,4,0,3,seen tool,45,count_rule,841.0000000000001
+iodine128_srv_up,iodine,source,14,14,1,14,0,7,seen tool,45,count_rule,841.0000000000001
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,45,count_rule,841.0000000000001
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine32_cname_down,iodine,source,8,8,1,8,0,6,seen tool,45,count_rule,841.0000000000001
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,45,count_rule,841.0000000000001
+iodine32_null_down,iodine,source,2,2,1,2,0,1,seen tool,45,count_rule,841.0000000000001
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine32_private_down,iodine,source,13,13,2,13,0,9,seen tool,45,count_rule,841.0000000000001
+iodine32_private_up,iodine,source,9,9,2,9,0,6,seen tool,45,count_rule,841.0000000000001
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,45,count_rule,841.0000000000001
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,45,count_rule,841.0000000000001
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,45,count_rule,841.0000000000001
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,45,count_rule,841.0000000000001
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,45,count_rule,841.0000000000001
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,45,count_rule,841.0000000000001
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,45,count_rule,841.0000000000001
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,0,blind,45,count_rule,841.0000000000001
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,38,blind,45,count_rule,841.0000000000001
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,46,two_layer,0.1642359815298841
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,46,two_layer,0.1642359815298841
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,46,two_layer,0.1642359815298841
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,46,two_layer,0.1642359815298841
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,11,blind,46,two_layer,0.1642359815298841
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,46,two_layer,0.1642359815298841
+det_a_up,det,suffix,133,133,3,133,0,133,blind,46,two_layer,0.1642359815298841
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,46,two_layer,0.1642359815298841
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,0,blind,46,two_layer,0.1642359815298841
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,46,two_layer,0.1642359815298841
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,46,two_layer,0.1642359815298841
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,46,two_layer,0.1642359815298841
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,46,two_layer,0.1642359815298841
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,46,two_layer,0.1642359815298841
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,46,two_layer,0.1642359815298841
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,46,two_layer,0.1642359815298841
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,46,two_layer,0.1642359815298841
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,46,two_layer,0.1642359815298841
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,two_layer,0.1642359815298841
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,46,two_layer,0.1642359815298841
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,46,two_layer,0.1642359815298841
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,46,two_layer,0.1642359815298841
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,46,two_layer,0.1642359815298841
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,46,two_layer,0.1642359815298841
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,46,two_layer,0.1642359815298841
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,two_layer,0.1642359815298841
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,46,two_layer,0.1642359815298841
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,46,two_layer,0.1642359815298841
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,46,two_layer,0.1642359815298841
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,two_layer,0.1642359815298841
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,46,two_layer,0.1642359815298841
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,two_layer,0.1642359815298841
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,two_layer,0.1642359815298841
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,two_layer,0.1642359815298841
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,46,two_layer,0.1642359815298841
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,46,two_layer,0.1642359815298841
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,46,two_layer,0.1642359815298841
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,46,volume_only,0.6964299339237245
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,46,volume_only,0.6964299339237245
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,46,volume_only,0.6964299339237245
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,11,blind,46,volume_only,0.6964299339237245
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,10,blind,46,volume_only,0.6964299339237245
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,16,blind,46,volume_only,0.6964299339237245
+det_a_up,det,suffix,133,133,3,133,0,133,blind,46,volume_only,0.6964299339237245
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,46,volume_only,0.6964299339237245
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,14,blind,46,volume_only,0.6964299339237245
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,70,blind,46,volume_only,0.6964299339237245
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,26,seen tool,46,volume_only,0.6964299339237245
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,46,volume_only,0.6964299339237245
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,4,seen tool,46,volume_only,0.6964299339237245
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,46,volume_only,0.6964299339237245
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,46,volume_only,0.6964299339237245
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,8,seen tool,46,volume_only,0.6964299339237245
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,46,volume_only,0.6964299339237245
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,10,seen tool,46,volume_only,0.6964299339237245
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,volume_only,0.6964299339237245
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,46,volume_only,0.6964299339237245
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,46,volume_only,0.6964299339237245
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,4,seen tool,46,volume_only,0.6964299339237245
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,14,seen tool,46,volume_only,0.6964299339237245
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,46,volume_only,0.6964299339237245
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,46,volume_only,0.6964299339237245
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,volume_only,0.6964299339237245
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine32_private_down,iodine,suffix,13,13,2,13,0,13,seen tool,46,volume_only,0.6964299339237245
+iodine32_private_up,iodine,suffix,9,9,2,9,0,9,seen tool,46,volume_only,0.6964299339237245
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,46,volume_only,0.6964299339237245
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,volume_only,0.6964299339237245
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,46,volume_only,0.6964299339237245
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,volume_only,0.6964299339237245
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,volume_only,0.6964299339237245
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,volume_only,0.6964299339237245
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,46,volume_only,0.6964299339237245
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,52,blind,46,volume_only,0.6964299339237245
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,46,volume_only,0.6964299339237245
+cobaltstrike_a_down,cobaltstrike,suffix,7,7,1,7,0,7,blind,46,count_rule,328.00000000000006
+cobaltstrike_a_up,cobaltstrike,suffix,5,5,1,5,0,5,blind,46,count_rule,328.00000000000006
+cobaltstrike_aaaa_down,cobaltstrike,suffix,10,10,1,10,0,10,blind,46,count_rule,328.00000000000006
+cobaltstrike_aaaa_up,cobaltstrike,suffix,11,11,1,11,0,8,blind,46,count_rule,328.00000000000006
+cobaltstrike_txt_down,cobaltstrike,suffix,11,11,1,11,0,9,blind,46,count_rule,328.00000000000006
+cobaltstrike_txt_up,cobaltstrike,suffix,17,16,1,16,0,15,blind,46,count_rule,328.00000000000006
+det_a_up,det,suffix,133,133,3,133,0,26,blind,46,count_rule,328.00000000000006
+dns2tcp_key_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+dns2tcp_key_up,dns2tcp,suffix,1,1,1,1,0,1,seen tool,46,count_rule,328.00000000000006
+dns2tcp_txt_down,dns2tcp,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+dns2tcp_txt_up,dns2tcp,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+dnsshell_txt_down,dnsshell,suffix,14,14,2,14,0,13,blind,46,count_rule,328.00000000000006
+dnsshell_txt_up,dnsshell,suffix,70,70,2,70,0,69,blind,46,count_rule,328.00000000000006
+dnscat_aaaa_down,dnscat2,suffix,26,26,2,26,0,25,seen tool,46,count_rule,328.00000000000006
+dnscat_aaaa_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+dnscat_cname_down,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+dnscat_mix_down,dnscat2,suffix,25,25,1,25,0,25,seen tool,46,count_rule,328.00000000000006
+dnscat_mix_up,dnscat2,suffix,4,4,1,4,0,3,seen tool,46,count_rule,328.00000000000006
+dnscat_mx_down,dnscat2,suffix,26,26,1,26,0,26,seen tool,46,count_rule,328.00000000000006
+dnscat_mx_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+dnscat_txt_down,dnscat2,suffix,26,26,1,26,0,25,seen tool,46,count_rule,328.00000000000006
+dnscat_txt_up,dnscat2,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+dnsexfiltrator_txt_up,DNSExfiltrator,suffix,8,8,1,8,0,7,seen tool,46,count_rule,328.00000000000006
+iodine128_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,46,count_rule,328.00000000000006
+iodine128_cname_up,iodine,suffix,10,10,1,10,0,9,seen tool,46,count_rule,328.00000000000006
+iodine128_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine128_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,count_rule,328.00000000000006
+iodine128_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine128_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine128_private_down,iodine,suffix,4,4,1,4,0,4,seen tool,46,count_rule,328.00000000000006
+iodine128_private_up,iodine,suffix,13,13,2,13,0,13,seen tool,46,count_rule,328.00000000000006
+iodine128_srv_down,iodine,suffix,4,4,2,4,0,3,seen tool,46,count_rule,328.00000000000006
+iodine128_srv_up,iodine,suffix,14,14,1,14,0,11,seen tool,46,count_rule,328.00000000000006
+iodine128_txt_down,iodine,suffix,1,1,1,1,0,1,seen tool,46,count_rule,328.00000000000006
+iodine128_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine32_cname_down,iodine,suffix,8,8,1,8,0,8,seen tool,46,count_rule,328.00000000000006
+iodine32_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine32_mx_down,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine32_mx_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,count_rule,328.00000000000006
+iodine32_null_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine32_null_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine32_private_down,iodine,suffix,13,13,2,13,0,11,seen tool,46,count_rule,328.00000000000006
+iodine32_private_up,iodine,suffix,9,9,2,9,0,6,seen tool,46,count_rule,328.00000000000006
+iodine32_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine32_srv_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine32_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine32_txt_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine64_cname_down,iodine,suffix,5,5,1,5,0,5,seen tool,46,count_rule,328.00000000000006
+iodine64_cname_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine64_mx_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine64_mx_up,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine64_null_down,iodine,suffix,2,2,2,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine64_null_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,count_rule,328.00000000000006
+iodine64_private_down,iodine,suffix,3,3,1,3,0,3,seen tool,46,count_rule,328.00000000000006
+iodine64_private_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,count_rule,328.00000000000006
+iodine64_srv_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine64_srv_up,iodine,suffix,4,4,1,4,0,4,seen tool,46,count_rule,328.00000000000006
+iodine64_txt_down,iodine,suffix,2,2,1,2,0,2,seen tool,46,count_rule,328.00000000000006
+iodine64_txt_up,iodine,suffix,6,6,1,6,0,6,seen tool,46,count_rule,328.00000000000006
+ozymandns_txt_down,ozymandns,suffix,52,52,2,52,0,50,blind,46,count_rule,328.00000000000006
+ozymandns_txt_up,ozymandns,suffix,55,55,2,55,0,55,blind,46,count_rule,328.00000000000006
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,46,two_layer,0.006416744304021809
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,46,two_layer,0.006416744304021809
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,46,two_layer,0.006416744304021809
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,46,two_layer,0.006416744304021809
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,46,two_layer,0.006416744304021809
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,46,two_layer,0.006416744304021809
+det_a_up,det,source,133,133,3,133,0,133,blind,46,two_layer,0.006416744304021809
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,46,two_layer,0.006416744304021809
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,0,blind,46,two_layer,0.006416744304021809
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,46,two_layer,0.006416744304021809
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,46,two_layer,0.006416744304021809
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,46,two_layer,0.006416744304021809
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,46,two_layer,0.006416744304021809
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,46,two_layer,0.006416744304021809
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,46,two_layer,0.006416744304021809
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,46,two_layer,0.006416744304021809
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,46,two_layer,0.006416744304021809
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,46,two_layer,0.006416744304021809
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,46,two_layer,0.006416744304021809
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,46,two_layer,0.006416744304021809
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,46,two_layer,0.006416744304021809
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,46,two_layer,0.006416744304021809
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,46,two_layer,0.006416744304021809
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,46,two_layer,0.006416744304021809
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,46,two_layer,0.006416744304021809
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,46,two_layer,0.006416744304021809
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,46,two_layer,0.006416744304021809
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,46,two_layer,0.006416744304021809
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,46,two_layer,0.006416744304021809
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,46,two_layer,0.006416744304021809
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,46,two_layer,0.006416744304021809
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,46,two_layer,0.006416744304021809
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,46,two_layer,0.006416744304021809
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,46,two_layer,0.006416744304021809
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,46,two_layer,0.006416744304021809
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,46,two_layer,0.006416744304021809
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,46,two_layer,0.006416744304021809
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,46,volume_only,0.7979366231274515
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,46,volume_only,0.7979366231274515
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,10,blind,46,volume_only,0.7979366231274515
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,11,blind,46,volume_only,0.7979366231274515
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,11,blind,46,volume_only,0.7979366231274515
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,16,blind,46,volume_only,0.7979366231274515
+det_a_up,det,source,133,133,3,133,0,133,blind,46,volume_only,0.7979366231274515
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,46,volume_only,0.7979366231274515
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,14,blind,46,volume_only,0.7979366231274515
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,70,blind,46,volume_only,0.7979366231274515
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,26,seen tool,46,volume_only,0.7979366231274515
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,25,seen tool,46,volume_only,0.7979366231274515
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,4,seen tool,46,volume_only,0.7979366231274515
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,26,seen tool,46,volume_only,0.7979366231274515
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,26,seen tool,46,volume_only,0.7979366231274515
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,8,seen tool,46,volume_only,0.7979366231274515
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,46,volume_only,0.7979366231274515
+iodine128_cname_up,iodine,source,10,10,1,10,0,10,seen tool,46,volume_only,0.7979366231274515
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,46,volume_only,0.7979366231274515
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,46,volume_only,0.7979366231274515
+iodine128_private_up,iodine,source,13,13,2,13,0,13,seen tool,46,volume_only,0.7979366231274515
+iodine128_srv_down,iodine,source,4,4,2,4,0,4,seen tool,46,volume_only,0.7979366231274515
+iodine128_srv_up,iodine,source,14,14,1,14,0,14,seen tool,46,volume_only,0.7979366231274515
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,46,volume_only,0.7979366231274515
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine32_cname_down,iodine,source,8,8,1,8,0,8,seen tool,46,volume_only,0.7979366231274515
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,46,volume_only,0.7979366231274515
+iodine32_null_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine32_private_down,iodine,source,13,13,2,13,0,13,seen tool,46,volume_only,0.7979366231274515
+iodine32_private_up,iodine,source,9,9,2,9,0,9,seen tool,46,volume_only,0.7979366231274515
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,46,volume_only,0.7979366231274515
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,46,volume_only,0.7979366231274515
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,46,volume_only,0.7979366231274515
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,46,volume_only,0.7979366231274515
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,46,volume_only,0.7979366231274515
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,46,volume_only,0.7979366231274515
+iodine64_txt_up,iodine,source,6,6,1,6,0,6,seen tool,46,volume_only,0.7979366231274515
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,52,blind,46,volume_only,0.7979366231274515
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,55,blind,46,volume_only,0.7979366231274515
+cobaltstrike_a_down,cobaltstrike,source,7,7,1,7,0,7,blind,46,count_rule,881.0000000000001
+cobaltstrike_a_up,cobaltstrike,source,5,5,1,5,0,5,blind,46,count_rule,881.0000000000001
+cobaltstrike_aaaa_down,cobaltstrike,source,10,10,1,10,0,9,blind,46,count_rule,881.0000000000001
+cobaltstrike_aaaa_up,cobaltstrike,source,11,11,1,11,0,8,blind,46,count_rule,881.0000000000001
+cobaltstrike_txt_down,cobaltstrike,source,11,11,1,11,0,7,blind,46,count_rule,881.0000000000001
+cobaltstrike_txt_up,cobaltstrike,source,17,16,1,16,0,14,blind,46,count_rule,881.0000000000001
+det_a_up,det,source,133,133,3,133,0,0,blind,46,count_rule,881.0000000000001
+dns2tcp_key_down,dns2tcp,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+dns2tcp_key_up,dns2tcp,source,1,1,1,1,0,1,seen tool,46,count_rule,881.0000000000001
+dns2tcp_txt_down,dns2tcp,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+dns2tcp_txt_up,dns2tcp,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+dnsshell_txt_down,dnsshell,source,14,14,2,14,0,12,blind,46,count_rule,881.0000000000001
+dnsshell_txt_up,dnsshell,source,70,70,2,70,0,29,blind,46,count_rule,881.0000000000001
+dnscat_aaaa_down,dnscat2,source,26,26,2,26,0,23,seen tool,46,count_rule,881.0000000000001
+dnscat_aaaa_up,dnscat2,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+dnscat_cname_down,dnscat2,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+dnscat_mix_down,dnscat2,source,25,25,1,25,0,23,seen tool,46,count_rule,881.0000000000001
+dnscat_mix_up,dnscat2,source,4,4,1,4,0,3,seen tool,46,count_rule,881.0000000000001
+dnscat_mx_down,dnscat2,source,26,26,1,26,0,24,seen tool,46,count_rule,881.0000000000001
+dnscat_mx_up,dnscat2,source,3,3,1,3,0,2,seen tool,46,count_rule,881.0000000000001
+dnscat_txt_down,dnscat2,source,26,26,1,26,0,23,seen tool,46,count_rule,881.0000000000001
+dnscat_txt_up,dnscat2,source,3,3,1,3,0,2,seen tool,46,count_rule,881.0000000000001
+dnsexfiltrator_txt_up,DNSExfiltrator,source,8,8,1,8,0,7,seen tool,46,count_rule,881.0000000000001
+iodine128_cname_down,iodine,source,5,5,1,5,0,5,seen tool,46,count_rule,881.0000000000001
+iodine128_cname_up,iodine,source,10,10,1,10,0,7,seen tool,46,count_rule,881.0000000000001
+iodine128_mx_down,iodine,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine128_mx_up,iodine,source,4,4,1,4,0,4,seen tool,46,count_rule,881.0000000000001
+iodine128_null_down,iodine,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine128_null_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine128_private_down,iodine,source,4,4,1,4,0,4,seen tool,46,count_rule,881.0000000000001
+iodine128_private_up,iodine,source,13,13,2,13,0,12,seen tool,46,count_rule,881.0000000000001
+iodine128_srv_down,iodine,source,4,4,2,4,0,3,seen tool,46,count_rule,881.0000000000001
+iodine128_srv_up,iodine,source,14,14,1,14,0,7,seen tool,46,count_rule,881.0000000000001
+iodine128_txt_down,iodine,source,1,1,1,1,0,1,seen tool,46,count_rule,881.0000000000001
+iodine128_txt_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine32_cname_down,iodine,source,8,8,1,8,0,6,seen tool,46,count_rule,881.0000000000001
+iodine32_cname_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine32_mx_down,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine32_mx_up,iodine,source,4,4,1,4,0,4,seen tool,46,count_rule,881.0000000000001
+iodine32_null_down,iodine,source,2,2,1,2,0,1,seen tool,46,count_rule,881.0000000000001
+iodine32_null_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine32_private_down,iodine,source,13,13,2,13,0,9,seen tool,46,count_rule,881.0000000000001
+iodine32_private_up,iodine,source,9,9,2,9,0,6,seen tool,46,count_rule,881.0000000000001
+iodine32_srv_down,iodine,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine32_srv_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine32_txt_down,iodine,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine32_txt_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine64_cname_down,iodine,source,5,5,1,5,0,5,seen tool,46,count_rule,881.0000000000001
+iodine64_cname_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine64_mx_down,iodine,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine64_mx_up,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine64_null_down,iodine,source,2,2,2,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine64_null_up,iodine,source,4,4,1,4,0,4,seen tool,46,count_rule,881.0000000000001
+iodine64_private_down,iodine,source,3,3,1,3,0,3,seen tool,46,count_rule,881.0000000000001
+iodine64_private_up,iodine,source,4,4,1,4,0,4,seen tool,46,count_rule,881.0000000000001
+iodine64_srv_down,iodine,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine64_srv_up,iodine,source,4,4,1,4,0,4,seen tool,46,count_rule,881.0000000000001
+iodine64_txt_down,iodine,source,2,2,1,2,0,2,seen tool,46,count_rule,881.0000000000001
+iodine64_txt_up,iodine,source,6,6,1,6,0,5,seen tool,46,count_rule,881.0000000000001
+ozymandns_txt_down,ozymandns,source,52,52,2,52,0,0,blind,46,count_rule,881.0000000000001
+ozymandns_txt_up,ozymandns,source,55,55,2,55,0,32,blind,46,count_rule,881.0000000000001
