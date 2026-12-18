@@ -181,7 +181,7 @@ flowchart TB
 | Reliability | `src/reliability/` | `calibration.py`, `selective_classification.py` |
 | Explainability | `src/explainability/` | `shap_analysis.py` |
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
-| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `export_artifacts`, `plot_*` (figures) |
+| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `export_artifacts`, `encoding_robustness` (synthetic), `plot_*` (figures) |
 | Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
 | UI | `dashboard/` | `app.py`, a seven-page Streamlit app |
 
@@ -324,6 +324,7 @@ python -m src.experiments.explainability
 python -m src.experiments.benchmark
 python -m src.experiments.ablation
 python -m src.experiments.export_artifacts
+python -m src.experiments.encoding_robustness
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts

@@ -9,6 +9,7 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **Calibration helps only for the kind of shift it was fitted on.** Fitted on clean data, isotonic calibration is harmful under synthetic stress. Fitted on stressed data, it is the best or close to the best option there, yet it raises false positives sharply on the real shift.
 - **Two public datasets do not contain what their labels suggest.** The CIC CSV files lack the exfiltration queries, so we rebuilt the labels from the packet captures. The dnscat2 packets of UFU-Do53-EXF carry no data bytes in either direction.
 - **The tree models depend on one constant string.** dnscat2 starts its names with "dnscat." when no domain is set. Without that text, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
+- **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
 - **An alert layer on top of the per-query decisions works in this lab, with a thin margin.** On the held-out heavy-day captures it flags all 6 attack sessions after 6.6 s on average and raises no false alert in 17 to 18 hours of benign traffic. One benign window of internationalised domain names reached 11 MALICIOUS queries out of 14 and stayed below the alert rule only because of the 90% share condition. This testbed has one client, so it is a demonstration, not a benchmark. The project only writes recommendations; nothing is blocked.
 
@@ -143,6 +144,33 @@ Results on the test sessions (`alerts_summary.csv`, `alerts_sessions.csv`):
 
 Dry-run response (`src/response/planner.py`): consecutive alert windows of one session and host are merged into an incident (gap of at most 300 s). Each incident gets one recommendation (`results/tables/response_plan.json`, `.txt`): host, destination, evidence (counts, share, time range, windows), analyst actions (investigate, find the process, check the destination, block only after approval, record and roll back) and example Windows `netsh` and Linux `iptables` rules written as text and marked NOT EXECUTED. There are 24 recommendations: one per attack session (6 validation, 6 test) for each grouping, all pointing at 192.168.20.72, and none for benign sessions. Nothing in `src/response` can run a command or open a connection; `tests/test_response_guard.py` enforces it.
 
+### 5.9 Synthetic encoding robustness (SYNTHETIC, offline)
+**Read this first.** These names are strings generated in memory from random bytes (`src/experiments/encoding_robustness.py`). No traffic was produced or sent, and no real tool was run. The results show how the frozen models react to other ways of writing data into a name. They are not measurements on real traffic.
+
+Method:
+- Encodings: base64url (as in the training data, reference), base32 (lowercase), hexadecimal, and dictionary words (each 6 bits becomes one of 64 common English words).
+- Layouts: "numbered" puts a decimal chunk number first, like the CIC attack names; "plain" has none. The domain is `example.com`. Every name is cut to 41 visible characters.
+- Frozen models: `models/dexai_artifacts.joblib` (seed 42, trained on the CIC training split, not refit). Uncalibrated scores; recall at threshold 0.5 and the policy B decisions. 20,000 names per encoding, layout and seed; five seeds. Every name is malicious by construction, so only recall and the decision shares are meaningful.
+
+Recall at threshold 0.5, mean over five seeds (`results/tables/encoding_robustness_summary.csv`, `encoding_robustness_report.txt`; standard deviations are at most 0.003):
+
+| Encoding | Layout | LogReg | RF | XGBoost |
+|---|---|---|---|---|
+| base64url (reference) | numbered | 1.000 | 1.000 | 1.000 |
+| base64url (reference) | plain | 0.9997 | 0.997 | 0.990 |
+| base32 | numbered | 1.000 | 0.9999 | 0.9999 |
+| base32 | plain | 0.9999 | 0.998 | 0.995 |
+| hexadecimal | numbered | 0.9997 | 0.144 | 0.110 |
+| hexadecimal | plain | 0.998 | 0.166 | 0.120 |
+| dictionary words | numbered | 0.999 | 0.955 | 0.987 |
+| dictionary words | plain | 0.025 | 0.000 | 0.000 |
+
+- Base32 behaves like the training encoding for every model.
+- Hexadecimal repeats the real dnscat2 result of section 5.3 on synthetic names: Logistic Regression keeps its recall, the tree models find 11 to 17%. Under policy B, Random Forest sends 100% of these names to REVIEW; XGBoost sends 99.4% (numbered) and 87.8% (plain) to REVIEW and accepts 0.6% and 12.2% as BENIGN.
+- Dictionary words without a chunk number defeat all three models. They have no digits and a low entropy (3.81 on average, against 4.36 to 4.45 for base32 and base64url plain names; feature means from seed 0). Under policy B, Logistic Regression accepts 97.5% of them as BENIGN with no REVIEW at all; Random Forest accepts 89.4% as BENIGN (10.6% to REVIEW); XGBoost accepts 40.3% as BENIGN (59.7% to REVIEW).
+- With a chunk number the same words are found again (recall 0.955 to 0.999). The longest digit run of these names is 4.9 on average against 0 without the number, so the detection comes from the number, not from the words. A tool that numbers chunks in another way, or not at all, would not be caught by these features.
+- REVIEW does not help here: when a name looks ordinary, the models are confidently wrong, as with strong mimicry in section 5.2.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -159,6 +187,7 @@ Dry-run response (`src/response/planner.py`): consecutive alert windows of one s
 - CIC labels come from our own packet rule. UFU labels are the authors' capture scenarios.
 - Precision, F1, Brier, ECE and selective risk on UFU depend on our class mix (32% tunnel names). Recall and FPR do not.
 - Stress tests are synthetic feature perturbations. Policy B is tuned on perturbations of the same kind.
+- The encoding test (section 5.9) uses generated strings, not traffic from real tools; it shows that names made of ordinary words, without numbers, are not detected by these lexical features.
 - On CIC, long benign names (25 visible characters or more, 2.8% of benign test queries) have a false-positive rate of 1.2 to 1.8% with the full feature set, far above the headline FPR.
 - Detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation.
 - Stateful features could not be reproduced (DNSDB lookups).

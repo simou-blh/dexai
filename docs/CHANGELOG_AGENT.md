@@ -55,3 +55,10 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - Fresh clone of https://github.com/simou-blh/dexai-dns-exfiltration-detection.git at 1bce9eb into a temporary folder, new venv with Python 3.13.18, `pip install -r requirements.txt` (exit 0), `python -m pytest -q`: 71 passed in 22.90 s, without any dataset, model or processed file. The temporary folder was then deleted.
 - Leak check: only `data/raw/.gitkeep` and `data/raw/README.md` (the two allowed placeholders).
 - README status line added. `git status` clean and `main` equal to `origin/main` after the last push (checked after this commit).
+
+## Synthetic encoding robustness (2026-12-18)
+- New `src/experiments/encoding_robustness.py`: generates encoded names offline as strings (base64url reference, base32, hexadecimal, dictionary words; with and without a numeric chunk label; cut to 41 characters) and scores them with the frozen models in `models/dexai_artifacts.joblib`. No traffic is produced. All outputs carry a SYNTHETIC label.
+- New `tests/test_encoding_robustness.py` (13 tests): length and character checks, label size, determinism, layouts, encoders, and a check that the module imports no network or process modules.
+- Outputs: `results/tables/encoding_robustness.csv`, `encoding_robustness_summary.csv`, `encoding_robustness_report.txt`.
+- Result (recall at 0.5, mean of 5 seeds): base32 0.995 to 1.000 for all models; hexadecimal 0.998 to 0.9997 (LogReg), 0.11 to 0.17 (trees); dictionary words without a number 0.025 (LogReg), 0.000 (RF, XGBoost).
+- `docs/DEXAI_report.md`: summary bullet, section 5.9, limitation. `README.md`: module list and reproduce order.
