@@ -1,6 +1,6 @@
 # Blind-test protocol: DNSTunnel2026 (detector v3)
 
-Status: **locked, dataset not downloaded.** Only the public description on Zenodo has been read (2026-12-18). The user decides on the download. Any later change is committed, with the reason, before the first score.
+Status: **stopped before any score (2026-12-19, section 8): the published file has no names, only masked ids, so the main rule cannot be tested on it.** Sections 1 to 7 were written before the download, from the public description only.
 
 ## 1. Data
 - E. Buber, E. Kugu, O. K. Sahingoz, DNSTunnel2026, Zenodo, 2026-10-12, doi:10.5281/zenodo.23326431, **CC BY 4.0**. Paper: IEEE Access 14, 182005-182027, 2026, doi:10.1109/ACCESS.2026.3755333.
@@ -65,3 +65,11 @@ Files of this list must be identical to the commit that adds this protocol.
 | `results/tables/v3_selection.json` | `3edb5c01505342e73c2929bcd51f2813a0374a53` |
 | `results/tables/v3_counts.csv` | `a1a7b96adfe3d33ad5f9c052b32b271e7142b19a` |
 | `results/tables/v3_final_reference.csv` | `a2a1e7870be8ccba4e0deb1e1112ae27d45270f9` |
+
+## 8. Stop (2026-12-19, after the download, before any score)
+Size and MD5 match. The reader then stopped by the rule of section 4: the columns differ from the public description. Only the structure and these counts were looked at; no model was run.
+- Columns in the file: `id`, `company`, `domain_id`, `fqdn_id`, `tld`, `dns_type`, `status`, `time`, `is_tunnel_data`. The description promises `FQDN` and `Domain` as text. **In all 77,702,354 records the full name is only a masked number (`a_` and digits).**
+- 74,619,123 records are labelled benign and 3,083,231 tunnel; 25 companies; 405 pairs of company and domain with a tunnel record; times from 2025-02-26 to 2025-02-27, to the second.
+- **Consequence:** the name layer reads the characters of a name and has no input here. AND, OR and name only cannot be scored, so the target of section 4 can be neither met nor missed. The expectations of section 5 stay untested.
+- The volume layer and the count rule need only the number of distinct names, queries and times, which the ids do give. Scoring them would be a different, smaller test. It needs an amendment and the user's decision, and has not been done.
+- The other two files of the record were not downloaded or opened.
