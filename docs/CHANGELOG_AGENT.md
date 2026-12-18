@@ -94,3 +94,7 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - cd9e153: results as produced by the single scoring run (gate 45 of 45 rows identical, count check passed for 136 scenarios).
 - Result: iodine recall about 0.21, dns2tcp 0.008 to 0.044 (41-character view); dnscat2 (not blind) 1.000 for the selected models. Short polling names are missed.
 - Docs: report section 5.12, summary, limitations, future work; FINDINGS 9; README finding 8 and commands; protocol status; dataset_korving (downstream encoding); HANDOFF section 20.
+## Two-layer detector (2026-12-18)
+- 56bc211, 6a93db1: window tables, layers, selection, outer test, summary rules and Bubnov scripts, all before any result. Correction: the Korving blind scoring merged four pairs of dnscat2 scenarios with equal ids; raw results unchanged.
+- 483c897: locked selection (Logistic Regression in both layers, all folds). fd2c7ec: raw outer results, one run.
+- Result: all tunnels alerted for all four held-out tools; target met with suffix grouping, missed for iodine and dns2tcp with source-only grouping. Volume alone does as well at full speed.

@@ -306,6 +306,44 @@ Abstention does not rescue this: with the current models, policy B still misses 
 
 Limits: recall only, as the dataset has no benign traffic. Recall counts distinct names, so it is not the chance of noticing a tunnel: every iodine and dns2tcp scenario also contains some detected names for the selected Random Forest. One dns2tcp scenario (7,421 names) has no name the log check can cover. The session analysis was dropped before the download.
 
+### 5.13 Two-layer detector, leave-one-tool-out
+Plan: `docs/two_layer_plan.md`, fixed before any fit. Layer A scores single names; Layer B judges all queries one source sends to one domain suffix in 60 seconds. Each tool in turn is left out of all training and selection. The configurations were locked and committed (483c897) before the outer test, which ran once; raw results were committed before interpretation (fd2c7ec). The inner selection chose Logistic Regression for both layers in every fold. None of the three new name features failed the length shortcut check.
+
+Main grouping (source and suffix), means of five seeds (`two_layer_summary.csv`, `two_layer_margin.csv`). FPR is on benign windows with at least 5 queries; the CIC interval is a 95% Wilson interval for the mean count (about 286 test windows per seed):
+
+| Held-out tool | Tunnels alerted | Window recall | FPR CIC | FPR UFU | Count rule: tunnels alerted | Margin, tunnels | Margin, window recall | Target |
+|---|---|---|---|---|---|---|---|---|
+| DNSExfiltrator (12) | 100% | 1.000 | 0.55% (0.1 to 2.3%) | 0.12% | 0% | +100 points | +100 points | met |
+| dnscat2 (12) | 100% | 1.000 | 0.48% (0.1 to 2.2%) | 0.11% | 33% | +67 points | +67 points | met |
+| iodine (96) | 100% | 1.000 | 0.76% (0.3 to 2.7%) | 0.04% | 100% | 0 | +1.7 points | met |
+| dns2tcp (32) | 100% | 1.000 | 0.32% (0.1 to 2.0%) | 0.11% | 50% | +50 points | +50 points | met |
+
+The count rule (distinct names per window) has FPR 0% on CIC and 1.64% on UFU, so it misses the target for every tool. At an equal test FPR of 1% the margins are the same, except iodine window recall (+1.8 points).
+
+**With source-only grouping the target is missed for two tools.** All tunnels are still alerted, but the FPR is 1.32% on CIC when iodine is held out and 1.81% on UFU when dns2tcp is held out. DNSExfiltrator (0.62% / 0.32%) and dnscat2 (0.79% / 0.23%) meet it.
+
+What the headline does not show:
+- **The target is met on the mean, not with certainty.** The CIC intervals all reach about 2% or more (1.95 to 2.7%), and single seeds go above 1% (2.0% for iodine, suffix grouping).
+- **In these labs, volume alone is almost enough.** Layer B without any name-layer input also alerts every tunnel and meets the target with suffix grouping (CIC 0.41 to 0.46%, UFU 0.04%). In nearly every tunnel window each query name is new (distinct/total ratio 1.0), while the median benign window has 0.34 to 0.55 (suffix) or 0.44 to 0.73 (source only). With source-only grouping the volume-only version fails on CIC (1.3 to 1.4%).
+- **The count rule is a weak baseline.** The margins above measure the gain over counting names, not over the best simple rule; the volume-only model is the harder comparison.
+- **The name layer earns its place on slow tunnels (SYNTHETIC).** Tunnels alerted with suffix grouping when only 1 in 10 or 1 in 100 queries is kept:
+
+| Held-out tool | 1/10: two layers / volume only / count rule | 1/100: two layers / volume only / count rule |
+|---|---|---|
+| DNSExfiltrator | 100 / 98 / 0% | 92 / 3 / 0% |
+| dnscat2 | 100 / 87 / 0% | 42 / 18 / 0% |
+| iodine | 100 / 100 / 71% | 100 / 100 / 0% |
+| dns2tcp | 100 / 83 / 50% | 50 / 50 / 0% |
+
+  At 1/100 the two-layer detector alerts every tunnel that still has one window of 5 queries; the misses are tunnels with no such window. With source-only grouping the two versions alert the same share of tunnels.
+- **Ablations.** SYNTHETIC training names make no visible difference here. Adding the share of short names changes little. Adding query types makes things worse (UFU FPR 1.7 to 8.2%; trained without CIC, which has no query type for attacks).
+
+Per name, Layer A finds 77.4% of iodine and 88.1% of dns2tcp names when those tools are held out, and 99.7 to 100% for dnscat2 and DNSExfiltrator. The earlier frozen models found about 21% and 1 to 4% (section 5.12), but this is not a like-for-like gain: Layer A is trained on other Korving-F tools, and the design was changed after seeing that failure. On non-empty benign names its FPR is 2.5 to 5.4% on CIC and 0.8 to 1.3% on UFU, too high to alert on single names.
+
+On all benign windows, including those under 5 queries, the FPR is 0.01% or less with suffix grouping: 0.09 to 0.19 alerts per client-hour on CIC and 0.04 to 0.13 on UFU. Brier score and ECE (equal class weights) are at most 0.006 and 0.014. REVIEW is close to zero except for benign windows when iodine is held out (7.4%). These figures are good because lab windows are easy, and REVIEW is centred on a score of 0.5 while the alert thresholds are far lower, so it does not mark windows near the alert decision.
+
+Limits: iodine and dns2tcp shaped this design, so leave-one-tool-out is not a blind test. Korving-F has no benign traffic, so tool and lab are confounded. Most iodine and dns2tcp tunnels last one eligible window, so "tunnel alerted" is one decision. The benign UFU captures repeat a small set of names (1,123 distinct names in 2.2 million queries in one capture); real networks also send bursts of one-time names (content delivery, security lookups), where the distinct/total ratio would be high for benign traffic. This was not tested. Layer B cannot be tested on the next blind dataset, which has names only.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -317,7 +355,7 @@ Limits: recall only, as the dataset has no benign traffic. Recall counts distinc
 
 ## 7. Limitations
 - Four tools in total (DNSExfiltrator, dnscat2, iodine, dns2tcp) and laboratory traffic only.
-- Short polling names are a blind spot: on iodine and dns2tcp most names are 8 to 10 characters before the domain and are missed (section 5.12).
+- Short polling names are a blind spot of the models in sections 5.1 to 5.12: on iodine and dns2tcp most names are 8 to 10 characters before the domain and are missed (section 5.12). The two-layer detector (section 5.13) notices these tunnels from whole windows, but its tunnel layer has no blind test yet.
 - The UFU tunnel traffic is idle polling without data, and 3.4 million names are near copies of each other. Its recall figures describe one traffic pattern, not a population of attacks.
 - CIC captures are cut at 96 bytes, so the visible name stops at 41 characters and the models are trained on that view.
 - CIC labels come from our own packet rule. UFU labels are the authors' capture scenarios.

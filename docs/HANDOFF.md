@@ -181,3 +181,10 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Cause (post hoc, from counts, no rescoring): short polling names (79% of iodine, 99% of dns2tcp names) are missed; recall equals the share of long names.
 - Read the blind_korving CSVs with `keep_default_na=False`: the iodine record type `null` is otherwise parsed as missing.
 - Data: `data/raw/korving_f/` and `data/processed/korving_names.parquet`, both git-ignored.
+
+## 21. Two-layer detector (2026-12-18)
+- Plan `docs/two_layer_plan.md` (d38a9ae), code 56bc211 and 6a93db1, locked selection 483c897, single outer run fd2c7ec, interpretation in report section 5.13. The outer script refuses to run again while its output files exist.
+- Pipeline: `build_tunnel_events` (isolated) -> `build_tunnel_windows` -> `two_layer_select` -> commit -> `two_layer_outer` -> commit -> `two_layer_summary`; `two_layer_final` writes the validation reference of the final detector (all four tools).
+- Result, suffix grouping: target met for all four tools; source-only: missed for iodine (CIC 1.32%) and dns2tcp (UFU 1.81%). Always report next to it that volume alone (`no_layer_a`) does as well at full speed.
+- Korving-F scenario ids are not unique (four dnscat2 ids in both groups): use `<group>/<id>`.
+- Next blind test: Bubnov v2, names only, `docs/blind_test_protocol_bubnov.md`. The files in its section 7 must not change before scoring.
