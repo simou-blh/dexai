@@ -1,0 +1,19 @@
+dataset,blind,detector,tool,unit,found,fpr,verdict
+UFU-Do53-EXF,independent,"Logistic Regression, first models",dnscat2,names,0.9995,0.0166,"trees fail, Logistic Regression holds"
+UFU-Do53-EXF,independent,"Random Forest, first models",dnscat2,names,0.708,0.0273,"trees fail, Logistic Regression holds"
+UFU-Do53-EXF,independent,"XGBoost, first models",dnscat2,names,0.7146,0.0391,"trees fail, Logistic Regression holds"
+UFU-Do53-EXF,no: hex was chosen knowing dnscat2 uses it,"Logistic Regression, robust, without dnscat.",dnscat2,names,0.9999,0.0373,"trees repaired, but not blind"
+UFU-Do53-EXF,no: hex was chosen knowing dnscat2 uses it,"Random Forest, robust, without dnscat.",dnscat2,names,1.0,0.0011,"trees repaired, but not blind"
+UFU-Do53-EXF,no: hex was chosen knowing dnscat2 uses it,"XGBoost, robust, without dnscat.",dnscat2,names,1.0,0.0009,"trees repaired, but not blind"
+Korving-F,yes,"Logistic Regression, robust",iodine,names,0.208,,failed
+Korving-F,yes,"Random Forest, robust",iodine,names,0.2089,,failed
+Korving-F,yes,"XGBoost, robust",iodine,names,0.2094,,failed
+Korving-F,yes,"Logistic Regression, robust",dns2tcp,names,0.0099,,failed
+Korving-F,yes,"Random Forest, robust",dns2tcp,names,0.0292,,failed
+Korving-F,yes,"XGBoost, robust",dns2tcp,names,0.0114,,failed
+Bubnov v2,yes,"v2, name layer only",dnscapy,names,0.9776,0.0305,expectation (0.90) met
+Bubnov v2,yes,"v2, name layer only",tuns,names,0.5668,0.0305,expectation (0.90) missed
+Tu et al.,yes,"v2, both layers (main)","cobaltstrike, det, dnsshell, ozymandns",tunnels,0.9091,0.1142,target missed (FPR)
+Tu et al.,yes,"v2, volume only","cobaltstrike, det, dnsshell, ozymandns",tunnels,1.0,0.0203,FPR over the 1% target
+Tu et al.,yes,count of distinct names,"cobaltstrike, det, dnsshell, ozymandns",tunnels,1.0,0.0,"best here, failed in other tests"
+DNSTunnel2026,not scored,"v3, both layers (AND)",SmoothFlow,tunnels,,,not testable: published names are masked

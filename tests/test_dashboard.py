@@ -9,7 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parents[1] / "dashboard" / "app.py"
-PAGES = ["Overview", "Detection", "Reliability", "Selective classification",
+PAGES = ["Overview", "Final results", "Detection", "Reliability", "Selective classification",
          "Explainability", "Experiments", "Robust detectors", "Conformal (policy C)",
          "Session detector", "Alerts and response (dry-run)"]
 
@@ -31,6 +31,8 @@ def test_alert_page_shows_dry_run_banner():
 
 
 @pytest.mark.parametrize("page,text", [("Robust detectors", "Not a blind test"),
+                                       ("Final results", "v3 has no blind result"),
+                                       ("Final results", "Not a blind test"),
                                        ("Conformal (policy C)", "exchangeable"),
                                        ("Session detector", "Peer baseline not testable"),
                                        ("Session detector", "SYNTHETIC")])

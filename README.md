@@ -54,12 +54,48 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 9. **Judging a minute of traffic instead of one name notices every lab tunnel, mostly because of volume.** With each tool left out of training in turn, the two-layer detector alerts all tunnels of all four tools with under 1% false positives on benign windows (grouped by source and domain; grouped by source only, two tools miss that limit). The name layer matters mainly for slowed-down tunnels (synthetic). This is not a blind test, and the low false-positive rate did not hold on a new network (finding 11).
 10. **A second blind test, on names only, was half passed.** The frozen name layer flags 97.8% of dnscapy names but only 56.7% of tuns names (we expected at least 90%), with 3.1% false positives. It still misses most short numbered polling names.
 11. **The first blind test of the full detector failed on false alarms.** On captures it had never seen, the frozen detector alerts 10 of 11 tunnels of four new tools, but also 11.4% of benign campus windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A plain count of new names did better on this test, though it failed on others.
-12. **Asking both layers to agree removes most of those false alarms, but the target is still missed.** Detector v3 was tested with one of eight tools and one of three networks held out together. False positives stay under 2% in 23 of 24 folds (campus average 0.69%). Five of eight tools reach 80% of tunnels alerted in every fold; dns2tcp, dnsshell and ozymandns do not, always when the CIC network is the missing one. This is not a blind test; one is prepared on DNSTunnel2026 and has not been run.
+12. **Asking both layers to agree removes most of those false alarms, but the target is still missed.** Detector v3 was tested with one of eight tools and one of three networks held out together. False positives stay under 2% in 23 of 24 folds (campus average 0.69%). Five of eight tools reach 80% of tunnels alerted in every fold; dns2tcp, dnsshell and ozymandns do not, always when the CIC network is the missing one. This is not a blind test.
+13. **The final blind test could not be run.** DNSTunnel2026 was reserved for detector v3, but its published file contains masked numbers instead of names. Nothing was scored, so v3 has no blind result.
+
+### Final results (models frozen 2026-12-19)
+
+Tests on independent data. Three values: Logistic Regression / Random Forest / XGBoost.
+
+| Dataset | Blind? | Detector | Tool | Found | False positives | Outcome |
+|---|---|---|---|---|---|---|
+| UFU-Do53-EXF | independent data, thresholds fixed before | first models: LogReg / RF / XGBoost | dnscat2 | 99.95 / 70.8 / 71.5% of names | 1.7 / 2.7 / 3.9% of names | trees fail |
+| UFU-Do53-EXF | **no** (hex chosen knowing dnscat2 uses it) | robust models, without "dnscat." | dnscat2 | 99.99 / 100 / 100% of names | 3.7 / 0.1 / 0.1% of names | trees repaired |
+| Korving-F | yes | robust models | iodine | 20.8 / 20.9 / 20.9% of names | no benign traffic | **failed** |
+| Korving-F | yes | robust models | dns2tcp | 1.0 / 2.9 / 1.1% of names | no benign traffic | **failed** |
+| Bubnov v2 | yes | v2, name layer only | dnscapy | 97.8% of names | 3.1% of names | expectation met |
+| Bubnov v2 | yes | v2, name layer only | tuns | 56.7% of names | 3.1% of names | **expectation (90%) missed** |
+| Tu et al. | yes | v2, both layers | cobaltstrike, det, dnsshell, ozymandns | 10 of 11 tunnels | 11.4% of campus windows | **target missed** |
+| DNSTunnel2026 | **not scored** | v3, both layers | SmoothFlow | none | none | names are masked in the published file |
+
+Detector v3, one tool and one network held out together (**not blind**; target: 80% of tunnels alerted everywhere, false positives under 2%):
+
+| Held-out tool (tunnels) | Alerted without CIC | without UFU | without Tu campus | Highest false-positive rate | Target |
+|---|---|---|---|---|---|
+| DNSExfiltrator (13) | 100% | 100% | 100% | 0.24% | met |
+| cobaltstrike (6) | 100% | 100% | 100% | 0.18% | met |
+| det (1) | 100% | 100% | 100% | 0.20% | met |
+| iodine (132) | 84.4% | 100% | 100% | 0.19% | met |
+| dnscat2 (21) | 81.0% | 100% | 100% | 0.24% | met |
+| dns2tcp (36) | 57.2% | 100% | 100% | 1.01% | **missed** |
+| dnsshell (2) | 50% | 100% | 100% | 2.73% | **missed** |
+| ozymandns (2) | 50% | 100% | 100% | 0.77% | **missed** |
+
+- **Detector v3 has never passed, or failed, a blind test.** Its only results come from data that shaped its design. The test prepared for it could not be run.
+- No blind test of a full detector met its target. The one that was run (v2, Tu et al.) failed on false alarms.
+- "Names" and "tunnels" are different units: a detector can miss most names of a tunnel and still notice it. Rows with different units must not be compared.
+- All tunnels come from laboratories. Three tools have one or two tunnels, so one tunnel is 50 or 100 points.
+- v3 depends on the networks that set its thresholds, and it often misses slow tunnels (SYNTHETIC test).
+- The Tu captures have no licence yet. They are never redistributed, and no trained model is published.
 
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
 Full results, limits and evidence: [docs/DEXAI_report.md](docs/DEXAI_report.md).
-One-page summary with sources: [docs/FINDINGS.md](docs/FINDINGS.md). Blind-test protocol, fixed before the download: [docs/blind_test_protocol.md](docs/blind_test_protocol.md).
+Key findings with sources: [docs/FINDINGS.md](docs/FINDINGS.md). Blind-test protocol, fixed before the download: [docs/blind_test_protocol.md](docs/blind_test_protocol.md).
 
 ![Current vs robust models](docs/figures/robust_tradeoff.png)
 
@@ -366,6 +402,7 @@ python -m src.experiments.v3_select            # commit the selection before the
 python -m src.experiments.v3_outer             # runs once
 python -m src.experiments.v3_summary
 python -m src.experiments.v3_final
+python -m src.experiments.final_summary        # tables of all blind tests and of v3
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts

@@ -252,6 +252,31 @@ TEST_NAMES = {"cic_test": "CIC test", "ufu_matched": "UFU (41 characters)",
               "SYNTHETIC words + number"}
 
 
+def page_final():
+    st.header("Final results (models frozen)")
+    st.warning("Detector v3 has no blind result: the published DNSTunnel2026 file contains masked numbers "
+               "instead of names, so nothing was scored. No blind test of a full detector met its target.")
+    st.subheader("Tests on independent data")
+    b = table("final_blind_tests")
+    if b is not None:
+        for c in ("found", "fpr"):
+            b[c] = [f"{v:.1%}" if pd.notna(v) else "none" for v in b[c]]
+        st.dataframe(b, hide_index=True)
+        st.caption("found = share of names, or of tunnels with at least one alert (see unit); the two units must not be "
+                   "compared. fpr = share of benign names, or of benign 60-second windows. Mean of five seeds. "
+                   "Korving-F has no benign traffic.")
+    st.subheader("Detector v3: one tool and one network held out together")
+    st.warning("Not a blind test: the failure on the Tu et al. captures shaped v3.")
+    v = table("final_v3_tools")
+    if v is not None:
+        for c in [k for k in v if k.startswith("alerted") or k.startswith("worst")]:
+            v[c] = [f"{x:.2%}" if c == "worst_fpr" else f"{x:.1%}" for x in v[c]]
+        st.dataframe(v, hide_index=True)
+        st.caption("Target: 80% of tunnels alerted whichever network is missing, and a false-positive rate under 2%. "
+                   "alerted_without_X = network X held out. Three tools have one or two tunnels. "
+                   "Laboratory tunnels, nearly all fast; slow ones are often missed (SYNTHETIC test).")
+
+
 def page_robust():
     st.header("Encoding-robust detectors (locked selection)")
     st.warning(CAVEAT_HEX)
@@ -428,7 +453,7 @@ def page_alerts():
 
 def main():
     st.set_page_config(page_title="DEXAI", layout="wide")
-    pages = {"Overview": page_overview, "Detection": page_detection,
+    pages = {"Overview": page_overview, "Final results": page_final, "Detection": page_detection,
              "Reliability": page_reliability, "Selective classification": page_selective,
              "Explainability": page_explainability, "Experiments": page_experiments,
              "Robust detectors": page_robust, "Conformal (policy C)": page_conformal,

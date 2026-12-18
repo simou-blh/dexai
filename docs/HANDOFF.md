@@ -207,4 +207,11 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Result, AND rule, suffix grouping: 5 of 8 tools meet the target, 23 of 24 folds under 2% FPR, Tu campus 0.69% on average. All 42 missed tunnels are in the folds without CIC.
 - The choice of AND is fixed and is not changed after this result.
 - The Tu captures are used in training: if the authors refuse, retrain without them and report only the folds that hold out Tu (`docs/v3_plan.md`, section 9).
-- Next: the blind test on DNSTunnel2026 (`docs/blind_test_protocol_dnstunnel2026.md`). **Do not download it without the user's explicit go.**
+- Blind test on DNSTunnel2026: see section 25.
+
+## 25. DNSTunnel2026 and project freeze (2026-12-19)
+- **The project is frozen by the user: no more model changes** (no refit, tuning or re-selection).
+- The user approved the download. Size and MD5 match, then the reader stopped: the file has `fqdn_id` and `domain_id` (masked numbers), no names. Stop recorded in 5fcbe2d, protocol section 8. No score exists; do not describe v3 as blind-tested.
+- The raw file is in `data/raw/dnstunnel2026/` (git-ignored, 1.7 GB) and can be deleted. The other two files of the record were not downloaded.
+- Open, for the user to decide: score volume only and the count rule on the masked ids (needs an amendment), or ask the authors for readable names.
+- Final tables: `src/experiments/final_summary.py` -> `final_blind_tests.csv`, `final_v3_tools.csv`; shown in README, FINDINGS, report section 5.18 and the dashboard page "Final results".

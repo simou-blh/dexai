@@ -1,0 +1,9 @@
+held_out,tunnels,alerted_without_CIC,alerted_without_Tu,alerted_without_UFU,worst_tunnels_alerted,worst_fpr,target_met
+DNSExfiltrator,13,1.0,1.0,1.0,1.0,0.0024,True
+cobaltstrike,6,1.0,1.0,1.0,1.0,0.0018,True
+det,1,1.0,1.0,1.0,1.0,0.002,True
+iodine,132,0.8439,1.0,1.0,0.8439,0.0019,True
+dnscat2,21,0.8095,1.0,1.0,0.8095,0.0024,True
+dns2tcp,36,0.5722,1.0,1.0,0.5722,0.0101,False
+dnsshell,2,0.5,1.0,1.0,0.5,0.0273,False
+ozymandns,2,0.5,1.0,1.0,0.5,0.0077,False

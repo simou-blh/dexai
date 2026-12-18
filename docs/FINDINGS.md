@@ -1,6 +1,6 @@
-# DEXAI: key findings on one page
+# DEXAI: key findings
 
-DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent tests: UFU-Do53-EXF (tool: dnscat2) and, as blind tests, Korving-F (tools: iodine, dns2tcp) Bubnov v2 (tools: dnscapy, tuns; names only) and Tu et al. (tools: cobaltstrike, det, dnsshell, ozymandns; campus benign traffic). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
+DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent tests: UFU-Do53-EXF (tool: dnscat2) and, as blind tests, Korving-F (tools: iodine, dns2tcp), Bubnov v2 (tools: dnscapy, tuns; names only) and Tu et al. (tools: cobaltstrike, det, dnsshell, ozymandns; campus benign traffic). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
 
 **1. A near-perfect lab score did not mean a reliable detector.**
 All models exceed 99.9% accuracy on held-out CIC traffic. On the other tool's tunnel, Random Forest finds 70.8% and XGBoost 71.5% of tunnel names; Logistic Regression keeps 99.95%.
@@ -52,6 +52,45 @@ Frozen before the download, it alerts 10 of 11 tunnels of four new tools (cobalt
 
 **13. Requiring both layers to agree removes most of those false alarms, but the target is still missed.**
 Tested with one of eight tools and one of three networks held out together, detector v3 keeps false positives under 2% in 23 of 24 folds (campus: 0.69% on average, highest 2.73%; CIC and UFU: none). Five of eight tools reach 80% of tunnels alerted in every fold. dns2tcp (57%), dnsshell and ozymandns (1 of 2 each) do not. All misses occur when CIC is the missing network, because the thresholds then come from two busier networks.
-*Source:* `results/tables/v3_summary.csv`, `v3_summary_folds.csv`, `v3_summary_captures.csv`; report section 5.16. *Limit:* not blind, as finding 12 shaped the design; three networks only; three tools have one or two tunnels. Slowed-down tunnels are often missed (SYNTHETIC). A blind test on DNSTunnel2026 is prepared, not run.
+*Source:* `results/tables/v3_summary.csv`, `v3_summary_folds.csv`, `v3_summary_captures.csv`; report section 5.16. *Limit:* not blind, as finding 12 shaped the design; three networks only; three tools have one or two tunnels. Slowed-down tunnels are often missed (SYNTHETIC). It has no blind result (finding 14).
+
+**14. The final blind test could not be run, so detector v3 has no blind result.**
+DNSTunnel2026 was reserved unseen, with protocol and expectations committed first. Its published file holds masked numbers instead of names in all 77.7 million records, although its description promises the names. The name layer has nothing to read, so the test stopped before any score.
+*Source:* `docs/blind_test_protocol_dnstunnel2026.md`, section 8; report section 5.17. *Limit:* volume and counts could still be tested on the masked ids; this was not done.
+
+## Final summary (models frozen 2026-12-19)
+Three values: Logistic Regression / Random Forest / XGBoost.
+
+| Dataset | Blind? | Detector | Tool | Found | False positives | Outcome |
+|---|---|---|---|---|---|---|
+| UFU-Do53-EXF | independent data, thresholds fixed before | first models: LogReg / RF / XGBoost | dnscat2 | 99.95 / 70.8 / 71.5% of names | 1.7 / 2.7 / 3.9% of names | trees fail |
+| UFU-Do53-EXF | **no** (hex chosen knowing dnscat2 uses it) | robust models, without "dnscat." | dnscat2 | 99.99 / 100 / 100% of names | 3.7 / 0.1 / 0.1% of names | trees repaired |
+| Korving-F | yes | robust models | iodine | 20.8 / 20.9 / 20.9% of names | no benign traffic | **failed** |
+| Korving-F | yes | robust models | dns2tcp | 1.0 / 2.9 / 1.1% of names | no benign traffic | **failed** |
+| Bubnov v2 | yes | v2, name layer only | dnscapy | 97.8% of names | 3.1% of names | expectation met |
+| Bubnov v2 | yes | v2, name layer only | tuns | 56.7% of names | 3.1% of names | **expectation (90%) missed** |
+| Tu et al. | yes | v2, both layers | cobaltstrike, det, dnsshell, ozymandns | 10 of 11 tunnels | 11.4% of campus windows | **target missed** |
+| DNSTunnel2026 | **not scored** | v3, both layers | SmoothFlow | none | none | names are masked in the published file |
+
+Detector v3, one tool and one network held out together (**not blind**):
+
+| Held-out tool (tunnels) | Alerted without CIC | without UFU | without Tu campus | Highest false-positive rate | Target |
+|---|---|---|---|---|---|
+| DNSExfiltrator (13) | 100% | 100% | 100% | 0.24% | met |
+| cobaltstrike (6) | 100% | 100% | 100% | 0.18% | met |
+| det (1) | 100% | 100% | 100% | 0.20% | met |
+| iodine (132) | 84.4% | 100% | 100% | 0.19% | met |
+| dnscat2 (21) | 81.0% | 100% | 100% | 0.24% | met |
+| dns2tcp (36) | 57.2% | 100% | 100% | 1.01% | **missed** |
+| dnsshell (2) | 50% | 100% | 100% | 2.73% | **missed** |
+| ozymandns (2) | 50% | 100% | 100% | 0.77% | **missed** |
+
+- **Detector v3 has never passed, or failed, a blind test.** Its only results come from data that shaped its design. The test prepared for it could not be run.
+- No blind test of a full detector met its target. The one that was run (v2, Tu et al.) failed on false alarms.
+- "Names" and "tunnels" are different units: a detector can miss most names of a tunnel and still notice it. Rows with different units must not be compared.
+- All tunnels come from laboratories. Three tools have one or two tunnels, so one tunnel is 50 or 100 points.
+- v3 depends on the networks that set its thresholds, and it often misses slow tunnels (SYNTHETIC test).
+- The Tu captures have no licence yet. They are never redistributed, and no trained model is published.
+Source: `results/tables/final_blind_tests.csv` and `final_v3_tools.csv`, written by `python -m src.experiments.final_summary`.
 
 Cost (for context): calibration and REVIEW add about 0.1 ms per 1,000 queries; SHAP is the only expensive part (`results/tables/benchmark_*.csv`).

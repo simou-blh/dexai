@@ -17,6 +17,7 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **The name layer half-passed a second blind test.** On Bubnov v2 it flags 97.8% of dnscapy names but 56.7% of tuns names, where we expected at least 90%, at an FPR of 3.1%. These data could not test the tunnel layer (section 5.14).
 - **The first blind test of the full detector failed on false alarms.** On the Tu et al. captures it alerts 10 of 11 tunnels of four new tools, but also 11.4% of campus benign windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A simple count of new names alerts all 11 tunnels without a false alarm there, though it failed in the earlier test (section 5.15).
 - **Asking both layers to agree fixes most false alarms, but not on every network.** Detector v3, tested with one of eight tools and one of three networks held out together, keeps the FPR under 2% in 23 of 24 folds (the campus network: 0.69% on average, against 11.4% for the previous detector). Five of eight tools reach 80% of tunnels in every fold; dns2tcp, dnsshell and ozymandns fall to 50 or 57% when CIC is the missing network. The target is therefore missed, and this is not a blind test (section 5.16).
+- **The final blind test could not be run.** DNSTunnel2026 was reserved for v3, but its published file contains masked numbers instead of names, so nothing was scored (section 5.17). v3 has no blind result. All independent tests are in one table in section 5.18.
 - **Rates relative to a host's own past do not help here.** Tunnel sessions look normal against their own history because the tunnel runs from the first window. A peer comparison could not be tested: UFU never has four sources active in the same minute.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
@@ -485,6 +486,47 @@ Against the expectations written before the code:
 
 Limits: not blind; three networks, so each threshold rests on two; det, dnsshell and ozymandns have one or two tunnels, so one tunnel is 50 or 100 points; the Tu captures have no licence yet, and if the authors refuse, the results fall back to the folds that hold out Tu, retrained without its tunnels. 100% in those folds cannot be assumed to survive that.
 
+### 5.17 DNSTunnel2026: the blind test that could not be run
+The protocol, the scoring code and the expectations were committed before the download (34a1992). The file matched its MD5, and the reader then stopped by the protocol's own rule (5fcbe2d). The public description promises the full names as text. In the published file all 77,702,354 records carry only a masked number for the name and the domain. The name layer reads characters, so AND, the main rule, has no input. **Nothing was scored, and the target was neither met nor missed.** The volume layer and the count rule could be scored on the masked ids, but that is a smaller test of another rule; it was not run. The written expectations (target missed, 50 to 80% of tunnels, FPR 1 to 5%) stay untested.
+
+### 5.18 Final summary of the frozen project
+The models are frozen since 2026-12-19. All tests on independent data, in the order they were run (three values: Logistic Regression / Random Forest / XGBoost; means of five seeds):
+
+| Dataset | Blind? | Detector | Tool | Found | False positives | Outcome |
+|---|---|---|---|---|---|---|
+| UFU-Do53-EXF | independent data, thresholds fixed before | first models: LogReg / RF / XGBoost | dnscat2 | 99.95 / 70.8 / 71.5% of names | 1.7 / 2.7 / 3.9% of names | trees fail |
+| UFU-Do53-EXF | **no** (hex chosen knowing dnscat2 uses it) | robust models, without "dnscat." | dnscat2 | 99.99 / 100 / 100% of names | 3.7 / 0.1 / 0.1% of names | trees repaired |
+| Korving-F | yes | robust models | iodine | 20.8 / 20.9 / 20.9% of names | no benign traffic | **failed** |
+| Korving-F | yes | robust models | dns2tcp | 1.0 / 2.9 / 1.1% of names | no benign traffic | **failed** |
+| Bubnov v2 | yes | v2, name layer only | dnscapy | 97.8% of names | 3.1% of names | expectation met |
+| Bubnov v2 | yes | v2, name layer only | tuns | 56.7% of names | 3.1% of names | **expectation (90%) missed** |
+| Tu et al. | yes | v2, both layers | cobaltstrike, det, dnsshell, ozymandns | 10 of 11 tunnels | 11.4% of campus windows | **target missed** |
+| DNSTunnel2026 | **not scored** | v3, both layers | SmoothFlow | none | none | names are masked in the published file |
+
+Baselines on Tu et al.: volume only 11 of 11 tunnels at 2.0%, count of distinct names 11 of 11 at 0%. The count rule fails elsewhere: 61.6% false positives on UFU when its threshold comes from the other two networks (section 5.16).
+
+Detector v3, AND rule, one tool and one network held out together (**not blind**; target: 80% of tunnels alerted in every column and a false-positive rate under 2%):
+
+| Held-out tool (tunnels) | Alerted without CIC | without UFU | without Tu campus | Highest false-positive rate | Target |
+|---|---|---|---|---|---|
+| DNSExfiltrator (13) | 100% | 100% | 100% | 0.24% | met |
+| cobaltstrike (6) | 100% | 100% | 100% | 0.18% | met |
+| det (1) | 100% | 100% | 100% | 0.20% | met |
+| iodine (132) | 84.4% | 100% | 100% | 0.19% | met |
+| dnscat2 (21) | 81.0% | 100% | 100% | 0.24% | met |
+| dns2tcp (36) | 57.2% | 100% | 100% | 1.01% | **missed** |
+| dnsshell (2) | 50% | 100% | 100% | 2.73% | **missed** |
+| ozymandns (2) | 50% | 100% | 100% | 0.77% | **missed** |
+
+How to read these tables:
+- **Detector v3 has never passed, or failed, a blind test.** Its only results come from data that shaped its design. The test prepared for it could not be run.
+- No blind test of a full detector met its target. The one that was run (v2, Tu et al.) failed on false alarms.
+- "Names" and "tunnels" are different units: a detector can miss most names of a tunnel and still notice it. Rows with different units must not be compared.
+- All tunnels come from laboratories. Three tools have one or two tunnels, so one tunnel is 50 or 100 points.
+- v3 depends on the networks that set its thresholds, and it often misses slow tunnels (SYNTHETIC test).
+- The Tu captures have no licence yet. They are never redistributed, and no trained model is published.
+Source: `results/tables/final_blind_tests.csv` and `final_v3_tools.csv`, written by `python -m src.experiments.final_summary`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -516,6 +558,8 @@ Limits: not blind; three networks, so each threshold rests on two; det, dnsshell
 - This is a research prototype, not a production monitor, and it does not protect any network.
 
 ## 8. Future work
+The models are frozen; these are ideas for later work, not open tasks.
+- A blind test of v3 on real benign traffic with readable names, times and clients, and several tools. The authors of DNSTunnel2026 could be asked for such a version.
 - Train on several tools and test on one left out, with data-carrying tunnels (the public DNS-Tunnel-Datasets of Gao et al. cover about ten tools).
 - Use the REVIEW rate as a drift alarm and measure how fast it reacts.
 - Conformal variants meant for shift (weighted or adaptive conformal prediction); plain split conformal (policy C) loses its guarantee on UFU.
