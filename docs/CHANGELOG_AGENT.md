@@ -75,3 +75,15 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - Result (60 s windows, 5 seeds): CIC test 1.000 recall, 0 FPR for all detectors. UFU (41 characters): per-query share LogReg 1.000 / 0.006; session LogReg 0.999 / 0.604; session RF and XGBoost recall 0.000. SYNTHETIC dictionary-word sessions: session LogReg 0.999 at the CIC tunnel speed, 0.000 at one query in ten; per-query 0.000.
 - Docs: report section 5.10, summary bullet, limitation, future work; README module map and reproduce order; HANDOFF section 16.
 - Datasets: read-only checks added to `docs/dataset_candidates.md`; nothing downloaded.
+## Encoding-robust detectors (2026-12-18)
+- bd05936: `src/robust/` and `src/experiments/robust_validation.py` (leave-one-encoding-out on CIC + SYNTHETIC hex/base32; never reads UFU; 8 tests).
+- 3a33827: `robust_selection.json` and the validation tables, committed before any UFU score.
+- 5305a32: `src/experiments/robust_final.py` committed alone before its first successful run (the first attempt crashed while loading UFU and wrote nothing).
+- 5a269c2: `load_ufu_lowmem` (same rows as `load_ufu`, test added), memory freed between models, final results `robust_final_runs.csv`, `robust_final_summary.csv`, `robust_final_report.txt`. No locked choice changed.
+- Result: on UFU without "dnscat." the selected RF and XGBoost reach recall 1.000 (current 0.030 and 0.114) at FPR 0.001; selected LogReg FPR 0.037 (current 0.017); selected trees miss dictionary-word names with a number (0.021 and 0.039). Caveat: hex was chosen knowing dnscat2 is hex.
+## Relative session baselines (2026-12-18)
+- 96d5112: own-history and peer z-scores in `src/sessions/features.py`, reported in `session_detector.py`; UFU session tables slimmed to the columns used; 1 test.
+- f2fb2b8: rerun, 5 seeds. Own baseline: attack z-scores about 0; UFU LogReg 0.578 recall (unstable over seeds), FPR 0.0009. Peers: not evaluable on UFU (never 4 sources in one minute).
+- Docs: report sections 5.10 (addendum) and 5.11, summary, limitations, future work; README finding 7, module map, commands; HANDOFF sections 17 and 18.
+- Tests: 117 passed before every commit; leak check showed only the two allowed placeholders.
+

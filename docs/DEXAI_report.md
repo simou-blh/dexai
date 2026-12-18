@@ -11,6 +11,8 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **The tree models depend on one constant string.** dnscat2 starts its names with "dnscat." when no domain is set. Without that text, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
 - **Conformal prediction keeps its promise only on unchanged traffic.** Split conformal (policy C, alpha 0.005) covers the true class for 99.5% of clean CIC test queries, as guaranteed. On UFU its coverage falls to 37 to 56%; it misses no more tunnel queries than policy B but sends 38 to 61% of benign queries to REVIEW.
 - **A session-level detector does not fix the cross-lab problem.** Grouping queries by source and minute catches the SYNTHETIC dictionary-word tunnel (Logistic Regression, 99.85% of sessions) only at the original tunnel speed, and nothing at one tenth of it. On UFU it flags 60% of benign sessions, because benign traffic there is far busier than in CIC; the per-query Logistic Regression stays at recall 1.000 and FPR 0.006 per session.
+- **Training on synthetic hex and base32 names removes the trees' dependence on "dnscat.", but this test is not fully blind.** Choices were made on CIC plus generated hex/base32 names only and committed before UFU was scored. On UFU without "dnscat." the selected Random Forest and XGBoost find 100% of tunnel names (current models 3% and 11%) with an FPR of 0.1%. hex was picked as a training encoding while we already knew dnscat2 uses hex, so this shows that augmenting with the right encoding transfers, not that the models handle an unknown one. The same models find 0% of SYNTHETIC dictionary-word names.
+- **Rates relative to a host's own past do not help here.** Tunnel sessions look normal against their own history because the tunnel runs from the first window. A peer comparison could not be tested: UFU never has four sources active in the same minute.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
 - **An alert layer on top of the per-query decisions works in this lab, with a thin margin.** On the held-out heavy-day captures it flags all 6 attack sessions after 6.6 s on average and raises no false alert in 17 to 18 hours of benign traffic. One benign window of internationalised domain names reached 11 MALICIOUS queries out of 14 and stayed below the alert rule only because of the 90% share condition. This testbed has one client, so it is a demonstration, not a benchmark. The project only writes recommendations; nothing is blocked.
@@ -225,6 +227,54 @@ Results, 60-second windows, mean over five seeds (`results/tables/session_detect
 - Other windows do not change the picture: on UFU (41 characters) the session Logistic Regression has FPR 0.426 at 10 s and 0.229 at 300 s.
 - Reading: in these data a session detector helps only against a fast tunnel whose names look ordinary, and only with the linear model; it fails on the real cross-lab shift because traffic volume differs between labs. The per-query Logistic Regression remains the most robust detector we have.
 
+**Relative baselines (rerun of 2026-12-18, same split and seeds; headline rows unchanged).** Two variants replace absolute traffic volume, which differs between labs:
+- (a) *Own baseline* (feature set `relative_own`): query rate and distinct-name count as z-scores against the same source's previous 30 windows, plus the two entropy features. The first 30 windows of every source have no baseline; all detectors are also reported on the remaining rows (`[own-baseline rows]`), and the conclusions do not change there.
+- (b) *Peers*: leave-one-out z-score against the other sources of the same capture and window (at least 3 others), flagged untrained at z >= 2. It cannot apply to CIC (one client).
+
+Results at 60 s, mean over five seeds (`session_detection_summary.csv`):
+
+| Test | relative_own LogReg recall / FPR | RF | XGBoost |
+|---|---|---|---|
+| CIC test | 1.000 / 0.000 | 1.000 / 0.000 | 1.000 / 0.000 |
+| UFU, 41 characters | 0.578 (std 0.519) / 0.0009 | 0.000 / 0.0004 | 0.200 / 0.000 |
+| UFU without "dnscat." | 0.000 / 0.0009 | 0.000 / 0.0004 | 0.000 / 0.000 |
+| SYNTHETIC words, same timing | 0.051 | 0.000 | 0.527 (std 0.495) |
+| SYNTHETIC words, one query in ten | 0.177 | 0.000 | 0.214 |
+
+- As expected, the own-baseline z-scores of attack sessions are close to 0 (CIC attacks -0.02, UFU tunnel 0.00; `session_features_summary.csv`): the tunnel runs from the first window, so its baseline is the tunnel itself. What remains is the entropy signal. The UFU recall of the Logistic Regression depends on the seed (0.955, 0.995, 0.019, 0.921, 0.001) and disappears without "dnscat.".
+- The false-positive rate on UFU falls from 0.604 (headline) to 0.0009, but only because the volume signal is gone.
+- (b) could not be evaluated: no UFU minute has more than 3 active sources, so 0 sessions are scored at 10 and 60 s and 33 sessions (0.2%) at 300 s (5 tunnel, 28 benign; recall 1.0, FPR 0.107). Too few to draw any conclusion.
+
+### 5.11 Encoding-robust per-query detectors (selection locked before the independent test)
+Protocol (`src/robust/`, `src/experiments/robust_validation.py`, `src/experiments/robust_final.py`):
+- Candidate changes: a character-bigram log-likelihood (`bigram_llh`, fitted on training benign names only); SYNTHETIC hex and base32 attack names (generated offline, cut to 41 characters) added to training (`aug`); XGBoost with monotonic constraints; regularisation and depth settings.
+- Shortcut check, fixed before results: a new feature fails if it is a capture artifact or has |Spearman rho| >= 0.7 with the visible length on CIC training benign names. `bigram_llh` passes (rho 0.25); `longest_label` fails (it equals `art_longest_label`, rho 0.85) and is ablation only.
+- Selection: leave-one-encoding-out on CIC plus the SYNTHETIC hex and base32 names, five seeds. Score: worst recall over the hex and base32 folds, subject to FPR <= 0.5% on CIC validation benign names and CIC validation recall >= 0.99 in every seed. UFU was not read.
+- The choices were written to `results/tables/robust_selection.json` and committed (3a33827) before the final script ran. The final test (threshold 0.5, nothing tuned) uses the CIC test split, UFU with and without "dnscat." and SYNTHETIC dictionary-word names never used for training or selection.
+- **Caveat:** hex was chosen as a training encoding while we already knew that dnscat2 names are hex and break the tree models. UFU was not used, but the choice was informed by it. The UFU result below shows that the right augmentation transfers to real traffic; it is not evidence of robustness to an unknown encoding.
+
+Selected: Logistic Regression C = 0.1 with augmentation, no bigram; Random Forest depth 10 with augmentation and bigram; XGBoost depth 3, 100 trees, unconstrained, with augmentation and bigram. The best monotone XGBoost scored the same as the unconstrained one on validation and on every test.
+
+Results, mean over five seeds (`results/tables/robust_final_summary.csv`):
+
+| Test | Model | Current recall / FPR | Selected recall / FPR |
+|---|---|---|---|
+| CIC test | LogReg / RF / XGBoost | 1.000 / 0.0004, 0.0004, 0.0002 | 1.000 / 0.0007, 0.0004, 0.0002 |
+| UFU, 41 characters | LogReg | 0.9995 / 0.017 | 1.000 / 0.037 |
+| | RF | 0.708 / 0.027 | 1.000 / 0.001 |
+| | XGBoost | 0.715 / 0.039 | 0.9998 / 0.001 |
+| UFU without "dnscat." | LogReg | 0.982 / 0.017 | 0.9999 / 0.037 |
+| | RF | 0.030 / 0.027 | 1.000 / 0.001 |
+| | XGBoost | 0.114 / 0.039 | 1.000 / 0.001 |
+| SYNTHETIC words, no number | LogReg / RF / XGBoost | 0.028 / 0.000 / 0.0003 | 0.581 / 0.000 / 0.0003 |
+| SYNTHETIC words with chunk number | LogReg / RF / XGBoost | 0.999 / 0.945 / 0.990 | 0.9999 / 0.021 / 0.039 |
+
+- The "current" rows reproduce the earlier five-seed UFU results exactly, so the test data are the same.
+- The tree models no longer depend on the "dnscat." text, and their UFU false-positive rate falls from 3 to 4% to 0.1%.
+- The selected Logistic Regression doubles its UFU false-positive rate (0.017 -> 0.037).
+- New weakness: the selected trees lose the dictionary-word names that carry a chunk number (RF 0.945 -> 0.021, XGBoost 0.990 -> 0.039). Trained on random-looking attack names, they seem to have learned "random-looking" rather than "carries a sequence number".
+- Ablation only: adding `longest_label` (a capture artifact) to the selected Logistic Regression gives 1.000 on every test with FPR 0.0009 on UFU. This repeats the length shortcut (every CIC and UFU tunnel name fills the 41 visible characters); it is not a usable model.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -244,6 +294,8 @@ Results, 60-second windows, mean over five seeds (`results/tables/session_detect
 - The encoding test (section 5.9) uses generated strings, not traffic from real tools; it shows that names made of ordinary words, without numbers, are not detected by these lexical features.
 - On CIC, long benign names (25 visible characters or more, 2.8% of benign test queries) have a false-positive rate of 1.2 to 1.8% with the full feature set, far above the headline FPR.
 - Detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation. Our own session detector (section 5.10) uses simple volume and entropy statistics per source and window; it did not generalise from CIC to UFU, and CIC has only 18 captures to split.
+- The encoding-robust selection (section 5.11) used hex as a training encoding while it was known that dnscat2 is hex, so its UFU result is not a blind test. Its trees miss dictionary-word names, with or without a number.
+- The peer baseline for sessions could not be tested: UFU never has four active sources in one window.
 - Stateful features could not be reproduced (DNSDB lookups).
 - The alert layer is tested on one lab client whose attack traffic goes to its own server; the destination address alone separates the classes. Its delays and false-alert counts are not estimates for a real network. Its share threshold sits only just above a benign burst of internationalised domain names seen in both splits.
 - The detector behind the alert layer was trained on a random 60% of unique names from all captures, including the test captures; 60% of test events have a name seen in training.
@@ -254,7 +306,8 @@ Results, 60-second windows, mean over five seeds (`results/tables/session_detect
 - Train on several tools and test on one left out, with data-carrying tunnels (the public DNS-Tunnel-Datasets of Gao et al. cover about ten tools).
 - Use the REVIEW rate as a drift alarm and measure how fast it reacts.
 - Conformal variants meant for shift (weighted or adaptive conformal prediction); plain split conformal (policy C) loses its guarantee on UFU.
-- Session features that do not depend on the traffic volume of one lab (rates relative to the host's own history), and per-domain aggregation on data where the registered domain is visible. Complete the systematic literature review.
+- Session features that do not depend on the traffic volume of one lab. A host's own history does not work when the tunnel runs from the start (section 5.10); peer comparison needs captures with many clients. Per-domain aggregation on data where the registered domain is visible.
+- Test the encoding-robust detectors on a tool whose encoding was not used in training (leave-one-tool-out), and add word-based names to training without making them a new shortcut. Complete the systematic literature review.
 - Test the alert layer on captures with several clients and a shared resolver, train the detector on captures that are kept out of the evaluation, and handle internationalised domain names (punycode) explicitly.
 
 ### Deviations from specification v2.0

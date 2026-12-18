@@ -49,6 +49,7 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 4. **Public labels need checking.** The CIC CSV files lack the exfiltration queries, and the UFU-Do53-EXF tunnel packets carry no data (the dnscat2 tunnel was idle, so this tests detection of another tool's tunnel, not of stolen data).
 5. **The tree models lean on one constant string.** Without the literal `dnscat.` text in the names, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
 6. **An alert layer works in the lab, with a thin margin (demonstration).** Grouping decisions per host in 10-second windows flags all 6 held-out attack sessions after 6.6 s on average, with no false alert in 17 to 18 hours of benign traffic. One benign burst of internationalised domain names came close to alerting. The testbed has one client and the destination address separates the classes, so this is not a benchmark. Recommendations are dry-run only: nothing is blocked.
+7. **Synthetic hex and base32 training names remove the trees' dependence on `dnscat.`, but the test is not blind.** Model choices were locked on CIC plus generated names before UFU was scored. Without `dnscat.`, the selected Random Forest and XGBoost find 100% of tunnel names (before: 3% and 11%) at 0.1% FPR. Hex was chosen knowing that dnscat2 uses hex. The same models miss dictionary-word names.
 
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
@@ -179,10 +180,11 @@ flowchart TB
 | Data | `src/data/` | `inspect_*.py` (audits), `build_query_table.py`, `build_features.py`, `build_ufu_table.py`, `build_events_table.py`, `build_ufu_events.py` |
 | Models | `src/models/` | `random_forest.py`, `xgboost_model.py`, `logistic_regression.py` |
 | Reliability | `src/reliability/` | `calibration.py`, `selective_classification.py`, `conformal.py` (split conformal, policy C) |
-| Sessions | `src/sessions/` | `features.py` (queries grouped by source and time window; addresses and times are keys, never features) |
+| Sessions | `src/sessions/` | `features.py` (queries grouped by source and time window; addresses and times are keys, never features; own-history and peer z-scores) |
+| Encoding robustness | `src/robust/` | `features.py` (character-bigram score, shortcut check, synthetic hex/base32 training names), `models.py` (model variants) |
 | Explainability | `src/explainability/` | `shap_analysis.py` |
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
-| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `session_detector`, `plot_*` (figures) |
+| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `session_detector`, `robust_validation` (selection, CIC + synthetic only), `robust_final` (test of the locked selection), `plot_*` (figures) |
 | Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
 | UI | `dashboard/` | `app.py`, a seven-page Streamlit app |
 
@@ -329,6 +331,8 @@ python -m src.experiments.ablation
 python -m src.experiments.export_artifacts
 python -m src.experiments.encoding_robustness
 python -m src.experiments.session_detector
+python -m src.experiments.robust_validation
+python -m src.experiments.robust_final
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts
@@ -390,6 +394,8 @@ dexai-dns-exfiltration-detection/
 │   ├── data/                    # audits · query tables · features
 │   ├── models/                  # RF · XGBoost · Logistic Regression
 │   ├── reliability/             # calibration · selective classification · conformal
+│   ├── sessions/                # session features (source x time window)
+│   ├── robust/                  # encoding-robust features and model variants
 │   ├── explainability/          # SHAP analysis
 │   ├── evaluation/              # detection · calibration · selective · performance metrics
 │   ├── experiments/             # one script per experiment

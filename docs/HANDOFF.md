@@ -1,6 +1,6 @@
 # DEXAI: handoff document for the next agent
 
-Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 16 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
+Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 18 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
 
 ## 1. Project and user context
 - Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
@@ -37,6 +37,8 @@ src/experiments/ baseline, distribution_shift, stress_shift, reliability, explai
                        benchmark, ablation, export_artifacts (fit_artifacts), seed_stability,
                        cross_dataset, cross_dataset_seeds (ufu_views), conformal, plot_cross_dataset,
 src/response/ aggregation.py (time-window alerts), planner.py (dry-run text only)
+src/sessions/ features.py (session windows, own-history and peer z-scores)
+src/robust/ features.py (bigram score, shortcut check, synthetic hex/base32 training names), models.py (variants)
 src/data/build_events_table.py -> data/processed/dns_events.parquet (one row per query, with IPs)
 dashboard/app.py Streamlit, 7 pages (7th: "Alerts and response (dry-run)")
 tests/ 45 tests (environment, reliability, explainability, performance, cross-dataset)
@@ -88,7 +90,7 @@ Rule (validated): UDP dst port 53 query, first label is `init` or all digits, an
 - Features come from the query name in PCAPs, not the 30 CSV features; labels from a packet rule, not folders/time windows. Stateful features dropped (need DNSDB). Cross-dataset: UFU-Do53-EXF done (section 12); BCCC-CIC-Bell-DNS-2024 rejected (derived from the primary dataset); UFU DoH not used. Isolation Forest NOT done. Synthetic stress and ablation added. Notebooks folder is empty (all work is scripts).
 
 ## 9. Reproduce
-Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, seed_stability, then for UFU: build_ufu_table, inspect_ufu_payload, cross_dataset, cross_dataset_seeds, conformal, plot_cross_dataset; synthetic encodings: encoding_robustness (after export_artifacts); host audit: inspect_hosts; alert layer: build_events_table, `python -m src.response.aggregation`, `python -m src.response.planner`, plot_alerts. Then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`) and the UFU Do53 captures in `data/raw/UFU-EXF/Do53/` (see `docs/dataset_ufu_do53_exf.md`). `python -m pytest -q` -> 107 passed in the working copy (2026-12-18, after the conformal, encoding and session work); 71 passed in a fresh clone with only requirements.txt installed (2026-12-18, commit 1bce9eb).
+Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, seed_stability, then for UFU: build_ufu_table, inspect_ufu_payload, cross_dataset, cross_dataset_seeds, conformal, plot_cross_dataset; synthetic encodings: encoding_robustness (after export_artifacts); sessions: build_ufu_events, session_detector; encoding-robust detectors: robust_validation (writes the LOCKED selection, see section 17), then robust_final; host audit: inspect_hosts; alert layer: build_events_table, `python -m src.response.aggregation`, `python -m src.response.planner`, plot_alerts. Then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`) and the UFU Do53 captures in `data/raw/UFU-EXF/Do53/` (see `docs/dataset_ufu_do53_exf.md`). `python -m pytest -q` -> 117 passed in the working copy (2026-12-18, commit f2fb2b8); 71 passed in a fresh clone with only requirements.txt installed (2026-12-18, commit 1bce9eb).
 
 ## 10. Open tasks (priority order)
 1. Presentation slides. The outline with numbers and sources is in `docs/PRESENTATION_OUTLINE.md`. The user has NOT yet chosen format (pptx or interactive deck) or language; do not build a pptx until asked.
@@ -108,6 +110,9 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Do not quote single-seed cross-dataset numbers for the tree models (XGBoost recall ranges from 0.60 to 0.83). Use the five-seed means.
 - Do not add code that executes commands or touches the network to `src/response` (tests/test_response_guard.py fails). Recommendations stay text; automatic blocking is out of scope.
 - Do not present the alert-layer numbers as a benchmark: one client, and the destination separates the classes.
+- Do not rerun robust_validation and commit a new robust_selection.json now that UFU has been scored: the selection was locked in 3a33827 before the first UFU score. Any new selection must be locked against a new, unseen test set.
+- Do not use longest_label (= art_longest_label) in a chosen model; it failed the shortcut check and is ablation only.
+- Do not call the robust UFU result blind: hex was chosen as a training encoding while it was known that dnscat2 uses hex.
 
 ## 12. Session of 2026-12-17
 - The README was redesigned on GitHub by the user (`2fd3590`); the local handoff commit was rebased on top of it. Keep that design.
@@ -152,3 +157,15 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - `src/sessions/features.py` (features, windows, capture split), `src/experiments/session_detector.py`. `--cic-only` skips UFU for a quick check (outputs tagged `_cic_only`, not versioned).
 - Result (60 s, `session_detection_summary.csv`): CIC test perfect for all. UFU 41 chars: per-query share LogReg recall 1.000 / FPR 0.006; session LogReg 0.999 / 0.604; session trees recall 0. SYNTHETIC words same timing: session LogReg 0.999, per-query 0; one query in ten: 0 for all. Report section 5.10.
 - Needs several GB of free RAM for the UFU part (it ran with about 2 to 3 GB free).
+## 17. Encoding-robust detectors, locked selection and final test (2026-12-18)
+- `src/robust/`, `src/experiments/robust_validation.py` (bd05936): leave-one-encoding-out on CIC + SYNTHETIC hex/base32 names, 5 seeds; a test checks that it never reads UFU. Selection written to `results/tables/robust_selection.json` and committed in 3a33827 (05:43) BEFORE any UFU score. `robust_final.py` committed alone in 5305a32 before its first successful run.
+- The first final run crashed (Windows access violation inside pandas `drop_duplicates` while loading UFU, about 2.4 GB free). Fix: `load_ufu_lowmem` in `cross_dataset.py` gives the same rows as `load_ufu` (dedup in Arrow, seeded sample by position; test in `tests/test_cross_dataset.py`), peak about 1.9 GB. `load_ufu` itself is unchanged. Run of 5a269c2: about 11 minutes, about 1.3 GB RSS.
+- Selected: LogReg C 0.1 + aug; RF depth 10 + aug + bigram; XGBoost depth 3, 100 trees + aug + bigram (monotone variant equal on every test).
+- Results (`robust_final_report.txt`, report section 5.11): UFU without "dnscat." recall RF 0.030 -> 1.000, XGB 0.114 -> 1.000, FPR 0.027/0.039 -> 0.001; LogReg FPR 0.017 -> 0.037. SYNTHETIC dictionary words with a chunk number: RF 0.945 -> 0.021, XGB 0.990 -> 0.039 (new weakness). Current-model rows reproduce cross_dataset_seeds exactly.
+- Caveat to keep in every summary: hex was chosen knowing dnscat2 is hex, so UFU is not a blind test.
+
+## 18. Relative session baselines (2026-12-18)
+- 96d5112 (code), f2fb2b8 (results). (a) `relative_own`: z-scores of rate and distinct names against the source's previous 30 windows + entropy features. (b) peers: leave-one-out z against other sources in the same capture and window (>= 3 others), untrained at z >= 2.
+- (a) attack z-scores are about 0 (the baseline is the attack itself). UFU 60 s LogReg recall 0.578, seeds 0.001 to 0.995, FPR 0.0009; 0 without "dnscat.". SYNTHETIC words: 0.051 (same timing), 0.177 (one in ten).
+- (b) not evaluable: UFU never has 4 sources in one minute; 0 sessions scored at 10 and 60 s, 33 at 300 s.
+- The session run kept memory down by storing only the needed columns of UFU session tables (`slim`) and was run with `LOKY_MAX_CPU_COUNT=4`; it finished in about 13 minutes with about 5 GB free at the start.
