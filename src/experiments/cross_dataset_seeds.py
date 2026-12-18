@@ -27,13 +27,10 @@ from src.reliability.selective_classification import select_threshold
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 
-def main():
-    cfg = load_config()
-    n_bins, taus = cfg["evaluation"]["ece_n_bins"], threshold_grid(cfg)
+def ufu_views(cfg, cic):
+    """UFU feature matrices: 'matched' (41 visible characters) and 'no_prefix'
+    (the constant 'dnscat.' text removed), without names already in CIC."""
     proc = ROOT / cfg["paths"]["processed_dir"]
-    cic = pd.read_parquet(proc / "dns_features.parquet")
-    X, y = case_insensitive_frame(cic).to_numpy(float), cic["label"].to_numpy()
-
     raw, _ = load_ufu(proc / "ufu_queries.parquet", cfg["random_seed"])
     bare = raw.copy()
     t = bare["label"] == 1
@@ -44,6 +41,16 @@ def main():
         u = visible_view(d, VISIBLE)[0]
         u = u[~u["qname"].str.lower().isin(known)]
         views[name] = (case_insensitive_frame(u).to_numpy(float), u["label"].to_numpy())
+    return views
+
+
+def main():
+    cfg = load_config()
+    n_bins, taus = cfg["evaluation"]["ece_n_bins"], threshold_grid(cfg)
+    proc = ROOT / cfg["paths"]["processed_dir"]
+    cic = pd.read_parquet(proc / "dns_features.parquet")
+    X, y = case_insensitive_frame(cic).to_numpy(float), cic["label"].to_numpy()
+    views = ufu_views(cfg, cic)
 
     rows = []
     for seed in range(cfg["random_seed"], cfg["random_seed"] + N_SEEDS):
