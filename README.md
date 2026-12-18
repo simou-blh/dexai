@@ -54,6 +54,9 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
 Full results, limits and evidence: [docs/DEXAI_report.md](docs/DEXAI_report.md).
+One-page summary with sources: [docs/FINDINGS.md](docs/FINDINGS.md). Next blind test (iodine, dns2tcp), fixed before any download: [docs/blind_test_protocol.md](docs/blind_test_protocol.md).
+
+![Current vs robust models](docs/figures/robust_tradeoff.png)
 
 ---
 
@@ -186,7 +189,7 @@ flowchart TB
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
 | Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `session_detector`, `robust_validation` (selection, CIC + synthetic only), `robust_final` (test of the locked selection), `plot_*` (figures) |
 | Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
-| UI | `dashboard/` | `app.py`, a seven-page Streamlit app |
+| UI | `dashboard/` | `app.py`, a ten-page Streamlit app |
 
 ---
 
@@ -277,7 +280,10 @@ A Streamlit interface for inspecting results and analyzing DNS observations. **T
 | **4 · Selective Classification** | Coverage, selective risk, thresholds, accepted vs REVIEW, risk-coverage curves |
 | **5 · Explainability** | Global SHAP, local SHAP, contribution plots, observation comparison |
 | **6 · Experimental Results** | Model comparison, in-distribution vs shifted, calibration results, benchmarks |
-| **7 · Alerts and response (dry-run)** | Banner "Recommendations only. Nothing is blocked.", session selector, window timeline, alert windows, recommendations with example firewall rules marked NOT EXECUTED |
+| **7 · Robust detectors** | Final test of the locked selection, trade-off figure, validation and shortcut check, SYNTHETIC encoding table; caveat: hex chosen knowing dnscat2 uses hex |
+| **8 · Conformal (policy C)** | Coverage, REVIEW and misses per test and model; caveat: guarantee only without shift |
+| **9 · Session detector** | Results per window and test; caveats: peer baseline not testable on UFU, SYNTHETIC word sessions |
+| **10 · Alerts and response (dry-run)** | Banner "Recommendations only. Nothing is blocked.", session selector, window timeline, alert windows, recommendations with example firewall rules marked NOT EXECUTED |
 
 ---
 
@@ -350,7 +356,7 @@ Paths and experiment parameters live in [`config.yaml`](config.yaml).
 - [x] **Dataset audit:** CSVs rejected, labels rebuilt from the packet captures
 - [x] **Baseline models:** Logistic Regression, Random Forest, XGBoost
 - [x] **Reliability:** calibration, REVIEW mechanism, risk-coverage curves
-- [x] **Explainability and dashboard:** SHAP, seven-page Streamlit app
+- [x] **Explainability and dashboard:** SHAP, ten-page Streamlit app
 - [x] **Evaluation:** held-out traffic, synthetic stress, five seeds, cost, cross-dataset test
 - [x] **Literature:** scoping review ([docs/literature_review.md](docs/literature_review.md))
 - [x] **Alert layer and dry-run response:** time-window alerts per host, text recommendations only

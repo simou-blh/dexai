@@ -86,4 +86,6 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - f2fb2b8: rerun, 5 seeds. Own baseline: attack z-scores about 0; UFU LogReg 0.578 recall (unstable over seeds), FPR 0.0009. Peers: not evaluable on UFU (never 4 sources in one minute).
 - Docs: report sections 5.10 (addendum) and 5.11, summary, limitations, future work; README finding 7, module map, commands; HANDOFF sections 17 and 18.
 - Tests: 117 passed before every commit; leak check showed only the two allowed placeholders.
-
+## Consolidation (2026-12-18)
+- 671a55b: dashboard pages Robust detectors, Conformal (policy C), Session detector, each opening with its caveat (tests check them); `plot_robust_tradeoff.py` and `docs/figures/robust_tradeoff.png`.
+- `docs/FINDINGS.md` (8 findings, each with number, source file and limit) and `docs/blind_test_protocol.md` (Korving-F iodine/dns2tcp; frozen blob ids; no download). README and HANDOFF link them.

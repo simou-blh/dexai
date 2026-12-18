@@ -1,0 +1,37 @@
+# DEXAI: key findings on one page
+
+DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent test: UFU-Do53-EXF (tool: dnscat2). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
+
+**1. A near-perfect lab score did not mean a reliable detector.**
+All models exceed 99.9% accuracy on held-out CIC traffic. On the other tool's tunnel, Random Forest finds 70.8% and XGBoost 71.5% of tunnel names; Logistic Regression keeps 99.95%.
+*Source:* `results/tables/cross_dataset_seeds.csv`. *Limit:* the UFU tunnel is one tool polling without data (see 8), so this is one traffic pattern, not a population of attacks.
+
+**2. The tree models leaned on one constant string.**
+dnscat2 starts its names with `dnscat.` by default. Without that text, Random Forest finds 3.0% and XGBoost 11.4% of tunnel names; Logistic Regression still finds 98.2%.
+*Source:* `results/tables/cross_dataset_seeds.csv` (view `no_prefix`). *Limit:* removing the prefix is a text edit on recorded names, which only simulates the tool running on its own domain.
+
+**3. Training on synthetic hex and base32 names fixes that, but the test is not blind, and something else breaks.**
+With choices locked on CIC + SYNTHETIC names before UFU was scored, Random Forest and XGBoost find 100% of tunnel names without `dnscat.`, and their UFU false-positive rate drops from 2.7 to 3.9% to 0.1%. Logistic Regression's FPR rises from 1.7% to 3.7%. The same trees now miss SYNTHETIC dictionary-word names with a chunk number (Random Forest 94.5% -> 2.1%, XGBoost 99.0% -> 3.9%).
+*Source:* `results/tables/robust_final_summary.csv`, figure `docs/figures/robust_tradeoff.png`. *Limit:* hex was chosen as a training encoding while we knew dnscat2 uses hex, so the UFU gain shows that the right augmentation transfers, not robustness to an unknown encoding.
+
+**4. Names made of ordinary words defeat every lexical model (SYNTHETIC).**
+Dictionary-word names without a number are found at 2.5% by Logistic Regression and 0% by both tree models; with a chunk number, 95 to 100%.
+*Source:* `results/tables/encoding_robustness_summary.csv`. *Limit:* generated strings scored offline, cut to 41 characters; no real tool was run.
+
+**5. REVIEW (abstention) prevents most silent misses, at a high price.**
+With thresholds tuned on CIC only (policy B), Random Forest misses no UFU tunnel name, but 96.0% of them go to REVIEW instead of raising an alert, and so do 19.5% of benign names. XGBoost misses 4.0%, with 90.5% of tunnel and 36.3% of benign names in REVIEW.
+*Source:* `results/tables/cross_dataset_seeds.csv` (calibration `none`). *Limit:* policy B is tuned on SYNTHETIC feature perturbations; the REVIEW load is not a measured analyst cost.
+
+**6. The conformal guarantee holds only on unchanged traffic.**
+Split conformal (policy C, alpha 0.005) covers the true class for 99.5% of clean CIC test names, as promised. On UFU, set coverage falls to 37 to 56%, and Logistic Regression sends 60.7% of benign names to REVIEW.
+*Source:* `results/tables/conformal_summary.csv`. *Limit:* plain split conformal, already applied to DNS tunnelling by CONFIDERAI; not a new method. Shift-aware variants were not tested.
+
+**7. Grouping queries into sessions did not fix the cross-lab problem.**
+A per-source, per-minute session detector flags 60.4% of benign UFU sessions, because benign traffic there is far busier than in CIC (1,218 against 91 queries per minute). Rates relative to the host's own past remove those false alarms (FPR 0.09%) but also the volume signal: tunnel sessions look normal against their own history, and recall swings from 0.1% to 99.5% between seeds. A comparison with peer hosts could not be tested.
+*Source:* `results/tables/session_detection_summary.csv`, `session_features_summary.csv`. *Limit:* UFU never has 4 sources active in the same minute; CIC has one client; 18 CIC captures to split.
+
+**8. Two public datasets do not contain what their labels suggest.**
+The CIC-Bell-DNS-EXF-2021 CSV files lack the exfiltration queries, so labels were rebuilt from the packet captures (251,568 tunnel queries, a rule with 0 matches in benign captures). The 3,446,975 dnscat2 queries of UFU-Do53-EXF carry 0 data bytes in either direction.
+*Source:* `results/tables/phase1_domains_report.txt` (the attacker domain appears in 1 CSV row), `phase1_exfil_rule_report.txt`, `ufu_payload_audit.txt`. *Limit:* the CIC labels come from our own packet rule; CIC captures are cut at 96 bytes, so names are visible up to 41 characters only.
+
+Cost (for context): calibration and REVIEW add about 0.1 ms per 1,000 queries; SHAP is the only expensive part (`results/tables/benchmark_*.csv`).

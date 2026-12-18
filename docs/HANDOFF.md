@@ -40,7 +40,7 @@ src/response/ aggregation.py (time-window alerts), planner.py (dry-run text only
 src/sessions/ features.py (session windows, own-history and peer z-scores)
 src/robust/ features.py (bigram score, shortcut check, synthetic hex/base32 training names), models.py (variants)
 src/data/build_events_table.py -> data/processed/dns_events.parquet (one row per query, with IPs)
-dashboard/app.py Streamlit, 7 pages (7th: "Alerts and response (dry-run)")
+dashboard/app.py Streamlit, 10 pages (new: Robust detectors, Conformal (policy C), Session detector, each with its caveat)
 tests/ 45 tests (environment, reliability, explainability, performance, cross-dataset)
 docs/ DEXAI_report.md, dataset_cic_bell_dns_exf_2021.md, dataset_ufu_do53_exf.md,
                        literature_review.md (literature_review_plan.md is superseded), HANDOFF.md
@@ -98,7 +98,7 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 2. Systematic literature review: IEEE Xplore, ACM DL, Scopus with hit counts; the two blocked papers (see docs/literature_review.md).
 3. Stronger evaluation: several tools with data-carrying tunnels (github.com/ggyggy666/DNS-Tunnel-Datasets), leave-one-tool-out.
 4. Optional: REVIEW rate as drift alarm; conformal variants for shift (weighted/adaptive); per-domain aggregation; Isolation Forest.
-5. Waiting for the user: datasets for leave-one-tool-out. Korving-F MIT licence NOT confirmed (README names DACA, no LICENSE file): do not download. GraphTunnel: no licence; evaluation only, never redistributed; a permission email was drafted for the user (not sent). Belgrade and Bubnov file contents are behind a Cloudflare browser check; do not try to bypass it. See `docs/dataset_candidates.md`, section "Read-only checks".
+5. Waiting for the user: datasets for leave-one-tool-out. The Korving-F blind test is fully specified in `docs/blind_test_protocol.md` (models frozen at 671a55b, blob ids listed; scoring script must be committed BEFORE the download). Korving-F MIT licence NOT confirmed (README names DACA, no LICENSE file): do not download. GraphTunnel: no licence; evaluation only, never redistributed; a permission email was drafted for the user (not sent). Belgrade and Bubnov file contents are behind a Cloudflare browser check; do not try to bypass it. See `docs/dataset_candidates.md`, section "Read-only checks".
 
 ## 11. Things not to do
 - Do not use `art_*` columns, timestamps, source_file or visible length as model features.
@@ -169,3 +169,6 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - (a) attack z-scores are about 0 (the baseline is the attack itself). UFU 60 s LogReg recall 0.578, seeds 0.001 to 0.995, FPR 0.0009; 0 without "dnscat.". SYNTHETIC words: 0.051 (same timing), 0.177 (one in ten).
 - (b) not evaluable: UFU never has 4 sources in one minute; 0 sessions scored at 10 and 60 s, 33 at 300 s.
 - The session run kept memory down by storing only the needed columns of UFU session tables (`slim`) and was run with `LOKY_MAX_CPU_COUNT=4`; it finished in about 13 minutes with about 5 GB free at the start.
+
+## 19. Consolidation (2026-12-18)
+- No model tuned or re-selected. Dashboard pages for the robust selection, encoding table, policy C and sessions (671a55b); figure `docs/figures/robust_tradeoff.png` from `plot_robust_tradeoff`; one-page `docs/FINDINGS.md`; `docs/blind_test_protocol.md` for Korving-F (not downloaded).
