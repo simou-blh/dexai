@@ -1,0 +1,217 @@
+{
+  "rule": "highest mean over seeds of the worst held-out tool's window recall, rounded to 3 decimals; ties to the simpler Layer A, then the simpler Layer B",
+  "fpr_budget_validation": 0.005,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "shortcut_check": {
+    "42": {
+      "rho": {
+        "max_consonant_run": 0.17898733278780615,
+        "alternation": 0.6482397301923698,
+        "rare_bigram_share": -0.22317171890315615
+      },
+      "dropped": []
+    },
+    "43": {
+      "rho": {
+        "max_consonant_run": 0.13509926639778141,
+        "alternation": 0.5917896851690556,
+        "rare_bigram_share": -0.27656830294318563
+      },
+      "dropped": []
+    },
+    "44": {
+      "rho": {
+        "max_consonant_run": 0.12754596301333582,
+        "alternation": 0.5850161058330793,
+        "rare_bigram_share": -0.30534008359534337
+      },
+      "dropped": []
+    },
+    "45": {
+      "rho": {
+        "max_consonant_run": 0.14417650484596925,
+        "alternation": 0.6215599168443051,
+        "rare_bigram_share": -0.301415934113929
+      },
+      "dropped": []
+    },
+    "46": {
+      "rho": {
+        "max_consonant_run": 0.14219490337804533,
+        "alternation": 0.6258850456865137,
+        "rare_bigram_share": -0.3112220197889498
+      },
+      "dropped": []
+    }
+  },
+  "note": "The same choice is used for the source-only key and for every ablation.",
+  "outer": {
+    "DNSExfiltrator": {
+      "selected_from": [
+        "dnscat2",
+        "iodine",
+        "dns2tcp"
+      ],
+      "a": 0,
+      "b": 0,
+      "layer_a": {
+        "family": "logreg",
+        "C": 0.1
+      },
+      "layer_b": {
+        "family": "logreg",
+        "C": 1.0
+      },
+      "score": 1.0,
+      "all_scores": {
+        "a0_b0": 1.0,
+        "a0_b1": 0.8,
+        "a0_b2": 0.8,
+        "a1_b0": 1.0,
+        "a1_b1": 0.797,
+        "a1_b2": 0.794,
+        "a2_b0": 1.0,
+        "a2_b1": 0.994,
+        "a2_b2": 0.991,
+        "a3_b0": 1.0,
+        "a3_b1": 0.994,
+        "a3_b2": 0.99
+      }
+    },
+    "dnscat2": {
+      "selected_from": [
+        "DNSExfiltrator",
+        "iodine",
+        "dns2tcp"
+      ],
+      "a": 0,
+      "b": 0,
+      "layer_a": {
+        "family": "logreg",
+        "C": 0.1
+      },
+      "layer_b": {
+        "family": "logreg",
+        "C": 1.0
+      },
+      "score": 1.0,
+      "all_scores": {
+        "a0_b0": 1.0,
+        "a0_b1": 0.775,
+        "a0_b2": 0.775,
+        "a1_b0": 1.0,
+        "a1_b1": 0.775,
+        "a1_b2": 0.775,
+        "a2_b0": 1.0,
+        "a2_b1": 0.962,
+        "a2_b2": 0.962,
+        "a3_b0": 1.0,
+        "a3_b1": 0.959,
+        "a3_b2": 0.959
+      }
+    },
+    "iodine": {
+      "selected_from": [
+        "DNSExfiltrator",
+        "dnscat2",
+        "dns2tcp"
+      ],
+      "a": 0,
+      "b": 0,
+      "layer_a": {
+        "family": "logreg",
+        "C": 0.1
+      },
+      "layer_b": {
+        "family": "logreg",
+        "C": 1.0
+      },
+      "score": 0.984,
+      "all_scores": {
+        "a0_b0": 0.984,
+        "a0_b1": 0.953,
+        "a0_b2": 0.953,
+        "a1_b0": 0.984,
+        "a1_b1": 0.944,
+        "a1_b2": 0.944,
+        "a2_b0": 0.984,
+        "a2_b1": 0.759,
+        "a2_b2": 0.759,
+        "a3_b0": 0.984,
+        "a3_b1": 0.953,
+        "a3_b2": 0.953
+      }
+    },
+    "dns2tcp": {
+      "selected_from": [
+        "DNSExfiltrator",
+        "dnscat2",
+        "iodine"
+      ],
+      "a": 0,
+      "b": 0,
+      "layer_a": {
+        "family": "logreg",
+        "C": 0.1
+      },
+      "layer_b": {
+        "family": "logreg",
+        "C": 1.0
+      },
+      "score": 1.0,
+      "all_scores": {
+        "a0_b0": 1.0,
+        "a0_b1": 0.799,
+        "a0_b2": 0.799,
+        "a1_b0": 1.0,
+        "a1_b1": 0.799,
+        "a1_b2": 0.799,
+        "a2_b0": 1.0,
+        "a2_b1": 0.799,
+        "a2_b2": 0.799,
+        "a3_b0": 1.0,
+        "a3_b1": 0.999,
+        "a3_b2": 0.999
+      }
+    }
+  },
+  "final": {
+    "selected_from": [
+      "DNSExfiltrator",
+      "dnscat2",
+      "iodine",
+      "dns2tcp"
+    ],
+    "a": 0,
+    "b": 0,
+    "layer_a": {
+      "family": "logreg",
+      "C": 0.1
+    },
+    "layer_b": {
+      "family": "logreg",
+      "C": 1.0
+    },
+    "score": 0.995,
+    "all_scores": {
+      "a0_b0": 0.995,
+      "a0_b1": 0.846,
+      "a0_b2": 0.846,
+      "a1_b0": 0.995,
+      "a1_b1": 0.842,
+      "a1_b2": 0.841,
+      "a2_b0": 0.995,
+      "a2_b1": 0.905,
+      "a2_b2": 0.904,
+      "a3_b0": 0.995,
+      "a3_b1": 0.969,
+      "a3_b2": 0.968
+    }
+  }
+}
