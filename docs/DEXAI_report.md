@@ -9,6 +9,7 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **Calibration helps only for the kind of shift it was fitted on.** Fitted on clean data, isotonic calibration is harmful under synthetic stress. Fitted on stressed data, it is the best or close to the best option there, yet it raises false positives sharply on the real shift.
 - **Two public datasets do not contain what their labels suggest.** The CIC CSV files lack the exfiltration queries, so we rebuilt the labels from the packet captures. The dnscat2 packets of UFU-Do53-EXF carry no data bytes in either direction.
 - **The tree models depend on one constant string.** dnscat2 starts its names with "dnscat." when no domain is set. Without that text, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
+- **Conformal prediction keeps its promise only on unchanged traffic.** Split conformal (policy C, alpha 0.005) covers the true class for 99.5% of clean CIC test queries, as guaranteed. On UFU its coverage falls to 37 to 56%; it misses no more tunnel queries than policy B but sends 38 to 61% of benign queries to REVIEW.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
 - **An alert layer on top of the per-query decisions works in this lab, with a thin margin.** On the held-out heavy-day captures it flags all 6 attack sessions after 6.6 s on average and raises no false alert in 17 to 18 hours of benign traffic. One benign window of internationalised domain names reached 11 MALICIOUS queries out of 14 and stayed below the alert rule only because of the 90% share condition. This testbed has one client, so it is a demonstration, not a benchmark. The project only writes recommendations; nothing is blocked.
@@ -37,7 +38,7 @@ This was not a systematic review and two papers could not be opened. We therefor
 - Features: six lexical features computed on the lowercased visible name (entropy, digit ratio, special ratio, unique-character ratio, vowel ratio, longest digit run). Capture artifacts (visible length, truncation flag, first-label type) are excluded from models and used only in an ablation.
 - Models: Logistic Regression, Random Forest, XGBoost (configuration in `config.yaml`, seed 42).
 - Calibration: sigmoid and isotonic, fitted on clean validation data only.
-- Selective classification: accept if confidence >= tau, else REVIEW. Target selective risk 0.5%. Policy A chooses tau on clean validation; policy B on validation plus two perturbed copies (noise 0.5, mimicry 0.2).
+- Selective classification: accept if confidence >= tau, else REVIEW. Target selective risk 0.5%. Policy A chooses tau on clean validation; policy B on validation plus two perturbed copies (noise 0.5, mimicry 0.2). Policy C is split conformal prediction (LAC score 1 − p(true class), alpha 0.005, our own implementation in `src/reliability/conformal.py`), fitted on clean validation only: a set {1} gives MALICIOUS, {0} BENIGN, an empty or double set REVIEW.
 - Synthetic stress (clearly not real traffic): Gaussian noise scaled by training standard deviation; mimicry moves exfiltration rows a fraction toward the benign mean.
 - Stability: the split, the model and the noise are redrawn for five seeds. We report mean and standard deviation.
 - Cross-dataset test: models, calibrators and thresholds use CIC only; UFU labels are used only for scoring. UFU names are cut to the same 41 visible characters, deduplicated, and names already seen in CIC are removed (1,061,705 benign names; 500,000 tunnel names drawn at random from 3.4 million near-identical ones).
@@ -97,6 +98,29 @@ Trained on CIC, tested on UFU-Do53-EXF, threshold 0.5, five seeds (mean +/- stan
 - H3 is supported, with a coverage cost that is too high for routine use of the tree models.
 
 ![Risk and coverage](figures/risk_coverage.png)
+
+**Policy C: split conformal prediction** (`src/experiments/conformal.py`, five seeds, uncalibrated scores, everything fitted on CIC validation; `results/tables/conformal_report.txt`, `conformal_summary.csv`). The method is standard and has already been used for DNS tunnelling (CONFIDERAI; see `docs/literature_review.md`, section 4b, for what differs). Its coverage guarantee holds only when calibration and test data are exchangeable, which is true for the clean CIC test and false for the stressed copies and for UFU.
+- Clean CIC test: the true class is in the set for 99.50 to 99.55% of queries (0.9947 to 0.9969 per seed), as the guarantee says for alpha 0.005. All REVIEW decisions come from empty sets (0.45 to 0.49% of queries); there are no double sets. Policies A and B send 0 to 0.25% to REVIEW, and accepted errors are at most 0.01% of queries under every policy.
+- C is a much stricter rule than B. In the binary case it is a threshold of 1 − q, which is 0.995 (LogReg), 0.997 (RF) and 0.9996 (XGBoost) on average, against 0.516, 0.960 and 0.999 for policy B.
+- Under shift the guarantee fails. Set coverage falls to 0.20 to 0.75 at noise 1.0, 0.31 to 0.51 at mimicry 0.2 (SYNTHETIC stress) and 0.37 to 0.56 on UFU.
+- Real shift, UFU without the "dnscat." text (mean over five seeds):
+
+| Model | Policy | Tunnel queries missed | Tunnel queries to REVIEW | Benign queries to REVIEW | Set coverage |
+|---|---|---|---|---|---|
+| Logistic Regression | A | 0.018 | 0.000 | 0.000 | - |
+| Logistic Regression | B | 0.017 | 0.003 | 0.001 | - |
+| Logistic Regression | C | 0.0001 | 0.381 | 0.607 | 0.465 |
+| Random Forest | A | 0.971 | 0.000 | 0.000 | - |
+| Random Forest | B | 0.000 | 1.000 | 0.195 | - |
+| Random Forest | C | 0.000 | 1.000 | 0.376 | 0.424 |
+| XGBoost | A | 0.886 | 0.000 | 0.000 | - |
+| XGBoost | B | 0.163 | 0.837 | 0.363 | - |
+| XGBoost | C | 0.064 | 0.936 | 0.450 | 0.373 |
+
+- For Logistic Regression, C removes almost all misses (1.8% to 0.01%) but sends 61% of benign and 38% of tunnel names to REVIEW, where policy B keeps both near 0.1 to 0.3%. For the tree models C reviews more benign traffic than B and misses less (XGBoost) or the same (RF).
+- C does not fix confident errors: at mimicry 0.4 XGBoost still misses 86% of exfiltration queries under C (92% under B).
+- One q per class (Mondrian) changes little. Larger alpha (0.01, 0.05) gives more REVIEW on clean data, not less: coverage falls to about 0.99 and 0.95 for LogReg and XGBoost, because LAC with a near-perfect model uses its error budget on empty sets. Random Forest gives many scores of exactly 0, so q is 0 for both and coverage stays at 0.9947.
+- Reading: on unchanged traffic policy C delivers its promise but sends about alpha of the traffic to REVIEW while removing almost no errors; under shift it gives no guarantee and reacts like a stricter policy B, with fewer misses and a larger REVIEW load.
 
 ### 5.6 Explainability (RQ4)
 - Entropy dominates (importance share 0.50 to 0.66), followed by longest digit run.
@@ -176,7 +200,7 @@ Recall at threshold 0.5, mean over five seeds (`results/tables/encoding_robustne
 |---|---|---|
 | H1 Performance can drop under shift | Supported | Not within CIC; clearly on UFU and under synthetic stress |
 | H2 Calibration improves probabilities | Conditional | Only when the fitting data represent the shift |
-| H3 Abstention reduces accepted errors | Supported, costly | Fewer misses, large REVIEW load |
+| H3 Abstention reduces accepted errors | Supported, costly | Fewer misses, large REVIEW load; the conformal guarantee (policy C) holds on clean data only |
 | H4 Some features stay informative | Partly | Stable within CIC; not under mimicry |
 | H5 Acceptable cost | Supported | Except SHAP |
 
@@ -199,7 +223,7 @@ Recall at threshold 0.5, mean over five seeds (`results/tables/encoding_robustne
 ## 8. Future work
 - Train on several tools and test on one left out, with data-carrying tunnels (the public DNS-Tunnel-Datasets of Gao et al. cover about ten tools).
 - Use the REVIEW rate as a drift alarm and measure how fast it reacts.
-- Abstention with coverage guarantees (conformal prediction), already explored for DNS tunnelling.
+- Conformal variants meant for shift (weighted or adaptive conformal prediction); plain split conformal (policy C) loses its guarantee on UFU.
 - Aggregate queries per domain. Complete the systematic literature review.
 - Test the alert layer on captures with several clients and a shared resolver, train the detector on captures that are kept out of the evaluation, and handle internationalised domain names (punycode) explicitly.
 

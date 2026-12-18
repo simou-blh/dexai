@@ -62,3 +62,9 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - Outputs: `results/tables/encoding_robustness.csv`, `encoding_robustness_summary.csv`, `encoding_robustness_report.txt`.
 - Result (recall at 0.5, mean of 5 seeds): base32 0.995 to 1.000 for all models; hexadecimal 0.998 to 0.9997 (LogReg), 0.11 to 0.17 (trees); dictionary words without a number 0.025 (LogReg), 0.000 (RF, XGBoost).
 - `docs/DEXAI_report.md`: summary bullet, section 5.9, limitation. `README.md`: module list and reproduce order.
+## Conformal policy C (2026-12-18)
+- New `src/reliability/conformal.py` (split conformal, LAC score, optional Mondrian) and `tests/test_conformal.py` (11 tests: quantile, set-to-decision mapping, marginal and per-class coverage on synthetic data, threshold equivalence, report counts).
+- `src/experiments/cross_dataset_seeds.py`: UFU loading moved into `ufu_views(cfg, cic)` so the conformal experiment reuses it; results unchanged.
+- New `src/experiments/conformal.py`: policies A, B, C (alpha 0.005), C_mondrian, C with alpha 0.01 and 0.05; fitted on CIC validation only; tested on clean CIC, the SYNTHETIC stress scenarios and UFU; 5 seeds. Outputs `results/tables/conformal_runs.csv`, `conformal_summary.csv`, `conformal_report.txt`.
+- Result: set coverage on clean CIC 0.9950 to 0.9955 (guaranteed level 0.995); on UFU 0.37 to 0.56 (no guarantee under shift). UFU without "dnscat.", LogReg: missed 0.018 (A), 0.017 (B), 0.0001 (C); benign to REVIEW 0.000, 0.001, 0.607.
+- `docs/literature_review.md`: CONFIDERAI read in full (arXiv v3); new section 4b on what is the same and what differs. `docs/DEXAI_report.md`: method, section 5.5 (policy C), summary bullet, H3, future work. `README.md`, `docs/HANDOFF.md` (section 15).

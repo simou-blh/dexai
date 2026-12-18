@@ -1,6 +1,6 @@
 # DEXAI: handoff document for the next agent
 
-Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 14 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
+Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 15 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
 
 ## 1. Project and user context
 - Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
@@ -30,12 +30,12 @@ src/data/ inspect_raw, inspect_quality, inspect_overlap, inspect_domains,
                        build_features.py -> data/processed/dns_features.parquet
                        build_ufu_table.py -> data/processed/ufu_queries.parquet
 src/models/ logistic_regression.py, random_forest.py, xgboost_model.py (builders)
-src/reliability/ calibration.py (Calibrator: none/sigmoid/isotonic), selective_classification.py
+src/reliability/ calibration.py (Calibrator: none/sigmoid/isotonic), selective_classification.py, conformal.py (SplitConformal, policy C)
 src/evaluation/ detection_metrics, calibration_metrics (Brier, ECE), selective_metrics, performance_metrics
 src/explainability/ shap_analysis.py
 src/experiments/ baseline, distribution_shift, stress_shift, reliability, explainability,
                        benchmark, ablation, export_artifacts (fit_artifacts), seed_stability,
-                       cross_dataset, cross_dataset_seeds, plot_cross_dataset, plot_alerts
+                       cross_dataset, cross_dataset_seeds (ufu_views), conformal, plot_cross_dataset,
 src/response/ aggregation.py (time-window alerts), planner.py (dry-run text only)
 src/data/build_events_table.py -> data/processed/dns_events.parquet (one row per query, with IPs)
 dashboard/app.py Streamlit, 7 pages (7th: "Alerts and response (dry-run)")
@@ -88,14 +88,14 @@ Rule (validated): UDP dst port 53 query, first label is `init` or all digits, an
 - Features come from the query name in PCAPs, not the 30 CSV features; labels from a packet rule, not folders/time windows. Stateful features dropped (need DNSDB). Cross-dataset: UFU-Do53-EXF done (section 12); BCCC-CIC-Bell-DNS-2024 rejected (derived from the primary dataset); UFU DoH not used. Isolation Forest NOT done. Synthetic stress and ablation added. Notebooks folder is empty (all work is scripts).
 
 ## 9. Reproduce
-Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, seed_stability, then for UFU: build_ufu_table, inspect_ufu_payload, cross_dataset, cross_dataset_seeds, plot_cross_dataset; host audit: inspect_hosts; alert layer: build_events_table, `python -m src.response.aggregation`, `python -m src.response.planner`, plot_alerts. Then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`) and the UFU Do53 captures in `data/raw/UFU-EXF/Do53/` (see `docs/dataset_ufu_do53_exf.md`). `python -m pytest -q` -> 71 passed, also in a fresh clone with only requirements.txt installed (2026-12-18, commit 1bce9eb).
+Order (project root, venv active): build_query_table, build_features, baseline, distribution_shift, stress_shift, reliability, explainability, benchmark, ablation, export_artifacts, seed_stability, then for UFU: build_ufu_table, inspect_ufu_payload, cross_dataset, cross_dataset_seeds, conformal, plot_cross_dataset; synthetic encodings: encoding_robustness (after export_artifacts); host audit: inspect_hosts; alert layer: build_events_table, `python -m src.response.aggregation`, `python -m src.response.planner`, plot_alerts. Then `python -m streamlit run dashboard/app.py`. Requires raw PCAPs in `data/raw/CIC-Bell-DNS-EXF-2021/PCAP/` (layout in `docs/dataset_cic_bell_dns_exf_2021.md`) and the UFU Do53 captures in `data/raw/UFU-EXF/Do53/` (see `docs/dataset_ufu_do53_exf.md`). `python -m pytest -q` -> 95 passed in the working copy (2026-12-18, after the conformal and encoding work); 71 passed in a fresh clone with only requirements.txt installed (2026-12-18, commit 1bce9eb).
 
 ## 10. Open tasks (priority order)
 1. Presentation slides. The outline with numbers and sources is in `docs/PRESENTATION_OUTLINE.md`. The user has NOT yet chosen format (pptx or interactive deck) or language; do not build a pptx until asked.
 1b. Alert layer on harder data: several clients behind one resolver, a detector trained on captures kept out of the evaluation, explicit handling of internationalised (punycode) names.
 2. Systematic literature review: IEEE Xplore, ACM DL, Scopus with hit counts; the two blocked papers (see docs/literature_review.md).
 3. Stronger evaluation: several tools with data-carrying tunnels (github.com/ggyggy666/DNS-Tunnel-Datasets), leave-one-tool-out.
-4. Optional: REVIEW rate as drift alarm; conformal prediction; per-domain aggregation; Isolation Forest.
+4. Optional: REVIEW rate as drift alarm; conformal variants for shift (weighted/adaptive); per-domain aggregation; Isolation Forest.
 
 ## 11. Things not to do
 - Do not use `art_*` columns, timestamps, source_file or visible length as model features.
@@ -137,3 +137,11 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - `src/response/planner.py`: 24 recommendations (one incident per attack session and grouping), all to 192.168.20.72; example netsh/iptables rules as text, marked NOT EXECUTED. `tests/test_response_guard.py` forbids command/network code in `src/response`.
 - Figure `docs/figures/alerts_timeline.png` (`python -m src.experiments.plot_alerts`).
 - The machine had only about 2 GB of free RAM at one point; the dashboard tests then took 774 s instead of about 12 s.
+
+## 15. Conformal policy C and synthetic encodings (2026-12-18)
+- `src/reliability/conformal.py`: split conformal (LAC score 1 - p(true class)), optional Mondrian (one q per class). Set {1} -> MALICIOUS, {0} -> BENIGN, empty or both -> REVIEW. In the binary case it equals a threshold 1 - q. 11 tests in `tests/test_conformal.py`.
+- `src/experiments/conformal.py`: policies A, B, C (alpha 0.005), C_mondrian, C with alpha 0.01 and 0.05, uncalibrated, fitted on CIC validation; tested on all synthetic scenarios and on UFU (with and without "dnscat."), 5 seeds. Tables `conformal_runs.csv`, `conformal_summary.csv`, `conformal_report.txt`. Report section 5.5 (policy C).
+- Result: clean CIC test set coverage 0.9950 to 0.9955 (guarantee holds); all clean REVIEW comes from empty sets (about alpha of traffic). Under shift the guarantee fails: set coverage 0.37 to 0.56 on UFU. On UFU without "dnscat.", LogReg C misses 0.0001 of tunnel names (B 0.017) but sends 0.607 of benign names to REVIEW (B 0.001).
+- CONFIDERAI is cited with the differences in `docs/literature_review.md` section 4b. Do not present policy C as a new method.
+- `src/experiments/encoding_robustness.py`: SYNTHETIC names generated in memory (no traffic) with base64url, base32, hex and dictionary words, cut to 41 chars, scored by the frozen `models/dexai_artifacts.joblib`. Dictionary words without a number: recall LogReg 0.025, RF and XGB 0.000. Hex: trees 0.11 to 0.17. Report section 5.9. Always label these results SYNTHETIC.
+- The conformal run needs the UFU parquet and several GB of free RAM; it ran with about 1.6 GB free and finished, but slowly.

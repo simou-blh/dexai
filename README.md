@@ -178,10 +178,10 @@ flowchart TB
 | --- | --- | --- |
 | Data | `src/data/` | `inspect_*.py` (audits), `build_query_table.py`, `build_features.py`, `build_ufu_table.py`, `build_events_table.py` |
 | Models | `src/models/` | `random_forest.py`, `xgboost_model.py`, `logistic_regression.py` |
-| Reliability | `src/reliability/` | `calibration.py`, `selective_classification.py` |
+| Reliability | `src/reliability/` | `calibration.py`, `selective_classification.py`, `conformal.py` (split conformal, policy C) |
 | Explainability | `src/explainability/` | `shap_analysis.py` |
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
-| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `export_artifacts`, `encoding_robustness` (synthetic), `plot_*` (figures) |
+| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `plot_*` (figures) |
 | Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
 | UI | `dashboard/` | `app.py`, a seven-page Streamlit app |
 
@@ -319,6 +319,7 @@ python -m src.experiments.reliability
 python -m src.experiments.seed_stability
 python -m src.experiments.cross_dataset
 python -m src.experiments.cross_dataset_seeds
+python -m src.experiments.conformal
 python -m src.experiments.plot_cross_dataset
 python -m src.experiments.explainability
 python -m src.experiments.benchmark
@@ -385,7 +386,7 @@ dexai-dns-exfiltration-detection/
 ├── src/
 │   ├── data/                    # audits · query tables · features
 │   ├── models/                  # RF · XGBoost · Logistic Regression
-│   ├── reliability/             # calibration · selective classification
+│   ├── reliability/             # calibration · selective classification · conformal
 │   ├── explainability/          # SHAP analysis
 │   ├── evaluation/              # detection · calibration · selective · performance metrics
 │   ├── experiments/             # one script per experiment
