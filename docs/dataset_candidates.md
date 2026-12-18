@@ -76,6 +76,16 @@ Already in use: CIC-Bell-DNS-EXF-2021 (DNSExfiltrator; redistribution allowed wi
 
 Not recommended: BCCC-CIC-Bell-DNS-2024 (derived), CIRA-CIC-DoHBrw-2020 (encrypted names), DNS Threats Dataset (no tool labels), Rocha UFU dataset (same tool as UFU-Do53-EXF), Kaggle (unreadable).
 
+## Read-only checks (2026-12-18)
+Nothing was downloaded or saved. GitHub metadata came from the public API; Mendeley metadata from its public API; for GraphTunnel only the first 24 bytes (pcap header) of four captures were read into memory.
+
+| Dataset | Finding |
+|---|---|
+| Korving-F | **MIT not confirmed for the data.** GitHub detects no licence and the repository has no LICENSE file. The README's licence section reads "DACA is licensed under the MIT license", "Copyright 2022, Frank Korving": it names DACA, the generation framework. Captures were taken with `tcpdump -s 0`, so names are not cut. Each scenario folder holds a `.metadata` file with the tool, record type and domain (`example.attack`), and a `*_full_dataset.tar.gz`; 1,310 files in total. |
+| GraphTunnel | **No licence** (GitHub detects none; README asks for citation only). Per-tool files: `tunnel/` (dnscat2 cname/mx/txt, dns2tcp-key, dnspot, iodine NULL/a/cname/mx/private/srv/txt, tuns, DNS-shell), `unkownTunnel/` (cobaltstrike, dns2tcp key/txt, ozymandns, tcp-over-dns CNAME/TXT), `crossEndPoint/` (AndIodine), `normal/` (68 captures), `wildcard/`. Tunnel captures have snap length 262,144 (names not cut); benign captures are pcapng (snap length not in the first bytes). Use for evaluation only, never redistributed, after the authors answer. |
+| Belgrade | CC BY 4.0. Files: `dataset.csv` (8.25 GB), `dataset_modified.csv` (10 MB), `dataset_description.txt` (1.6 KB), `english_words.txt`. The file contents are behind a Cloudflare browser check, so the columns could not be read by script. Still unknown whether raw names are included. |
+| Bubnov | CC BY 4.0. Files: `training.csv` (1.9 MB), `validating.csv` (0.6 MB). The description gives labels 0 and 1 only; no tool column is described. Header not readable by script (same Cloudflare check). |
+
 ## Open questions before any download
 - Korving-F: the actual licence text; the length of the names; whether the logs and pcaps hold the same names.
 - GraphTunnel: licence or written permission; per-tool file layout; snap length.
