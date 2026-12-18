@@ -240,6 +240,95 @@ def page_experiments():
                 st.dataframe(d.round(3))
 
 
+CAVEAT_HEX = ("Not a blind test. Choices were locked on CIC + SYNTHETIC hex/base32 names "
+              "(robust_selection.json, commit 3a33827) before UFU was scored, but hex was chosen "
+              "while we already knew that dnscat2 names are hex.")
+CAVEAT_SYNTHETIC = ("SYNTHETIC: generated names scored offline, not traffic from real tools.")
+CAVEAT_PEERS = ("Peer baseline not testable: UFU never has 4 sources active in the same minute "
+                "(0 sessions scored at 10 and 60 s, 33 at 300 s).")
+TEST_NAMES = {"cic_test": "CIC test", "ufu_matched": "UFU (41 characters)",
+              "ufu_no_prefix": "UFU without \"dnscat.\"",
+              "synthetic_words_plain": "SYNTHETIC words", "synthetic_words_numbered":
+              "SYNTHETIC words + number"}
+
+
+def page_robust():
+    st.header("Encoding-robust detectors (locked selection)")
+    st.warning(CAVEAT_HEX)
+    t1, t2, t3 = st.tabs(["Final test", "Selection (validation)", "Synthetic encodings"])
+    with t1:
+        st.caption("Threshold 0.5, nothing tuned, mean of five seeds. 'current' = config.yaml models; "
+                   "'selected' = locked choice per family. The longest_label row is an ABLATION "
+                   "(capture artifact, length shortcut) and never a chosen model.")
+        image("robust_tradeoff.png", "Recall of current and robust models (UFU FPR under each panel)")
+        f = table("robust_final_summary")
+        if f is not None:
+            f = f.assign(test=f["test"].map(TEST_NAMES).fillna(f["test"]))
+            test = st.selectbox("Test", list(f["test"].unique()))
+            st.dataframe(f[f["test"] == test].drop(columns="test").round(4), hide_index=True)
+    with t2:
+        st.caption("Leave-one-encoding-out on CIC + SYNTHETIC hex and base32 names; UFU not read. "
+                   "Score: worst recall over the hex and base32 folds, FPR budget 0.5%, CIC recall >= 0.99.")
+        v = table("robust_validation_summary")
+        if v is not None:
+            fam = st.selectbox("Family", list(v["family"].unique()))
+            st.dataframe(v[v["family"] == fam].sort_values("worst_recall_mean", ascending=False)
+                         .round(4), hide_index=True)
+        sh = table("robust_shortcut_check")
+        if sh is not None:
+            st.subheader("Shortcut check")
+            st.dataframe(sh.round(4), hide_index=True)
+    with t3:
+        st.warning(CAVEAT_SYNTHETIC)
+        st.caption("Frozen current models (models/dexai_artifacts.joblib); names cut to 41 characters; "
+                   "mean of five seeds.")
+        e = table("encoding_robustness_summary")
+        if e is not None:
+            piv = e.pivot_table(index=["encoding", "layout"], columns="model", values="recall_mean")
+            st.dataframe(piv.round(4))
+            st.dataframe(e.round(4), hide_index=True)
+
+
+def page_conformal():
+    st.header("Conformal prediction: policy C")
+    st.warning("The coverage guarantee holds only when test traffic is exchangeable with the "
+               "calibration data (clean CIC). Under shift (UFU) set coverage falls to 0.37-0.56. "
+               "Stress scenarios are SYNTHETIC feature perturbations. Policy C is split conformal "
+               "(see CONFIDERAI); it is not presented as a new method.")
+    c = table("conformal_summary")
+    if c is None:
+        return
+    a, b = st.columns(2)
+    test = a.selectbox("Test", list(c["test"].unique()))
+    model = b.selectbox("Model", list(c["model"].unique()))
+    sub = c[(c["test"] == test) & (c["model"] == model)]
+    cols = ["policy", "set_coverage_mean", "coverage_mean", "missed_attack_mean",
+            "review_attack_mean", "review_benign_mean", "selective_risk_mean"]
+    st.dataframe(sub[[k for k in cols if k in sub]].round(4), hide_index=True)
+    st.caption("A: threshold from clean validation; B: shift-aware threshold; C: split conformal "
+               "(alpha 0.005); C_mondrian: one quantile per class; C_a0.01 / C_a0.05: other alpha. "
+               "coverage = share of queries not sent to REVIEW.")
+
+
+def page_sessions():
+    st.header("Session-level detector")
+    st.warning(CAVEAT_PEERS)
+    st.warning(CAVEAT_SYNTHETIC + " The word sessions put generated names into real CIC timestamps.")
+    st.caption("Sessions = queries of one source in one time window of one capture; addresses and "
+               "times are keys, never features. relative_own = z-scores against the source's own "
+               "previous 30 windows; it collapses because the tunnel runs from the first window. "
+               "'[own-baseline rows]' = only sessions that have such a baseline. Mean of five seeds.")
+    s = table("session_detection_summary")
+    if s is None:
+        return
+    a, b = st.columns(2)
+    window = a.selectbox("Window (s)", sorted(s["window"].unique()), index=1)
+    test = b.selectbox("Test", list(s["test"].unique()))
+    sub = s[(s["window"] == window) & (s["test"] == test)]
+    st.dataframe(sub[["data", "detector", "feature_set", "model", "recall_mean", "recall_std",
+                      "fpr_mean", "fpr_std", "n_pos_mean", "n_neg_mean"]].round(4), hide_index=True)
+
+
 @st.cache_data
 def load_alert_windows():
     return pd.read_parquet(ALERT_WINDOWS) if ALERT_WINDOWS.exists() else None
@@ -342,6 +431,8 @@ def main():
     pages = {"Overview": page_overview, "Detection": page_detection,
              "Reliability": page_reliability, "Selective classification": page_selective,
              "Explainability": page_explainability, "Experiments": page_experiments,
+             "Robust detectors": page_robust, "Conformal (policy C)": page_conformal,
+             "Session detector": page_sessions,
              "Alerts and response (dry-run)": page_alerts}
     choice = st.sidebar.radio("Page", list(pages))
     pages[choice]()
