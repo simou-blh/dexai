@@ -13,6 +13,8 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **A session-level detector does not fix the cross-lab problem.** Grouping queries by source and minute catches the SYNTHETIC dictionary-word tunnel (Logistic Regression, 99.85% of sessions) only at the original tunnel speed, and nothing at one tenth of it. On UFU it flags 60% of benign sessions, because benign traffic there is far busier than in CIC; the per-query Logistic Regression stays at recall 1.000 and FPR 0.006 per session.
 - **Training on synthetic hex and base32 names removes the trees' dependence on "dnscat.", but this test is not fully blind.** Choices were made on CIC plus generated hex/base32 names only and committed before UFU was scored. On UFU without "dnscat." the selected Random Forest and XGBoost find 100% of tunnel names (current models 3% and 11%) with an FPR of 0.1%. hex was picked as a training encoding while we already knew dnscat2 uses hex, so this shows that augmenting with the right encoding transfers, not that the models handle an unknown one. The same models find 0% of SYNTHETIC dictionary-word names.
 - **The blind test on two new tools failed.** On Korving-F, frozen models find about 21% of distinct iodine names and 1 to 4% of dns2tcp names (section 5.12). Recall follows the share of long names almost exactly: short polling names, 79% of iodine and 99% of dns2tcp names, are missed. The training changes that fixed dnscat2 made almost no difference on these tools.
+- **Judging a minute of traffic notices every lab tunnel, mostly because of volume.** With each of four tools left out of training in turn, the two-layer detector alerts all tunnels with an FPR of 0.32 to 0.76% (CIC) and 0.04 to 0.12% (UFU) on benign windows grouped by source and domain. Grouped by source only, two tools miss the 1% limit. The name layer matters mainly for slowed-down tunnels (SYNTHETIC). This is not a blind test (section 5.13).
+- **The name layer half-passed a second blind test.** On Bubnov v2 it flags 97.8% of dnscapy names but 56.7% of tuns names, where we expected at least 90%, at an FPR of 3.1%. The tunnel layer has had no blind test (section 5.14).
 - **Rates relative to a host's own past do not help here.** Tunnel sessions look normal against their own history because the tunnel runs from the first window. A peer comparison could not be tested: UFU never has four sources active in the same minute.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
@@ -344,6 +346,31 @@ On all benign windows, including those under 5 queries, the FPR is 0.01% or less
 
 Limits: iodine and dns2tcp shaped this design, so leave-one-tool-out is not a blind test. Korving-F has no benign traffic, so tool and lab are confounded. Most iodine and dns2tcp tunnels last one eligible window, so "tunnel alerted" is one decision. The benign UFU captures repeat a small set of names (1,123 distinct names in 2.2 million queries in one capture); real networks also send bursts of one-time names (content delivery, security lookups), where the distinct/total ratio would be high for benign traffic. This was not tested. Layer B cannot be tested on the next blind dataset, which has names only.
 
+### 5.14 Blind test on Bubnov v2 (names only)
+Protocol: `docs/blind_test_protocol_bubnov.md`, written before the download; detector frozen in a5da784. The files matched their published hashes. The script first stopped because the file layout was not the expected one; the reader was amended and committed before any score (52ca2de). Scoring ran once, after an exact reproduction of all frozen models, and the raw tables were committed before interpretation (48f254d). The data have names only, so this tests **Layer A, not the two-layer detector as a whole**.
+
+Share of distinct names flagged at 0.5, mean of five seeds (`blind_bubnov_runs.csv`). "Older models" are the frozen ones of section 5.11:
+
+| Class | Names | Layer A (final) | Older: selected LogReg / RF / XGBoost | Older: current LogReg / RF / XGBoost |
+|---|---|---|---|---|
+| dnscapy (**blind**) | 8,786 | 0.978 | 0.996 / 0.946 / 0.946 | 0.992 / 0.946 / 0.944 |
+| tuns (**blind**) | 8,755 | 0.567 (std 0.051) | 0.000 / 0.392 / 0.395 | 0.000 / 0.000 / 0.000 |
+| dns2tcp (seen tool) | 4,555 | 0.961 | 0.637 / 0.637 / 0.725 | 0.636 / 0.645 / 0.642 |
+| iodine (seen tool, damaged names) | 5,707 | 0.624 (std 0.067) | 0.002 / 0.149 / 0.095 | 0.004 / 0.007 / 0.010 |
+| regular: FPR, non-empty subdomain part | 8,033 | 0.031 | 0.033 / 0.000 / 0.000 | 0.026 / 0.017 / 0.017 |
+
+Against the expectations written before the download:
+- *tuns: at least 0.90.* **Not met**: 0.567.
+- *dnscapy: 0.5 to 0.9.* Exceeded (0.978), but the older models already reach 0.94 to 0.996, so this is not a gain of the new design.
+- *iodine and dns2tcp: at least 0.80 on long names, lower on short ones.* Met for dns2tcp (1.000 long, 0.892 short). **Not met** for iodine (0.622 long). The publisher replaced undecodable bytes in 98.9% of the iodine rows, so this says little about real iodine names.
+- *Regular names: FPR under 0.05 on non-empty subdomain parts.* Met on average (0.031), but it is 0.117 on regular names of 13 to 29 characters. 93% of the regular names have a subdomain part, so the average is not flattered by empty ones.
+
+Why tuns is missed (post hoc, from names and length bins; nothing was rescored): 60% of its distinct names are short numbered polls such as `r45773.tunnel`, and Layer A finds 27.9% of these against 100% of the long data-carrying names. dnscapy has the same kind of short names (`c.1.13093.tunnel`, 58.2% found), but they are only 5% of its names. This is the weakness already seen on Korving-F: single short polling names carry little evidence. The tunnel layer was built for this case, but these data cannot show whether it works.
+
+The selected Random Forest keeps a far lower FPR (0.04% against 3.1%) and finds fewer tunnel names. Layer A is meant as an input to Layer B, not as an alert by itself. The REVIEW threshold fitted on our data (0.99 to 0.995) sends 26.7% of regular and 60.1% of tuns names to REVIEW, which is not a usable workload.
+
+Limits: one capture setup with one domain per tool except iodine (three); regular names come from another source than the tunnels; names only. Recall counts distinct names, not tunnels noticed.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -354,8 +381,8 @@ Limits: iodine and dns2tcp shaped this design, so leave-one-tool-out is not a bl
 | H5 Acceptable cost | Supported | Except SHAP |
 
 ## 7. Limitations
-- Four tools in total (DNSExfiltrator, dnscat2, iodine, dns2tcp) and laboratory traffic only.
-- Short polling names are a blind spot of the models in sections 5.1 to 5.12: on iodine and dns2tcp most names are 8 to 10 characters before the domain and are missed (section 5.12). The two-layer detector (section 5.13) notices these tunnels from whole windows, but its tunnel layer has no blind test yet.
+- Six tools in total (DNSExfiltrator, dnscat2, iodine, dns2tcp; dnscapy and tuns as names only) and laboratory traffic only.
+- Short polling names are a blind spot of the models in sections 5.1 to 5.12: on iodine and dns2tcp most names are 8 to 10 characters before the domain and are missed (section 5.12). The two-layer detector (section 5.13) notices these tunnels from whole windows, but its tunnel layer has no blind test yet. On the blind names of section 5.14, Layer A alone still misses most short numbered names (72% for tuns).
 - The UFU tunnel traffic is idle polling without data, and 3.4 million names are near copies of each other. Its recall figures describe one traffic pattern, not a population of attacks.
 - CIC captures are cut at 96 bytes, so the visible name stops at 41 characters and the models are trained on that view.
 - CIC labels come from our own packet rule. UFU labels are the authors' capture scenarios.
@@ -363,7 +390,7 @@ Limits: iodine and dns2tcp shaped this design, so leave-one-tool-out is not a bl
 - Stress tests are synthetic feature perturbations. Policy B is tuned on perturbations of the same kind.
 - The encoding test (section 5.9) uses generated strings, not traffic from real tools; it shows that names made of ordinary words, without numbers, are not detected by these lexical features.
 - On CIC, long benign names (25 visible characters or more, 2.8% of benign test queries) have a false-positive rate of 1.2 to 1.8% with the full feature set, far above the headline FPR.
-- Detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation. Our own session detector (section 5.10) uses simple volume and entropy statistics per source and window; it did not generalise from CIC to UFU, and CIC has only 18 captures to split.
+- Except in sections 5.10 and 5.13, detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation. Our own session detector (section 5.10) uses simple volume and entropy statistics per source and window; it did not generalise from CIC to UFU, and CIC has only 18 captures to split.
 - The encoding-robust selection (section 5.11) used hex as a training encoding while it was known that dnscat2 is hex, so its UFU result is not a blind test. Its trees miss dictionary-word names, with or without a number.
 - The peer baseline for sessions could not be tested: UFU never has four active sources in one window.
 - Stateful features could not be reproduced (DNSDB lookups).

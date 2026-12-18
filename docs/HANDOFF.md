@@ -187,4 +187,8 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Pipeline: `build_tunnel_events` (isolated) -> `build_tunnel_windows` -> `two_layer_select` -> commit -> `two_layer_outer` -> commit -> `two_layer_summary`; `two_layer_final` writes the validation reference of the final detector (all four tools).
 - Result, suffix grouping: target met for all four tools; source-only: missed for iodine (CIC 1.32%) and dns2tcp (UFU 1.81%). Always report next to it that volume alone (`no_layer_a`) does as well at full speed.
 - Korving-F scenario ids are not unique (four dnscat2 ids in both groups): use `<group>/<id>`.
-- Next blind test: Bubnov v2, names only, `docs/blind_test_protocol_bubnov.md`. The files in its section 7 must not change before scoring.
+
+## 22. Bubnov v2 blind test (2026-12-18)
+- Order kept: freeze a5da784, download with published hashes, layout stop, amendment B1 52ca2de, one scoring run, raw results 48f254d, interpretation in report section 5.14.
+- Layer A: dnscapy 0.978, tuns 0.567 (expectation of 0.90 missed), FPR 0.031 on non-empty regular names. Cause: short numbered polls such as `r45773.tunnel`.
+- Bubnov v2 is now seen. Any change made because of it needs another unseen dataset. The tunnel layer (Layer B) has never had a blind test; it needs captures with time and client, and benign traffic from a real network.

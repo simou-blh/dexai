@@ -98,3 +98,7 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - 56bc211, 6a93db1: window tables, layers, selection, outer test, summary rules and Bubnov scripts, all before any result. Correction: the Korving blind scoring merged four pairs of dnscat2 scenarios with equal ids; raw results unchanged.
 - 483c897: locked selection (Logistic Regression in both layers, all folds). fd2c7ec: raw outer results, one run.
 - Result: all tunnels alerted for all four held-out tools; target met with suffix grouping, missed for iodine and dns2tcp with source-only grouping. Volume alone does as well at full speed.
+## Bubnov v2 blind test (2026-12-18)
+- a5da784: final detector frozen, exact reproduction checked. 52ca2de: amendment B1 (file layout), before any score. 48f254d: raw results of the single scoring run.
+- Result: dnscapy 0.978, tuns 0.567 (expected at least 0.90), regular FPR 0.031. Layer B not testable on names only.
+- Docs: report 5.13 and 5.14, FINDINGS 10 and 11, README findings 9 and 10 and commands, HANDOFF 21 and 22. Tests: 165 passed before every commit of the final code.

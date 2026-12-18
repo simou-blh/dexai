@@ -52,6 +52,7 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 7. **Synthetic hex and base32 training names remove the trees' dependence on `dnscat.`, but the test is not blind.** Model choices were locked on CIC plus generated names before UFU was scored. Without `dnscat.`, the selected Random Forest and XGBoost find 100% of tunnel names (before: 3% and 11%) at 0.1% FPR. Hex was chosen knowing that dnscat2 uses hex. The same models miss dictionary-word names.
 8. **The blind test on two new tools failed.** On Korving-F, the frozen models find about 21% of distinct iodine names and 1 to 4% of dns2tcp names. Most of these names are short polling messages, unlike the long names the models were trained on.
 9. **Judging a minute of traffic instead of one name notices every lab tunnel, mostly because of volume.** With each tool left out of training in turn, the two-layer detector alerts all tunnels of all four tools with under 1% false positives on benign windows (grouped by source and domain; grouped by source only, two tools miss that limit). The name layer matters mainly for slowed-down tunnels (synthetic). This is not a blind test, and real networks were not tested.
+10. **A second blind test, on names only, was half passed.** The frozen name layer flags 97.8% of dnscapy names but only 56.7% of tuns names (we expected at least 90%), with 3.1% false positives. It still misses most short numbered polling names. The tunnel layer has no blind test yet.
 
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
@@ -344,6 +345,15 @@ python -m src.experiments.robust_final
 python -m src.data.download_korving
 python -I scripts/run_isolated.py src.data.build_korving_table
 python -m src.experiments.blind_korving
+python -I scripts/run_isolated.py src.data.build_tunnel_events ufu
+python -I scripts/run_isolated.py src.data.build_tunnel_events korving
+python -m src.data.build_tunnel_windows
+python -m src.experiments.two_layer_select     # commit the selection before the next line
+python -m src.experiments.two_layer_outer      # runs once
+python -m src.experiments.two_layer_summary
+python -m src.experiments.two_layer_final
+python -m src.data.download_bubnov
+python -I scripts/run_isolated.py src.experiments.blind_bubnov   # runs once
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts

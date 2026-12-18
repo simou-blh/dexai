@@ -1,6 +1,6 @@
 # Blind-test protocol: Bubnov v2 (dnscapy, tuns)
 
-Status: amended once (section 8) after the download and before any score. **Sections 1 to 6 were written before any download.** Only the public metadata (file names, sizes, hashes, descriptions, licence) has been read. Changes must be committed, with the reason, before the first score.
+Status: **done; scored once (raw results 48f254d, report section 5.14).** Amended once (section 8) after the download and before any score. **Sections 1 to 6 were written before any download.** Only the public metadata (file names, sizes, hashes, descriptions, licence) has been read. Changes must be committed, with the reason, before the first score.
 
 ## 1. Data and licence
 - Y. Bubnov, "DNS Tunneling Queries for Binary Classification", Mendeley Data, version 2, 2021-10-04, doi:10.17632/mzn9hvdcxg.2. Licence **CC BY 4.0** (Mendeley public API, read 2026-12-18).
