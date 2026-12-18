@@ -4,185 +4,467 @@ Rows marked SYNTHETIC use injected dictionary-word names (offline; not real traf
 Per-query detector: session score = share of queries flagged (p >= 0.5).
 
 === WINDOW 10 s ===
-     data                        test        detector feature_set         model  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  n_pos_mean  n_neg_mean
-     real                    cic_test per_query_share           -        logreg       1.0000      0.0000    0.0006   0.0008        1.0000      2548.6      1622.2
-     real                    cic_test per_query_share           - random_forest       1.0000      0.0000    0.0001   0.0003        1.0000      2548.6      1622.2
-     real                    cic_test per_query_share           -       xgboost       1.0000      0.0000    0.0001   0.0003        1.0000      2548.6      1622.2
-     real                    cic_test         session    headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000      2548.6      1622.2
-     real                    cic_test         session    headline random_forest       1.0000      0.0000    0.0001   0.0003        1.0000      2548.6      1622.2
-     real                    cic_test         session    headline       xgboost       1.0000      0.0000    0.0001   0.0003        0.9999      2548.6      1622.2
-     real                    cic_test         session        full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000      2548.6      1622.2
-     real                    cic_test         session        full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000      2548.6      1622.2
-     real                    cic_test         session        full       xgboost       1.0000      0.0000    0.0002   0.0003        0.9999      2548.6      1622.2
-     real                     cic_val per_query_share           -        logreg       1.0000      0.0000    0.0005   0.0012        1.0000      1867.6      1790.8
-     real                     cic_val per_query_share           - random_forest       1.0000      0.0000    0.0003   0.0006        1.0000      1867.6      1790.8
-     real                     cic_val per_query_share           -       xgboost       1.0000      0.0000    0.0003   0.0006        1.0000      1867.6      1790.8
-     real                     cic_val         session    headline        logreg       0.9996      0.0003    0.0000   0.0000        1.0000      1867.6      1790.8
-     real                     cic_val         session    headline random_forest       0.9999      0.0003    0.0003   0.0006        1.0000      1867.6      1790.8
-     real                     cic_val         session    headline       xgboost       0.9999      0.0003    0.0000   0.0000        1.0000      1867.6      1790.8
-     real                     cic_val         session        full        logreg       0.9996      0.0003    0.0000   0.0000        1.0000      1867.6      1790.8
-     real                     cic_val         session        full random_forest       0.9999      0.0002    0.0000   0.0000        1.0000      1867.6      1790.8
-     real                     cic_val         session        full       xgboost       0.9999      0.0002    0.0001   0.0002        0.9999      1867.6      1790.8
-SYNTHETIC synthetic_words_same_timing per_query_share           -        logreg       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing per_query_share           - random_forest       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing per_query_share           -       xgboost       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline        logreg       0.9973      0.0022       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline random_forest       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline       xgboost       0.5144      0.4776       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing         session        full        logreg       0.9857      0.0054       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing         session        full random_forest       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC synthetic_words_same_timing         session        full       xgboost       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           -        logreg       0.0403      0.0240       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           - random_forest       0.0000      0.0000       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           -       xgboost       0.0003      0.0007       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline        logreg       0.0000      0.0000       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline random_forest       0.0076      0.0128       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline       xgboost       0.0016      0.0035       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full        logreg       0.0000      0.0000       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full random_forest       0.0094      0.0200       NaN      NaN           NaN      2218.0         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full       xgboost       0.0016      0.0035       NaN      NaN           NaN      2218.0         0.0
-     real                 ufu_matched per_query_share           -        logreg       0.9999      0.0000    0.0012   0.0000        0.9994    345703.0     80006.0
-     real                 ufu_matched per_query_share           - random_forest       0.9326      0.0238    0.0007   0.0003        0.9992    345703.0     80006.0
-     real                 ufu_matched per_query_share           -       xgboost       0.9080      0.1012    0.0003   0.0000        0.9996    345703.0     80006.0
-     real                 ufu_matched         session    headline        logreg       0.6908      0.1337    0.4261   0.3448        0.6090    345703.0     80006.0
-     real                 ufu_matched         session    headline random_forest       0.0002      0.0004    0.0003   0.0003        0.5646    345703.0     80006.0
-     real                 ufu_matched         session    headline       xgboost       0.5764      0.5261    0.0002   0.0003        0.6932    345703.0     80006.0
-     real                 ufu_matched         session        full        logreg       0.0437      0.0610    0.8183   0.2047        0.1372    345703.0     80006.0
-     real                 ufu_matched         session        full random_forest       0.0237      0.0531    0.0002   0.0000        0.9995    345703.0     80006.0
-     real                 ufu_matched         session        full       xgboost       0.0000      0.0000    0.0002   0.0000        0.6979    345703.0     80006.0
-     real               ufu_no_prefix per_query_share           -        logreg       0.9989      0.0019    0.0012   0.0000        0.9992    345703.0     80006.0
-     real               ufu_no_prefix per_query_share           - random_forest       0.0000      0.0000    0.0007   0.0003        0.3860    345703.0     80006.0
-     real               ufu_no_prefix per_query_share           -       xgboost       0.0097      0.0173    0.0003   0.0000        0.6760    345703.0     80006.0
-     real               ufu_no_prefix         session    headline        logreg       0.0000      0.0000    0.4261   0.3448        0.1248    345703.0     80006.0
-     real               ufu_no_prefix         session    headline random_forest       0.0000      0.0000    0.0003   0.0003        0.5136    345703.0     80006.0
-     real               ufu_no_prefix         session    headline       xgboost       0.0249      0.0557    0.0002   0.0003        0.1304    345703.0     80006.0
-     real               ufu_no_prefix         session        full        logreg       0.0000      0.0000    0.8183   0.2047        0.0280    345703.0     80006.0
-     real               ufu_no_prefix         session        full random_forest       0.0000      0.0000    0.0002   0.0000        0.4093    345703.0     80006.0
-     real               ufu_no_prefix         session        full       xgboost       0.0000      0.0000    0.0002   0.0000        0.4355    345703.0     80006.0
+     data                                            test              detector  feature_set         model  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  n_pos_mean  n_neg_mean
+     real                                        cic_test       per_query_share            -        logreg       1.0000      0.0000    0.0006   0.0008        1.0000      2548.6      1622.2
+     real                                        cic_test       per_query_share            - random_forest       1.0000      0.0000    0.0001   0.0003        1.0000      2548.6      1622.2
+     real                                        cic_test       per_query_share            -       xgboost       1.0000      0.0000    0.0001   0.0003        1.0000      2548.6      1622.2
+     real                                        cic_test               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000      2548.6      1622.2
+     real                                        cic_test               session     headline random_forest       1.0000      0.0000    0.0001   0.0003        1.0000      2548.6      1622.2
+     real                                        cic_test               session     headline       xgboost       1.0000      0.0000    0.0001   0.0003        0.9999      2548.6      1622.2
+     real                                        cic_test               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000      2548.6      1622.2
+     real                                        cic_test               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000      2548.6      1622.2
+     real                                        cic_test               session         full       xgboost       1.0000      0.0000    0.0002   0.0003        0.9999      2548.6      1622.2
+     real                                        cic_test               session relative_own        logreg       1.0000      0.0000    0.0004   0.0007        1.0000      2488.6      1592.2
+     real                                        cic_test               session relative_own random_forest       1.0000      0.0000    0.0003   0.0004        1.0000      2488.6      1592.2
+     real                                        cic_test               session relative_own       xgboost       0.9999      0.0002    0.0004   0.0007        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0006   0.0008        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]       per_query_share            - random_forest       1.0000      0.0000    0.0001   0.0003        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]       per_query_share            -       xgboost       1.0000      0.0000    0.0001   0.0003        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session     headline random_forest       1.0000      0.0000    0.0001   0.0003        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session     headline       xgboost       1.0000      0.0000    0.0001   0.0003        0.9999      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session         full       xgboost       1.0000      0.0000    0.0002   0.0003        0.9999      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session relative_own        logreg       1.0000      0.0000    0.0004   0.0007        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session relative_own random_forest       1.0000      0.0000    0.0003   0.0004        1.0000      2488.6      1592.2
+     real                    cic_test [own-baseline rows]               session relative_own       xgboost       0.9999      0.0002    0.0004   0.0007        1.0000      2488.6      1592.2
+     real                                         cic_val       per_query_share            -        logreg       1.0000      0.0000    0.0005   0.0012        1.0000      1867.6      1790.8
+     real                                         cic_val       per_query_share            - random_forest       1.0000      0.0000    0.0003   0.0006        1.0000      1867.6      1790.8
+     real                                         cic_val       per_query_share            -       xgboost       1.0000      0.0000    0.0003   0.0006        1.0000      1867.6      1790.8
+     real                                         cic_val               session     headline        logreg       0.9996      0.0003    0.0000   0.0000        1.0000      1867.6      1790.8
+     real                                         cic_val               session     headline random_forest       0.9999      0.0003    0.0003   0.0006        1.0000      1867.6      1790.8
+     real                                         cic_val               session     headline       xgboost       0.9999      0.0003    0.0000   0.0000        1.0000      1867.6      1790.8
+     real                                         cic_val               session         full        logreg       0.9996      0.0003    0.0000   0.0000        1.0000      1867.6      1790.8
+     real                                         cic_val               session         full random_forest       0.9999      0.0002    0.0000   0.0000        1.0000      1867.6      1790.8
+     real                                         cic_val               session         full       xgboost       0.9999      0.0002    0.0001   0.0002        0.9999      1867.6      1790.8
+     real                                         cic_val               session relative_own        logreg       0.9996      0.0004    0.0012   0.0014        1.0000      1807.6      1760.8
+     real                                         cic_val               session relative_own random_forest       0.9999      0.0003    0.0003   0.0006        1.0000      1807.6      1760.8
+     real                                         cic_val               session relative_own       xgboost       0.9992      0.0007    0.0143   0.0188        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0005   0.0012        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]       per_query_share            - random_forest       1.0000      0.0000    0.0003   0.0006        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]       per_query_share            -       xgboost       1.0000      0.0000    0.0003   0.0006        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session     headline        logreg       0.9996      0.0004    0.0000   0.0000        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session     headline random_forest       0.9999      0.0003    0.0003   0.0006        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session     headline       xgboost       0.9999      0.0003    0.0000   0.0000        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session         full        logreg       0.9996      0.0004    0.0000   0.0000        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session         full random_forest       0.9999      0.0002    0.0000   0.0000        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session         full       xgboost       0.9999      0.0002    0.0001   0.0002        0.9999      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session relative_own        logreg       0.9996      0.0004    0.0012   0.0014        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session relative_own random_forest       0.9999      0.0003    0.0003   0.0006        1.0000      1807.6      1760.8
+     real                     cic_val [own-baseline rows]               session relative_own       xgboost       0.9992      0.0007    0.0143   0.0188        1.0000      1807.6      1760.8
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline        logreg       0.9973      0.0022       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline       xgboost       0.5144      0.4776       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full        logreg       0.9857      0.0054       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN      2548.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own        logreg       0.1062      0.1259       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own       xgboost       0.7674      0.4254       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline        logreg       0.9972      0.0023       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline       xgboost       0.5136      0.4770       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full        logreg       0.9856      0.0054       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own        logreg       0.1062      0.1259       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own       xgboost       0.7674      0.4254       NaN      NaN           NaN      2488.6         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            -        logreg       0.0403      0.0240       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            -       xgboost       0.0003      0.0007       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline        logreg       0.0000      0.0000       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline random_forest       0.0076      0.0128       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline       xgboost       0.0016      0.0035       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full        logreg       0.0000      0.0000       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full random_forest       0.0094      0.0200       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full       xgboost       0.0016      0.0035       NaN      NaN           NaN      2218.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own        logreg       0.3402      0.1993       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own random_forest       0.0182      0.0366       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own       xgboost       0.4100      0.2562       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            -        logreg       0.0406      0.0240       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline        logreg       0.0000      0.0000       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline random_forest       0.0076      0.0135       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline       xgboost       0.0016      0.0037       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full        logreg       0.0000      0.0000       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full random_forest       0.0095      0.0202       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full       xgboost       0.0016      0.0037       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own        logreg       0.3402      0.1993       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own random_forest       0.0182      0.0366       NaN      NaN           NaN      2158.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own       xgboost       0.4100      0.2562       NaN      NaN           NaN      2158.0         0.0
+     real                                     ufu_matched       per_query_share            -        logreg       0.9999      0.0000    0.0012   0.0000        0.9994    345703.0     80006.0
+     real                                     ufu_matched       per_query_share            - random_forest       0.9326      0.0238    0.0007   0.0003        0.9992    345703.0     80006.0
+     real                                     ufu_matched       per_query_share            -       xgboost       0.9080      0.1012    0.0003   0.0000        0.9996    345703.0     80006.0
+     real                                     ufu_matched               session     headline        logreg       0.6908      0.1337    0.4261   0.3448        0.6090    345703.0     80006.0
+     real                                     ufu_matched               session     headline random_forest       0.0002      0.0004    0.0003   0.0003        0.5646    345703.0     80006.0
+     real                                     ufu_matched               session     headline       xgboost       0.5764      0.5261    0.0002   0.0003        0.6932    345703.0     80006.0
+     real                                     ufu_matched               session         full        logreg       0.0437      0.0610    0.8183   0.2047        0.1372    345703.0     80006.0
+     real                                     ufu_matched               session         full random_forest       0.0237      0.0531    0.0002   0.0000        0.9995    345703.0     80006.0
+     real                                     ufu_matched               session         full       xgboost       0.0000      0.0000    0.0002   0.0000        0.6979    345703.0     80006.0
+     real                                     ufu_matched               session relative_own        logreg       0.5737      0.3833    0.0002   0.0000        0.9998    345584.0     78193.0
+     real                                     ufu_matched               session relative_own random_forest       0.0293      0.0656    0.0001   0.0001        0.9520    345584.0     78193.0
+     real                                     ufu_matched               session relative_own       xgboost       0.7804      0.4364    0.0642   0.1433        0.9976    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            -        logreg       0.9999      0.0000    0.0003   0.0000        0.9999    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            - random_forest       0.9326      0.0238    0.0001   0.0001        0.9999    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            -       xgboost       0.9080      0.1012    0.0000   0.0000        0.9998    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session     headline        logreg       0.6908      0.1337    0.4349   0.3520        0.6010    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session     headline random_forest       0.0002      0.0004    0.0000   0.0001        0.5646    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session     headline       xgboost       0.5764      0.5261    0.0001   0.0003        0.6932    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session         full        logreg       0.0438      0.0610    0.8351   0.2090        0.1195    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session         full random_forest       0.0238      0.0531    0.0000   0.0000        0.9999    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session         full       xgboost       0.0000      0.0000    0.0000   0.0000        0.6980    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session relative_own        logreg       0.5737      0.3833    0.0002   0.0000        0.9998    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session relative_own random_forest       0.0293      0.0656    0.0001   0.0001        0.9520    345584.0     78193.0
+     real                 ufu_matched [own-baseline rows]               session relative_own       xgboost       0.7804      0.4364    0.0642   0.1433        0.9976    345584.0     78193.0
+     real                                     ufu_matched peer_zscore_untrained     z >= 2.0   z_rate_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
+     real                                     ufu_matched peer_zscore_untrained     z >= 2.0 z_unique_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
+     real                                   ufu_no_prefix       per_query_share            -        logreg       0.9989      0.0019    0.0012   0.0000        0.9992    345703.0     80006.0
+     real                                   ufu_no_prefix       per_query_share            - random_forest       0.0000      0.0000    0.0007   0.0003        0.3860    345703.0     80006.0
+     real                                   ufu_no_prefix       per_query_share            -       xgboost       0.0097      0.0173    0.0003   0.0000        0.6760    345703.0     80006.0
+     real                                   ufu_no_prefix               session     headline        logreg       0.0000      0.0000    0.4261   0.3448        0.1248    345703.0     80006.0
+     real                                   ufu_no_prefix               session     headline random_forest       0.0000      0.0000    0.0003   0.0003        0.5136    345703.0     80006.0
+     real                                   ufu_no_prefix               session     headline       xgboost       0.0249      0.0557    0.0002   0.0003        0.1304    345703.0     80006.0
+     real                                   ufu_no_prefix               session         full        logreg       0.0000      0.0000    0.8183   0.2047        0.0280    345703.0     80006.0
+     real                                   ufu_no_prefix               session         full random_forest       0.0000      0.0000    0.0002   0.0000        0.4093    345703.0     80006.0
+     real                                   ufu_no_prefix               session         full       xgboost       0.0000      0.0000    0.0002   0.0000        0.4355    345703.0     80006.0
+     real                                   ufu_no_prefix               session relative_own        logreg       0.0001      0.0001    0.0002   0.0000        0.7378    345584.0     78193.0
+     real                                   ufu_no_prefix               session relative_own random_forest       0.0000      0.0000    0.0001   0.0001        0.5029    345584.0     78193.0
+     real                                   ufu_no_prefix               session relative_own       xgboost       0.2029      0.3877    0.0642   0.1433        0.9131    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            -        logreg       0.9989      0.0019    0.0003   0.0000        0.9999    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000    0.0001   0.0001        0.3813    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            -       xgboost       0.0097      0.0173    0.0000   0.0000        0.6739    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline        logreg       0.0000      0.0000    0.4349   0.3520        0.1067    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline random_forest       0.0000      0.0000    0.0000   0.0001        0.5136    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline       xgboost       0.0250      0.0558    0.0001   0.0003        0.1269    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session         full        logreg       0.0000      0.0000    0.8351   0.2090        0.0080    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session         full random_forest       0.0000      0.0000    0.0000   0.0000        0.3980    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session         full       xgboost       0.0000      0.0000    0.0000   0.0000        0.4305    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own        logreg       0.0001      0.0001    0.0002   0.0000        0.7378    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own random_forest       0.0000      0.0000    0.0001   0.0001        0.5029    345584.0     78193.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own       xgboost       0.2029      0.3877    0.0642   0.1433        0.9131    345584.0     78193.0
+     real                                   ufu_no_prefix peer_zscore_untrained     z >= 2.0   z_rate_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
+     real                                   ufu_no_prefix peer_zscore_untrained     z >= 2.0 z_unique_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
 
 === WINDOW 60 s (headline) ===
-     data                        test        detector feature_set         model  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  n_pos_mean  n_neg_mean
-     real                    cic_test per_query_share           -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test per_query_share           - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test per_query_share           -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test         session    headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test         session    headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test         session    headline       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test         session        full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test         session        full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                    cic_test         session        full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
-     real                     cic_val per_query_share           -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val per_query_share           - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val per_query_share           -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val         session    headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val         session    headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val         session    headline       xgboost       0.9996      0.0010    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val         session        full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val         session        full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
-     real                     cic_val         session        full       xgboost       0.9996      0.0010    0.0000   0.0000        0.9998       311.8       365.8
-SYNTHETIC synthetic_words_same_timing per_query_share           -        logreg       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing per_query_share           - random_forest       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing per_query_share           -       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline        logreg       0.9985      0.0015       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline random_forest       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline       xgboost       0.8200      0.3193       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing         session        full        logreg       0.9948      0.0062       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing         session        full random_forest       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC synthetic_words_same_timing         session        full       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           -        logreg       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           - random_forest       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           -       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline        logreg       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline random_forest       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full        logreg       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full random_forest       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
-     real                 ufu_matched per_query_share           -        logreg       1.0000      0.0000    0.0062   0.0001        0.9965     57626.0     14979.0
-     real                 ufu_matched per_query_share           - random_forest       0.9872      0.0086    0.0039   0.0019        0.9961     57626.0     14979.0
-     real                 ufu_matched per_query_share           -       xgboost       0.9472      0.0894    0.0014   0.0002        0.9986     57626.0     14979.0
-     real                 ufu_matched         session    headline        logreg       0.9992      0.0005    0.6045   0.3452        0.6547     57626.0     14979.0
-     real                 ufu_matched         session    headline random_forest       0.0000      0.0000    0.0010   0.0000        0.6488     57626.0     14979.0
-     real                 ufu_matched         session    headline       xgboost       0.0000      0.0000    0.0000   0.0000        0.4018     57626.0     14979.0
-     real                 ufu_matched         session        full        logreg       0.9657      0.0161    0.7246   0.2804        0.4472     57626.0     14979.0
-     real                 ufu_matched         session        full random_forest       0.0000      0.0000    0.0010   0.0002        0.9983     57626.0     14979.0
-     real                 ufu_matched         session        full       xgboost       0.0000      0.0000    0.0012   0.0000        0.4994     57626.0     14979.0
-     real               ufu_no_prefix per_query_share           -        logreg       1.0000      0.0000    0.0062   0.0001        0.9943     57626.0     14979.0
-     real               ufu_no_prefix per_query_share           - random_forest       0.0000      0.0000    0.0039   0.0019        0.6183     57626.0     14979.0
-     real               ufu_no_prefix per_query_share           -       xgboost       0.0000      0.0000    0.0014   0.0002        0.9037     57626.0     14979.0
-     real               ufu_no_prefix         session    headline        logreg       0.4061      0.3195    0.6045   0.3452        0.4148     57626.0     14979.0
-     real               ufu_no_prefix         session    headline random_forest       0.0000      0.0000    0.0010   0.0000        0.6490     57626.0     14979.0
-     real               ufu_no_prefix         session    headline       xgboost       0.0000      0.0000    0.0000   0.0000        0.0859     57626.0     14979.0
-     real               ufu_no_prefix         session        full        logreg       0.0000      0.0000    0.7246   0.2804        0.1849     57626.0     14979.0
-     real               ufu_no_prefix         session        full random_forest       0.0000      0.0000    0.0010   0.0002        0.1276     57626.0     14979.0
-     real               ufu_no_prefix         session        full       xgboost       0.0000      0.0000    0.0012   0.0000        0.4994     57626.0     14979.0
+     data                                            test              detector  feature_set         model  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  n_pos_mean  n_neg_mean
+     real                                        cic_test       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test               session     headline       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test               session         full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       425.6       281.2
+     real                                        cic_test               session relative_own        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                                        cic_test               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                                        cic_test               session relative_own       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session     headline       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session         full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session relative_own        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                    cic_test [own-baseline rows]               session relative_own       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       367.2       250.6
+     real                                         cic_val       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val               session     headline       xgboost       0.9996      0.0010    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       311.8       365.8
+     real                                         cic_val               session         full       xgboost       0.9996      0.0010    0.0000   0.0000        0.9998       311.8       365.8
+     real                                         cic_val               session relative_own        logreg       1.0000      0.0000    0.0056   0.0126        1.0000       253.4       335.2
+     real                                         cic_val               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                                         cic_val               session relative_own       xgboost       0.9995      0.0011    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session     headline       xgboost       0.9995      0.0011    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session         full       xgboost       0.9995      0.0011    0.0000   0.0000        0.9998       253.4       335.2
+     real                     cic_val [own-baseline rows]               session relative_own        logreg       1.0000      0.0000    0.0056   0.0126        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000       253.4       335.2
+     real                     cic_val [own-baseline rows]               session relative_own       xgboost       0.9995      0.0011    0.0000   0.0000        1.0000       253.4       335.2
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline        logreg       0.9985      0.0015       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline       xgboost       0.8200      0.3193       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full        logreg       0.9948      0.0062       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.6         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own        logreg       0.0513      0.1003       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own       xgboost       0.5273      0.4945       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline        logreg       0.9989      0.0017       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline       xgboost       0.8193      0.3208       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full        logreg       0.9923      0.0123       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own        logreg       0.0513      0.1003       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own       xgboost       0.5273      0.4945       NaN      NaN           NaN       367.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline        logreg       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full        logreg       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN       425.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own        logreg       0.1771      0.1707       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own       xgboost       0.2137      0.2240       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline        logreg       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline       xgboost       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full        logreg       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own        logreg       0.1771      0.1707       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN       367.0         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own       xgboost       0.2137      0.2240       NaN      NaN           NaN       367.0         0.0
+     real                                     ufu_matched       per_query_share            -        logreg       1.0000      0.0000    0.0062   0.0001        0.9965     57626.0     14979.0
+     real                                     ufu_matched       per_query_share            - random_forest       0.9872      0.0086    0.0039   0.0019        0.9961     57626.0     14979.0
+     real                                     ufu_matched       per_query_share            -       xgboost       0.9472      0.0894    0.0014   0.0002        0.9986     57626.0     14979.0
+     real                                     ufu_matched               session     headline        logreg       0.9992      0.0005    0.6045   0.3452        0.6547     57626.0     14979.0
+     real                                     ufu_matched               session     headline random_forest       0.0000      0.0000    0.0010   0.0000        0.6488     57626.0     14979.0
+     real                                     ufu_matched               session     headline       xgboost       0.0000      0.0000    0.0000   0.0000        0.4018     57626.0     14979.0
+     real                                     ufu_matched               session         full        logreg       0.9657      0.0161    0.7246   0.2804        0.4472     57626.0     14979.0
+     real                                     ufu_matched               session         full random_forest       0.0000      0.0000    0.0010   0.0002        0.9983     57626.0     14979.0
+     real                                     ufu_matched               session         full       xgboost       0.0000      0.0000    0.0012   0.0000        0.4994     57626.0     14979.0
+     real                                     ufu_matched               session relative_own        logreg       0.5783      0.5193    0.0009   0.0001        0.9962     57507.0     13191.0
+     real                                     ufu_matched               session relative_own random_forest       0.0000      0.0000    0.0004   0.0003        0.9992     57507.0     13191.0
+     real                                     ufu_matched               session relative_own       xgboost       0.2003      0.2373    0.0000   0.0000        0.9997     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0011   0.0000        0.9994     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            - random_forest       0.9872      0.0086    0.0005   0.0004        0.9995     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            -       xgboost       0.9472      0.0894    0.0001   0.0001        0.9999     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session     headline        logreg       0.9992      0.0005    0.6757   0.3873        0.6142     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session     headline random_forest       0.0000      0.0000    0.0001   0.0000        0.6107     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session     headline       xgboost       0.0000      0.0000    0.0000   0.0000        0.3310     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session         full        logreg       0.9658      0.0161    0.8101   0.3142        0.3837     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session         full random_forest       0.0000      0.0000    0.0000   0.0000        0.9997     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session         full       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session relative_own        logreg       0.5783      0.5193    0.0009   0.0001        0.9962     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session relative_own random_forest       0.0000      0.0000    0.0004   0.0003        0.9992     57507.0     13191.0
+     real                 ufu_matched [own-baseline rows]               session relative_own       xgboost       0.2003      0.2373    0.0000   0.0000        0.9997     57507.0     13191.0
+     real                                     ufu_matched peer_zscore_untrained     z >= 2.0   z_rate_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
+     real                                     ufu_matched peer_zscore_untrained     z >= 2.0 z_unique_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
+     real                                   ufu_no_prefix       per_query_share            -        logreg       1.0000      0.0000    0.0062   0.0001        0.9943     57626.0     14979.0
+     real                                   ufu_no_prefix       per_query_share            - random_forest       0.0000      0.0000    0.0039   0.0019        0.6183     57626.0     14979.0
+     real                                   ufu_no_prefix       per_query_share            -       xgboost       0.0000      0.0000    0.0014   0.0002        0.9037     57626.0     14979.0
+     real                                   ufu_no_prefix               session     headline        logreg       0.4061      0.3195    0.6045   0.3452        0.4148     57626.0     14979.0
+     real                                   ufu_no_prefix               session     headline random_forest       0.0000      0.0000    0.0010   0.0000        0.6490     57626.0     14979.0
+     real                                   ufu_no_prefix               session     headline       xgboost       0.0000      0.0000    0.0000   0.0000        0.0859     57626.0     14979.0
+     real                                   ufu_no_prefix               session         full        logreg       0.0000      0.0000    0.7246   0.2804        0.1849     57626.0     14979.0
+     real                                   ufu_no_prefix               session         full random_forest       0.0000      0.0000    0.0010   0.0002        0.1276     57626.0     14979.0
+     real                                   ufu_no_prefix               session         full       xgboost       0.0000      0.0000    0.0012   0.0000        0.4994     57626.0     14979.0
+     real                                   ufu_no_prefix               session relative_own        logreg       0.0000      0.0000    0.0009   0.0001        0.5045     57507.0     13191.0
+     real                                   ufu_no_prefix               session relative_own random_forest       0.0000      0.0000    0.0004   0.0003        0.9989     57507.0     13191.0
+     real                                   ufu_no_prefix               session relative_own       xgboost       0.0000      0.0000    0.0000   0.0000        0.9380     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0011   0.0000        0.9991     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000    0.0005   0.0004        0.5879     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            -       xgboost       0.0000      0.0000    0.0001   0.0001        0.8971     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline        logreg       0.4065      0.3198    0.6757   0.3873        0.3458     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline random_forest       0.0000      0.0000    0.0001   0.0000        0.6109     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline       xgboost       0.0000      0.0000    0.0000   0.0000        0.0188     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session         full        logreg       0.0000      0.0000    0.8101   0.3142        0.0891     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session         full random_forest       0.0000      0.0000    0.0000   0.0000        0.0284     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session         full       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own        logreg       0.0000      0.0000    0.0009   0.0001        0.5045     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own random_forest       0.0000      0.0000    0.0004   0.0003        0.9989     57507.0     13191.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own       xgboost       0.0000      0.0000    0.0000   0.0000        0.9380     57507.0     13191.0
+     real                                   ufu_no_prefix peer_zscore_untrained     z >= 2.0   z_rate_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
+     real                                   ufu_no_prefix peer_zscore_untrained     z >= 2.0 z_unique_peer          NaN         NaN       NaN      NaN           NaN         0.0         0.0
 
 === WINDOW 300 s ===
-     data                        test        detector feature_set         model  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  n_pos_mean  n_neg_mean
-     real                    cic_test per_query_share           -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test per_query_share           - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test per_query_share           -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test         session    headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test         session    headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test         session    headline       xgboost       0.9948      0.0116    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test         session        full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test         session        full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                    cic_test         session        full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
-     real                     cic_val per_query_share           -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val per_query_share           - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val per_query_share           -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val         session    headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val         session    headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val         session    headline       xgboost       0.9936      0.0143    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val         session        full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val         session        full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-     real                     cic_val         session        full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
-SYNTHETIC synthetic_words_same_timing per_query_share           -        logreg       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing per_query_share           - random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing per_query_share           -       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline        logreg       0.9874      0.0177       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline random_forest       0.1117      0.2497       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing         session    headline       xgboost       0.2000      0.4472       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing         session        full        logreg       0.9706      0.0276       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing         session        full random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC synthetic_words_same_timing         session        full       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           -        logreg       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           - random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten per_query_share           -       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline        logreg       0.0584      0.1306       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session    headline       xgboost       0.1241      0.2775       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full        logreg       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-SYNTHETIC  synthetic_words_one_in_ten         session        full       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
-     real                 ufu_matched per_query_share           -        logreg       0.9999      0.0000    0.0199   0.0003        0.9853     11533.0      4552.0
-     real                 ufu_matched per_query_share           - random_forest       0.9991      0.0010    0.0130   0.0061        0.9874     11533.0      4552.0
-     real                 ufu_matched per_query_share           -       xgboost       0.9667      0.0639    0.0046   0.0008        0.9956     11533.0      4552.0
-     real                 ufu_matched         session    headline        logreg       0.9993      0.0002    0.2285   0.3125        0.8233     11533.0      4552.0
-     real                 ufu_matched         session    headline random_forest       0.0000      0.0000    0.0033   0.0001        0.4256     11533.0      4552.0
-     real                 ufu_matched         session    headline       xgboost       0.0093      0.0208    0.0000   0.0001        0.6981     11533.0      4552.0
-     real                 ufu_matched         session        full        logreg       0.7873      0.4402    0.1802   0.2485        0.8371     11533.0      4552.0
-     real                 ufu_matched         session        full random_forest       0.0000      0.0000    0.0037   0.0000        0.9944     11533.0      4552.0
-     real                 ufu_matched         session        full       xgboost       0.0000      0.0000    0.0016   0.0022        0.4992     11533.0      4552.0
-     real               ufu_no_prefix per_query_share           -        logreg       0.9999      0.0000    0.0199   0.0003        0.9808     11533.0      4552.0
-     real               ufu_no_prefix per_query_share           - random_forest       0.0000      0.0000    0.0130   0.0061        0.8023     11533.0      4552.0
-     real               ufu_no_prefix per_query_share           -       xgboost       0.0001      0.0001    0.0046   0.0008        0.9678     11533.0      4552.0
-     real               ufu_no_prefix         session    headline        logreg       0.5012      0.4783    0.2285   0.3125        0.7711     11533.0      4552.0
-     real               ufu_no_prefix         session    headline random_forest       0.0000      0.0000    0.0033   0.0001        0.4256     11533.0      4552.0
-     real               ufu_no_prefix         session    headline       xgboost       0.0000      0.0000    0.0000   0.0001        0.4621     11533.0      4552.0
-     real               ufu_no_prefix         session        full        logreg       0.0000      0.0000    0.1802   0.2485        0.5479     11533.0      4552.0
-     real               ufu_no_prefix         session        full random_forest       0.0000      0.0000    0.0037   0.0000        0.4213     11533.0      4552.0
-     real               ufu_no_prefix         session        full       xgboost       0.0000      0.0000    0.0016   0.0022        0.4992     11533.0      4552.0
+     data                                            test              detector  feature_set         model  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  n_pos_mean  n_neg_mean
+     real                                        cic_test       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test               session     headline       xgboost       0.9948      0.0116    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test               session         full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        86.2        61.0
+     real                                        cic_test               session relative_own        logreg       1.0000      0.0000    0.0047   0.0104        1.0000        41.4        30.4
+     real                                        cic_test               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                                        cic_test               session relative_own       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session     headline       xgboost       0.9940      0.0119    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session         full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session relative_own        logreg       1.0000      0.0000    0.0047   0.0104        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                    cic_test [own-baseline rows]               session relative_own       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        41.4        30.4
+     real                                         cic_val       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val               session     headline       xgboost       0.9936      0.0143    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val               session         full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        63.6       110.0
+     real                                         cic_val               session relative_own        logreg       1.0000      0.0000    0.1106   0.1131        1.0000        23.4        72.6
+     real                                         cic_val               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                                         cic_val               session relative_own       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]       per_query_share            - random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]       per_query_share            -       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session     headline        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session     headline random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session     headline       xgboost       0.9913      0.0194    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session         full        logreg       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session         full random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session         full       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session relative_own        logreg       1.0000      0.0000    0.1106   0.1131        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session relative_own random_forest       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+     real                     cic_val [own-baseline rows]               session relative_own       xgboost       1.0000      0.0000    0.0000   0.0000        1.0000        23.4        72.6
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline        logreg       0.9874      0.0177       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline random_forest       0.1117      0.2497       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session     headline       xgboost       0.2000      0.4472       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full        logreg       0.9706      0.0276       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own        logreg       0.7282      0.4856       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC                     synthetic_words_same_timing               session relative_own       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline        logreg       0.9940      0.0119       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline random_forest       0.1369      0.2738       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session     headline       xgboost       0.2500      0.5000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full        logreg       0.9755      0.0183       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own        logreg       0.7282      0.4856       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC synthetic_words_same_timing [own-baseline rows]               session relative_own       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline        logreg       0.0584      0.1306       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session     headline       xgboost       0.1241      0.2775       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full        logreg       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN        86.2         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own        logreg       0.6177      0.4289       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC                      synthetic_words_one_in_ten               session relative_own       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            -        logreg       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]       per_query_share            -       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline        logreg       0.0844      0.1688       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session     headline       xgboost       0.1429      0.2857       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full        logreg       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session         full       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own        logreg       0.6177      0.4289       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own random_forest       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+SYNTHETIC  synthetic_words_one_in_ten [own-baseline rows]               session relative_own       xgboost       0.0000      0.0000       NaN      NaN           NaN        41.4         0.0
+     real                                     ufu_matched       per_query_share            -        logreg       0.9999      0.0000    0.0199   0.0003        0.9853     11533.0      4552.0
+     real                                     ufu_matched       per_query_share            - random_forest       0.9991      0.0010    0.0130   0.0061        0.9874     11533.0      4552.0
+     real                                     ufu_matched       per_query_share            -       xgboost       0.9667      0.0639    0.0046   0.0008        0.9956     11533.0      4552.0
+     real                                     ufu_matched               session     headline        logreg       0.9993      0.0002    0.2285   0.3125        0.8233     11533.0      4552.0
+     real                                     ufu_matched               session     headline random_forest       0.0000      0.0000    0.0033   0.0001        0.4256     11533.0      4552.0
+     real                                     ufu_matched               session     headline       xgboost       0.0093      0.0208    0.0000   0.0001        0.6981     11533.0      4552.0
+     real                                     ufu_matched               session         full        logreg       0.7873      0.4402    0.1802   0.2485        0.8371     11533.0      4552.0
+     real                                     ufu_matched               session         full random_forest       0.0000      0.0000    0.0037   0.0000        0.9944     11533.0      4552.0
+     real                                     ufu_matched               session         full       xgboost       0.0000      0.0000    0.0016   0.0022        0.4992     11533.0      4552.0
+     real                                     ufu_matched               session relative_own        logreg       0.5999      0.5476    0.0041   0.0005        0.9961     11427.0      2766.0
+     real                                     ufu_matched               session relative_own random_forest       0.0000      0.0000    0.0004   0.0000        0.9981     11427.0      2766.0
+     real                                     ufu_matched               session relative_own       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0047   0.0000        0.9967     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            - random_forest       0.9992      0.0010    0.0025   0.0020        0.9977     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]       per_query_share            -       xgboost       0.9667      0.0640    0.0005   0.0003        0.9995     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session     headline        logreg       0.9994      0.0001    0.3498   0.4788        0.7330     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session     headline random_forest       0.0000      0.0000    0.0004   0.0000        0.1251     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session     headline       xgboost       0.0094      0.0209    0.0000   0.0000        0.6996     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session         full        logreg       0.7874      0.4403    0.2623   0.3811        0.7627     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session         full random_forest       0.0000      0.0000    0.0000   0.0000        0.9985     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session         full       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session relative_own        logreg       0.5999      0.5476    0.0041   0.0005        0.9961     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session relative_own random_forest       0.0000      0.0000    0.0004   0.0000        0.9981     11427.0      2766.0
+     real                 ufu_matched [own-baseline rows]               session relative_own       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     11427.0      2766.0
+     real                                     ufu_matched peer_zscore_untrained     z >= 2.0   z_rate_peer       1.0000         NaN    0.1071      NaN        0.8929         5.0        28.0
+     real                                     ufu_matched peer_zscore_untrained     z >= 2.0 z_unique_peer       1.0000         NaN    0.1071      NaN        0.9214         5.0        28.0
+     real                                   ufu_no_prefix       per_query_share            -        logreg       0.9999      0.0000    0.0199   0.0003        0.9808     11533.0      4552.0
+     real                                   ufu_no_prefix       per_query_share            - random_forest       0.0000      0.0000    0.0130   0.0061        0.8023     11533.0      4552.0
+     real                                   ufu_no_prefix       per_query_share            -       xgboost       0.0001      0.0001    0.0046   0.0008        0.9678     11533.0      4552.0
+     real                                   ufu_no_prefix               session     headline        logreg       0.5012      0.4783    0.2285   0.3125        0.7711     11533.0      4552.0
+     real                                   ufu_no_prefix               session     headline random_forest       0.0000      0.0000    0.0033   0.0001        0.4256     11533.0      4552.0
+     real                                   ufu_no_prefix               session     headline       xgboost       0.0000      0.0000    0.0000   0.0001        0.4621     11533.0      4552.0
+     real                                   ufu_no_prefix               session         full        logreg       0.0000      0.0000    0.1802   0.2485        0.5479     11533.0      4552.0
+     real                                   ufu_no_prefix               session         full random_forest       0.0000      0.0000    0.0037   0.0000        0.4213     11533.0      4552.0
+     real                                   ufu_no_prefix               session         full       xgboost       0.0000      0.0000    0.0016   0.0022        0.4992     11533.0      4552.0
+     real                                   ufu_no_prefix               session relative_own        logreg       0.0000      0.0001    0.0041   0.0005        0.6414     11427.0      2766.0
+     real                                   ufu_no_prefix               session relative_own random_forest       0.0000      0.0000    0.0004   0.0000        0.9979     11427.0      2766.0
+     real                                   ufu_no_prefix               session relative_own       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            -        logreg       1.0000      0.0000    0.0047   0.0000        0.9957     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            - random_forest       0.0000      0.0000    0.0025   0.0020        0.7113     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]       per_query_share            -       xgboost       0.0001      0.0001    0.0005   0.0003        0.9567     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline        logreg       0.5025      0.4790    0.3498   0.4788        0.6496     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline random_forest       0.0000      0.0000    0.0004   0.0000        0.1251     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session     headline       xgboost       0.0000      0.0000    0.0000   0.0000        0.3478     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session         full        logreg       0.0000      0.0000    0.2623   0.3811        0.3143     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session         full random_forest       0.0000      0.0000    0.0000   0.0000        0.1251     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session         full       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own        logreg       0.0000      0.0001    0.0041   0.0005        0.6414     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own random_forest       0.0000      0.0000    0.0004   0.0000        0.9979     11427.0      2766.0
+     real               ufu_no_prefix [own-baseline rows]               session relative_own       xgboost       0.0000      0.0000    0.0000   0.0000        0.5000     11427.0      2766.0
+     real                                   ufu_no_prefix peer_zscore_untrained     z >= 2.0   z_rate_peer       1.0000         NaN    0.1071      NaN        0.8929         5.0        28.0
+     real                                   ufu_no_prefix peer_zscore_untrained     z >= 2.0 z_unique_peer       1.0000         NaN    0.1071      NaN        0.9214         5.0        28.0
 
 === MEAN SESSION FEATURES (window 60 s; CIC: all captures) ===
- label  log_unique_names  log_query_rate  entropy_mean  entropy_std  length_mean  length_std  numeric_first_share  n_events                                              dataset  sessions
-     0             3.943           0.884         3.078        0.342       15.061       4.072                0.002    90.582                                                  CIC      1909
-     1             4.776           1.087         4.467        0.139       40.958       0.341                0.997   117.970                                                  CIC      2138
-     1             4.764           1.079         3.808        0.142       40.964       0.367                0.000   116.627 synthetic_words_same_timing (test captures, seed 42)       319
-     1             2.499           0.177         3.796        0.144       40.646       1.101                0.000    11.671  synthetic_words_one_in_ten (test captures, seed 42)       319
-     0             5.582           2.703         3.463        0.374       28.727       9.698                0.082  1217.821                                          UFU matched     14979
-     1             4.108           0.692         3.880        0.109       40.976       0.124                0.000    59.916                                          UFU matched     57626
-     0             5.582           2.703         3.463        0.374       28.727       9.698                0.082  1217.821                                        UFU no_prefix     14979
-     1             4.108           0.692         3.634        0.123       33.987       0.068                0.000    59.916                                        UFU no_prefix     57626
+ label  log_unique_names  log_query_rate  entropy_mean  entropy_std  length_mean  length_std  numeric_first_share  z_rate_own  z_unique_own  z_rate_peer  z_unique_peer  n_events  own_baseline_share                                              dataset  sessions
+     0             3.943           0.884         3.078        0.342       15.061       4.072                0.002      -0.128        -0.232          NaN            NaN    90.582               0.904                                                  CIC      1909
+     1             4.776           1.087         4.467        0.139       40.958       0.341                0.997      -0.020        -0.039          NaN            NaN   117.970               0.847                                                  CIC      2138
+     1             4.764           1.079         3.808        0.142       40.964       0.367                0.000      -0.053        -0.106          NaN            NaN   116.627               0.812 synthetic_words_same_timing (test captures, seed 42)       319
+     1             2.499           0.177         3.796        0.144       40.646       1.101                0.000      -0.022        -0.084          NaN            NaN    11.671               0.812  synthetic_words_one_in_ten (test captures, seed 42)       319
+     0             5.582           2.703         3.463        0.374       28.727       9.698                0.082      -0.011        -0.014          NaN            NaN  1217.821               0.881                                          UFU matched     14979
+     1             4.108           0.692         3.880        0.109       40.976       0.124                0.000      -0.000        -0.002          NaN            NaN    59.916               0.998                                          UFU matched     57626
+     0             5.582           2.703         3.463        0.374       28.727       9.698                0.082      -0.011        -0.014          NaN            NaN  1217.821               0.881                                        UFU no_prefix     14979
+     1             4.108           0.692         3.634        0.123       33.987       0.068                0.000      -0.000        -0.002          NaN            NaN    59.916               0.998                                        UFU no_prefix     57626
 
 SYNTHETIC rows are generated names injected into real CIC timestamps; they are not traffic.

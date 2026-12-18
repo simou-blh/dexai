@@ -8,6 +8,21 @@ real,cic_test,10,session,headline,xgboost,1.0,0.0,0.0001423487544483986,0.000318
 real,cic_test,10,session,full,logreg,1.0,0.0,0.0,0.0,1.0,5.551115123125783e-17,2548.6,1358.632695028351,1622.2,766.1900547514305
 real,cic_test,10,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,2548.6,1358.632695028351,1622.2,766.1900547514305
 real,cic_test,10,session,full,xgboost,1.0,0.0,0.0002094853774762603,0.0003161651997900132,0.9998952573112618,0.0001580825998950136,2548.6,1358.632695028351,1622.2,766.1900547514305
+real,cic_test,10,session,relative_own,logreg,1.0,0.0,0.00044241074441519877,0.0006623563784877512,0.9999999212055549,1.7618973528786823e-07,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test,10,session,relative_own,random_forest,1.0,0.0,0.0002939326449348721,0.00040251933856490273,0.9999993302472177,1.4976127495473472e-06,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test,10,session,relative_own,xgboost,0.9999095022624435,0.0002023590929864118,0.0004393871903894175,0.0006522155729855651,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,per_query_share,-,logreg,1.0,0.0,0.0005878652898697442,0.0008050386771298055,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,per_query_share,-,random_forest,1.0,0.0,0.00014545454545454546,0.0003252462512726966,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,per_query_share,-,xgboost,1.0,0.0,0.00014545454545454546,0.0003252462512726966,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,headline,logreg,1.0,0.0,0.0,0.0,1.0,1.1102230246251565e-16,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,headline,random_forest,1.0,0.0,0.00014545454545454546,0.0003252462512726966,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,headline,xgboost,1.0,0.0,0.00014545454545454546,0.0003252462512726966,0.9999272727272727,0.00016262312563634205,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,full,logreg,1.0,0.0,0.0,0.0,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,full,xgboost,1.0,0.0,0.00021327414531890622,0.00032267776793234884,0.9998933629273405,0.00016133888396616247,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,relative_own,logreg,1.0,0.0,0.00044241074441519877,0.0006623563784877512,0.9999999212055549,1.7618973528786823e-07,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,relative_own,random_forest,1.0,0.0,0.0002939326449348721,0.00040251933856490273,0.9999993302472177,1.4976127495473472e-06,2488.6,1358.632695028351,1592.2,766.1900547514305
+real,cic_test [own-baseline rows],10,session,relative_own,xgboost,0.9999095022624435,0.0002023590929864118,0.0004393871903894175,0.0006522155729855651,1.0,0.0,2488.6,1358.632695028351,1592.2,766.1900547514305
 real,cic_val,10,per_query_share,-,logreg,1.0,0.0,0.0005347593582887701,0.0011957582767378554,1.0,0.0,1867.6,518.6803447211008,1790.8,664.1465952634253
 real,cic_val,10,per_query_share,-,random_forest,1.0,0.0,0.00026737967914438503,0.0005978791383689277,1.0,0.0,1867.6,518.6803447211008,1790.8,664.1465952634253
 real,cic_val,10,per_query_share,-,xgboost,1.0,0.0,0.00026737967914438503,0.0005978791383689277,1.0,0.0,1867.6,518.6803447211008,1790.8,664.1465952634253
@@ -17,6 +32,21 @@ real,cic_val,10,session,headline,xgboost,0.9998737373737374,0.000282331815340887
 real,cic_val,10,session,full,logreg,0.9996219521526066,0.00034633882293901556,0.0,0.0,1.0,0.0,1867.6,518.6803447211008,1790.8,664.1465952634253
 real,cic_val,10,session,full,random_forest,0.9999278759466282,0.00016127428615218595,0.0,0.0,1.0,5.551115123125783e-17,1867.6,518.6803447211008,1790.8,664.1465952634253
 real,cic_val,10,session,full,xgboost,0.9999278759466282,0.00016127428615218595,6.770480704129993e-05,0.00015139255094785307,0.9999300855697936,0.00015633341854999103,1867.6,518.6803447211008,1790.8,664.1465952634253
+real,cic_val,10,session,relative_own,logreg,0.9996070527807739,0.0003600901166321717,0.0012466516381441836,0.0014062359248788391,0.9999856659799349,1.3300505123432686e-05,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val,10,session,relative_own,random_forest,0.9998525617397714,0.00032968197235530946,0.00027285129604365623,0.0006101140457025348,0.9999993326488216,1.4922425995690066e-06,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val,10,session,relative_own,xgboost,0.9992384571302025,0.0006684923862091503,0.014305278380504254,0.018765611706211324,0.9999747235830647,2.764221348624963e-05,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,per_query_share,-,logreg,1.0,0.0,0.0005457025920873125,0.0012202280914050696,1.0,0.0,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,per_query_share,-,random_forest,1.0,0.0,0.00027285129604365623,0.0006101140457025348,1.0,0.0,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,per_query_share,-,xgboost,1.0,0.0,0.00027285129604365623,0.0006101140457025348,1.0,0.0,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,headline,logreg,0.9996070527807739,0.0003600901166321717,0.0,0.0,0.9999999046641174,2.1317751429440837e-07,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,headline,random_forest,0.9998525617397714,0.00032968197235530946,0.00027285129604365623,0.0006101140457025348,1.0,0.0,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,headline,xgboost,0.9998687664041995,0.00029344724114168297,0.0,0.0,0.9999979797783898,4.5173528500536375e-06,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,full,logreg,0.9996070527807739,0.0003600901166321717,0.0,0.0,1.0,5.551115123125783e-17,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,full,random_forest,0.9999262808698857,0.00016484098617767023,0.0,0.0,1.0,0.0,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,full,xgboost,0.9999262808698857,0.00016484098617767023,6.839945280437756e-05,0.00015294582609437686,0.9999289407085407,0.0001588934061360569,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,relative_own,logreg,0.9996070527807739,0.0003600901166321717,0.0012466516381441836,0.0014062359248788391,0.9999856659799349,1.3300505123432686e-05,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,relative_own,random_forest,0.9998525617397714,0.00032968197235530946,0.00027285129604365623,0.0006101140457025348,0.9999993326488216,1.4922425995690066e-06,1807.6,518.6803447211008,1760.8,664.1465952634253
+real,cic_val [own-baseline rows],10,session,relative_own,xgboost,0.9992384571302025,0.0006684923862091503,0.014305278380504254,0.018765611706211324,0.9999747235830647,2.764221348624963e-05,1807.6,518.6803447211008,1760.8,664.1465952634253
 real,cic_test,60,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,425.6,226.19195387988495,281.2,136.43020193490884
 real,cic_test,60,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,425.6,226.19195387988495,281.2,136.43020193490884
 real,cic_test,60,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,425.6,226.19195387988495,281.2,136.43020193490884
@@ -26,6 +56,21 @@ real,cic_test,60,session,headline,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,425.6,226.1919
 real,cic_test,60,session,full,logreg,1.0,0.0,0.0,0.0,1.0,5.551115123125783e-17,425.6,226.19195387988495,281.2,136.43020193490884
 real,cic_test,60,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,425.6,226.19195387988495,281.2,136.43020193490884
 real,cic_test,60,session,full,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,425.6,226.19195387988495,281.2,136.43020193490884
+real,cic_test,60,session,relative_own,logreg,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test,60,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test,60,session,relative_own,xgboost,1.0,0.0,0.0,0.0,1.0,5.551115123125783e-17,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,headline,logreg,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,headline,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,headline,xgboost,1.0,0.0,0.0,0.0,1.0,5.551115123125783e-17,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,full,logreg,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,full,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,relative_own,logreg,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,367.2,225.80788294477233,250.6,136.89338917566474
+real,cic_test [own-baseline rows],60,session,relative_own,xgboost,1.0,0.0,0.0,0.0,1.0,5.551115123125783e-17,367.2,225.80788294477233,250.6,136.89338917566474
 real,cic_val,60,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,311.8,86.64121421125168,365.8,83.78066602743141
 real,cic_val,60,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,311.8,86.64121421125168,365.8,83.78066602743141
 real,cic_val,60,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,311.8,86.64121421125168,365.8,83.78066602743141
@@ -35,6 +80,21 @@ real,cic_val,60,session,headline,xgboost,0.9995680345572355,0.000965904093952398
 real,cic_val,60,session,full,logreg,1.0,0.0,0.0,0.0,1.0,0.0,311.8,86.64121421125168,365.8,83.78066602743141
 real,cic_val,60,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,311.8,86.64121421125168,365.8,83.78066602743141
 real,cic_val,60,session,full,xgboost,0.9995680345572355,0.0009659040939523987,0.0,0.0,0.9997840172786177,0.00048295204697621175,311.8,86.64121421125168,365.8,83.78066602743141
+real,cic_val,60,session,relative_own,logreg,1.0,0.0,0.0056179775280898875,0.012562179648875222,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val,60,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val,60,session,relative_own,xgboost,0.9995037220843672,0.0011097111550867486,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,headline,logreg,1.0,0.0,0.0,0.0,1.0,7.850462293418876e-17,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,headline,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,headline,xgboost,0.9995037220843672,0.0011097111550867486,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,full,logreg,1.0,0.0,0.0,0.0,1.0,5.551115123125783e-17,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,full,xgboost,0.9995037220843672,0.0011097111550867486,0.0,0.0,0.9997518610421835,0.0005548555775434021,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,relative_own,logreg,1.0,0.0,0.0056179775280898875,0.012562179648875222,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
+real,cic_val [own-baseline rows],60,session,relative_own,xgboost,0.9995037220843672,0.0011097111550867486,0.0,0.0,1.0,0.0,253.4,85.2543254034656,335.2,84.03094668037485
 real,cic_test,300,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,86.2,45.06883623969006,61.0,31.480152477394387
 real,cic_test,300,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,86.2,45.06883623969006,61.0,31.480152477394387
 real,cic_test,300,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,86.2,45.06883623969006,61.0,31.480152477394387
@@ -44,6 +104,21 @@ real,cic_test,300,session,headline,xgboost,0.9948051948051948,0.0116159375454534
 real,cic_test,300,session,full,logreg,1.0,0.0,0.0,0.0,1.0,0.0,86.2,45.06883623969006,61.0,31.480152477394387
 real,cic_test,300,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,1.1102230246251565e-16,86.2,45.06883623969006,61.0,31.480152477394387
 real,cic_test,300,session,full,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,86.2,45.06883623969006,61.0,31.480152477394387
+real,cic_test,300,session,relative_own,logreg,1.0,0.0,0.004651162790697674,0.010400316174417626,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test,300,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test,300,session,relative_own,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,headline,logreg,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,headline,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,headline,xgboost,0.9940476190476191,0.011904761904761928,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,full,logreg,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,full,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,relative_own,logreg,1.0,0.0,0.004651162790697674,0.010400316174417626,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
+real,cic_test [own-baseline rows],300,session,relative_own,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,41.4,31.133583153887056,30.4,31.910813214332222
 real,cic_val,300,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,63.6,17.415510328439993,110.0,20.236106344848064
 real,cic_val,300,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,63.6,17.415510328439993,110.0,20.236106344848064
 real,cic_val,300,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,63.6,17.415510328439993,110.0,20.236106344848064
@@ -53,6 +128,21 @@ real,cic_val,300,session,headline,xgboost,0.9936170212765958,0.01427277432446675
 real,cic_val,300,session,full,logreg,1.0,0.0,0.0,0.0,1.0,0.0,63.6,17.415510328439993,110.0,20.236106344848064
 real,cic_val,300,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,63.6,17.415510328439993,110.0,20.236106344848064
 real,cic_val,300,session,full,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,63.6,17.415510328439993,110.0,20.236106344848064
+real,cic_val,300,session,relative_own,logreg,1.0,0.0,0.11055900621118013,0.11307397547802023,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val,300,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val,300,session,relative_own,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,per_query_share,-,logreg,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,per_query_share,-,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,per_query_share,-,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,headline,logreg,1.0,0.0,0.0,0.0,1.0,5.551115123125783e-17,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,headline,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,headline,xgboost,0.9913043478260869,0.019444069369563388,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,full,logreg,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,full,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,full,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,relative_own,logreg,1.0,0.0,0.11055900621118013,0.11307397547802023,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,relative_own,random_forest,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
+real,cic_val [own-baseline rows],300,session,relative_own,xgboost,1.0,0.0,0.0,0.0,1.0,0.0,23.4,12.992305415129373,72.6,21.582400237230335
 SYNTHETIC,synthetic_words_same_timing,10,per_query_share,-,logreg,0.0,0.0,,,,,2548.6,1358.632695028351,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,10,per_query_share,-,random_forest,0.0,0.0,,,,,2548.6,1358.632695028351,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,10,per_query_share,-,xgboost,0.0,0.0,,,,,2548.6,1358.632695028351,0.0,0.0
@@ -62,6 +152,21 @@ SYNTHETIC,synthetic_words_same_timing,10,session,headline,xgboost,0.514363552956
 SYNTHETIC,synthetic_words_same_timing,10,session,full,logreg,0.9856609939100217,0.0054346835459370664,,,,,2548.6,1358.632695028351,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,10,session,full,random_forest,0.0,0.0,,,,,2548.6,1358.632695028351,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,10,session,full,xgboost,0.0,0.0,,,,,2548.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,10,session,relative_own,logreg,0.10620308973732581,0.12593465337040632,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,10,session,relative_own,random_forest,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,10,session,relative_own,xgboost,0.7673557488928372,0.4253871016312389,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,per_query_share,-,logreg,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,per_query_share,-,random_forest,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,per_query_share,-,xgboost,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,headline,logreg,0.99721084289626,0.0022846353738241753,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,headline,random_forest,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,headline,xgboost,0.5135778379926338,0.476994044937625,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,full,logreg,0.9855984037853853,0.0053767269304735915,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,full,random_forest,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,full,xgboost,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,relative_own,logreg,0.10620308973732581,0.12593465337040632,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,relative_own,random_forest,0.0,0.0,,,,,2488.6,1358.632695028351,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],10,session,relative_own,xgboost,0.7673557488928372,0.4253871016312389,,,,,2488.6,1358.632695028351,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,60,per_query_share,-,logreg,0.0,0.0,,,,,425.6,226.19195387988495,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,60,per_query_share,-,random_forest,0.0,0.0,,,,,425.6,226.19195387988495,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,60,per_query_share,-,xgboost,0.0,0.0,,,,,425.6,226.19195387988495,0.0,0.0
@@ -71,6 +176,21 @@ SYNTHETIC,synthetic_words_same_timing,60,session,headline,xgboost,0.820011852532
 SYNTHETIC,synthetic_words_same_timing,60,session,full,logreg,0.9947945000483559,0.0062000701751854,,,,,425.6,226.19195387988495,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,60,session,full,random_forest,0.0,0.0,,,,,425.6,226.19195387988495,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,60,session,full,xgboost,0.0,0.0,,,,,425.6,226.19195387988495,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,60,session,relative_own,logreg,0.05132947553496421,0.10028899045870464,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,60,session,relative_own,random_forest,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,60,session,relative_own,xgboost,0.5273231903250488,0.4944862798006974,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,per_query_share,-,logreg,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,per_query_share,-,random_forest,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,per_query_share,-,xgboost,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,headline,logreg,0.9988700174746686,0.0017119610720417622,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,headline,random_forest,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,headline,xgboost,0.8192822462930917,0.32081485078492883,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,full,logreg,0.9923007152531925,0.012314567593892883,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,full,random_forest,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,full,xgboost,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,relative_own,logreg,0.05132947553496421,0.10028899045870464,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,relative_own,random_forest,0.0,0.0,,,,,367.2,225.80788294477233,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],60,session,relative_own,xgboost,0.5273231903250488,0.4944862798006974,,,,,367.2,225.80788294477233,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,300,per_query_share,-,logreg,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,300,per_query_share,-,random_forest,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,300,per_query_share,-,xgboost,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
@@ -80,6 +200,21 @@ SYNTHETIC,synthetic_words_same_timing,300,session,headline,xgboost,0.2,0.4472135
 SYNTHETIC,synthetic_words_same_timing,300,session,full,logreg,0.9706365338365339,0.027628329264071758,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,300,session,full,random_forest,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_same_timing,300,session,full,xgboost,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,300,session,relative_own,logreg,0.7281913738435477,0.4856219552369466,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,300,session,relative_own,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing,300,session,relative_own,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,per_query_share,-,logreg,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,per_query_share,-,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,per_query_share,-,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,headline,logreg,0.9940476190476191,0.011904761904761928,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,headline,random_forest,0.13690476190476192,0.27380952380952384,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,headline,xgboost,0.25,0.5,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,full,logreg,0.97548574613792,0.018259276954929116,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,full,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,full,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,relative_own,logreg,0.7281913738435477,0.4856219552369466,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,relative_own,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_same_timing [own-baseline rows],300,session,relative_own,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,10,per_query_share,-,logreg,0.04028317983389895,0.02399791759095621,,,,,2218.0,1181.8089947195358,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,10,per_query_share,-,random_forest,0.0,0.0,,,,,2218.0,1181.8089947195358,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,10,per_query_share,-,xgboost,0.0002936857562408223,0.0006567013149779118,,,,,2218.0,1181.8089947195358,0.0,0.0
@@ -89,6 +224,21 @@ SYNTHETIC,synthetic_words_one_in_ten,10,session,headline,xgboost,0.0015873015873
 SYNTHETIC,synthetic_words_one_in_ten,10,session,full,logreg,0.0,0.0,,,,,2218.0,1181.8089947195358,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,10,session,full,random_forest,0.009426470487923002,0.02000310543466578,,,,,2218.0,1181.8089947195358,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,10,session,full,xgboost,0.0015873015873015873,0.003549314249999666,,,,,2218.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,10,session,relative_own,logreg,0.34021472182971724,0.1993186594989309,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,10,session,relative_own,random_forest,0.018213279335343762,0.036582539215997176,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,10,session,relative_own,xgboost,0.4099609227614246,0.25620393112150186,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,per_query_share,-,logreg,0.040644118432836294,0.024003487093793453,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,per_query_share,-,random_forest,0.0,0.0,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,per_query_share,-,xgboost,0.0,0.0,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,headline,logreg,0.0,0.0,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,headline,random_forest,0.007596056051695913,0.01347331517641795,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,headline,xgboost,0.0016476552598225602,0.0036842691644483226,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,full,logreg,0.0,0.0,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,full,random_forest,0.009523202557898377,0.02020120800410016,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,full,xgboost,0.0016476552598225602,0.0036842691644483226,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,relative_own,logreg,0.34021472182971724,0.1993186594989309,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,relative_own,random_forest,0.018213279335343762,0.036582539215997176,,,,,2158.0,1181.8089947195358,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],10,session,relative_own,xgboost,0.4099609227614246,0.25620393112150186,,,,,2158.0,1181.8089947195358,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,60,per_query_share,-,logreg,0.0,0.0,,,,,425.4,225.97853880402008,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,60,per_query_share,-,random_forest,0.0,0.0,,,,,425.4,225.97853880402008,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,60,per_query_share,-,xgboost,0.0,0.0,,,,,425.4,225.97853880402008,0.0,0.0
@@ -98,6 +248,21 @@ SYNTHETIC,synthetic_words_one_in_ten,60,session,headline,xgboost,0.0,0.0,,,,,425
 SYNTHETIC,synthetic_words_one_in_ten,60,session,full,logreg,0.0,0.0,,,,,425.4,225.97853880402008,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,60,session,full,random_forest,0.0,0.0,,,,,425.4,225.97853880402008,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,60,session,full,xgboost,0.0,0.0,,,,,425.4,225.97853880402008,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,60,session,relative_own,logreg,0.17714497249700972,0.1707487354986064,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,60,session,relative_own,random_forest,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,60,session,relative_own,xgboost,0.21366864540409486,0.22402086369344576,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,per_query_share,-,logreg,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,per_query_share,-,random_forest,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,per_query_share,-,xgboost,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,headline,logreg,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,headline,random_forest,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,headline,xgboost,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,full,logreg,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,full,random_forest,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,full,xgboost,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,relative_own,logreg,0.17714497249700972,0.1707487354986064,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,relative_own,random_forest,0.0,0.0,,,,,367.0,225.59587762191046,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],60,session,relative_own,xgboost,0.21366864540409486,0.22402086369344576,,,,,367.0,225.59587762191046,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,300,per_query_share,-,logreg,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,300,per_query_share,-,random_forest,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,300,per_query_share,-,xgboost,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
@@ -107,6 +272,21 @@ SYNTHETIC,synthetic_words_one_in_ten,300,session,headline,xgboost,0.124087591240
 SYNTHETIC,synthetic_words_one_in_ten,300,session,full,logreg,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,300,session,full,random_forest,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
 SYNTHETIC,synthetic_words_one_in_ten,300,session,full,xgboost,0.0,0.0,,,,,86.2,45.06883623969006,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,300,session,relative_own,logreg,0.6176606002692959,0.42890282207872704,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,300,session,relative_own,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten,300,session,relative_own,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,per_query_share,-,logreg,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,per_query_share,-,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,per_query_share,-,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,headline,logreg,0.08441558441558442,0.16883116883116883,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,headline,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,headline,xgboost,0.14285714285714285,0.2857142857142857,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,full,logreg,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,full,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,full,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,relative_own,logreg,0.6176606002692959,0.42890282207872704,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,relative_own,random_forest,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
+SYNTHETIC,synthetic_words_one_in_ten [own-baseline rows],300,session,relative_own,xgboost,0.0,0.0,,,,,41.4,31.133583153887056,0.0,0.0
 real,ufu_matched,10,per_query_share,-,logreg,0.9998842937434734,0.0,0.0012449066320025998,1.4251123979440812e-05,0.9994112660420423,4.760291348543186e-06,345703.0,0.0,80006.0,0.0
 real,ufu_matched,10,per_query_share,-,random_forest,0.9326132547302164,0.02376752117947229,0.0007374446916481264,0.00034829574764624584,0.9992330982635884,0.00036778884820553583,345703.0,0.0,80006.0,0.0
 real,ufu_matched,10,per_query_share,-,xgboost,0.9079845994972564,0.10117045072592151,0.00026248031397645177,4.419085950969598e-05,0.9995882875865012,0.0002826487691100614,345703.0,0.0,80006.0,0.0
@@ -116,15 +296,49 @@ real,ufu_matched,10,session,headline,xgboost,0.5764260072952795,0.52605186178390
 real,ufu_matched,10,session,full,logreg,0.04374448587371241,0.06099241352477062,0.8182836287278453,0.2046757642857568,0.1371893363381703,0.16593871472568367,345703.0,0.0,80006.0,0.0
 real,ufu_matched,10,session,full,random_forest,0.023746395026945095,0.05309855350081218,0.0001874859385546084,3.644071628906145e-05,0.9994995587116806,0.0003022788565367498,345703.0,0.0,80006.0,0.0
 real,ufu_matched,10,session,full,xgboost,0.0,0.0,0.00022748293877959151,2.0538055552277295e-05,0.6979117505374781,0.2711648279184157,345703.0,0.0,80006.0,0.0
+real,ufu_matched,10,session,relative_own,logreg,0.573676443353859,0.38329713685727096,0.00015346642282557262,1.2788868568797708e-05,0.999812959163139,7.889037823115425e-05,345584.0,0.0,78193.0,0.0
+real,ufu_matched,10,session,relative_own,random_forest,0.029329482846428074,0.0655827173895272,6.39443428439886e-05,7.00475180009932e-05,0.9520106337695442,0.025250560017970904,345584.0,0.0,78193.0,0.0
+real,ufu_matched,10,session,relative_own,xgboost,0.7804174961803787,0.43639265215259054,0.06421035131021958,0.14334281473451635,0.9975685823534217,0.003910832709664831,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,per_query_share,-,logreg,0.9998842539006436,0.0,0.0002813551085135498,0.0,0.9999079086113657,1.5843219704759125e-06,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,per_query_share,-,random_forest,0.9326189869901385,0.02376529298173568,8.952207998158403e-05,7.00475180009932e-05,0.9998681755946317,9.071769237549771e-05,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,per_query_share,-,xgboost,0.9079824297421176,0.10117255043254586,1.7904415996316807e-05,1.1438711790056857e-05,0.9998173577717399,0.00029126922542849746,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,headline,logreg,0.6908496921153757,0.13367074156553407,0.43485222462368756,0.3520318220901511,0.601029914292726,0.33423564945605355,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,headline,random_forest,0.00015799342562155654,0.0003532840396878574,3.8366605706393155e-05,5.719355895028429e-05,0.5646451264686618,0.03878492327824576,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,headline,xgboost,0.5764468262419556,0.5260708129451661,0.0001330042331154963,0.0002903101334294444,0.6931891116890142,0.4412847953815487,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,full,logreg,0.043756076670216214,0.061007637897951966,0.8350773087104983,0.20902816972590677,0.11947443412775165,0.16945522856968648,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,full,random_forest,0.023750520857447104,0.05310777913827832,2.5577737137595435e-06,5.7193558950284286e-06,0.9998524923297474,6.635638152233717e-05,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,full,xgboost,0.0,0.0,1.2788868568797718e-05,1.2788868568797718e-05,0.6980403065746046,0.27119292285438945,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,relative_own,logreg,0.573676443353859,0.38329713685727096,0.00015346642282557262,1.2788868568797708e-05,0.999812959163139,7.889037823115425e-05,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,relative_own,random_forest,0.029329482846428074,0.0655827173895272,6.39443428439886e-05,7.00475180009932e-05,0.9520106337695442,0.025250560017970904,345584.0,0.0,78193.0,0.0
+real,ufu_matched [own-baseline rows],10,session,relative_own,xgboost,0.7804174961803787,0.43639265215259054,0.06421035131021958,0.14334281473451635,0.9975685823534217,0.003910832709664831,345584.0,0.0,78193.0,0.0
+real,ufu_matched,10,peer_zscore_untrained,z >= 2.0,z_rate_peer,,,,,,,0.0,,0.0,
+real,ufu_matched,10,peer_zscore_untrained,z >= 2.0,z_unique_peer,,,,,,,0.0,,0.0,
 real,ufu_matched,60,per_query_share,-,logreg,1.0,0.0,0.006181988116696709,7.611826057140924e-05,0.9965171895682357,0.0002059527416545575,57626.0,0.0,14979.0,0.0
 real,ufu_matched,60,per_query_share,-,random_forest,0.9872141047443861,0.008620330598780312,0.003938847720141531,0.0018603210886030805,0.996058053389184,0.00186302801276234,57626.0,0.0,14979.0,0.0
 real,ufu_matched,60,per_query_share,-,xgboost,0.9472321521535418,0.089384318262411,0.0014019627478469858,0.0002360327061841737,0.9986343751020861,0.00022136993498192575,57626.0,0.0,14979.0,0.0
-real,ufu_matched,60,session,headline,logreg,0.9991809252767847,0.0004825334756239156,0.6045396888977902,0.34522894203644994,0.6547450874589109,0.45068529504280674,57626.0,0.0,14979.0,0.0
+real,ufu_matched,60,session,headline,logreg,0.9991809252767847,0.0004825334756239156,0.6045396888977902,0.34522894203644994,0.654745087458911,0.4506852950428068,57626.0,0.0,14979.0,0.0
 real,ufu_matched,60,session,headline,random_forest,0.0,0.0,0.001001401962747847,0.0,0.6488105306266798,0.4748817176445372,57626.0,0.0,14979.0,0.0
 real,ufu_matched,60,session,headline,xgboost,0.0,0.0,0.0,0.0,0.4018315623246694,0.3464134891555366,57626.0,0.0,14979.0,0.0
 real,ufu_matched,60,session,full,logreg,0.9657203345712005,0.016113360131286017,0.7246144602443421,0.28038881415624173,0.44723886500715293,0.3266868470856228,57626.0,0.0,14979.0,0.0
 real,ufu_matched,60,session,full,random_forest,0.0,0.0,0.001001401962747847,0.0001828301480423146,0.998263745043336,0.000527180970772143,57626.0,0.0,14979.0,0.0
 real,ufu_matched,60,session,full,xgboost,0.0,0.0,0.0012016823552974164,0.0,0.4993991588223513,0.0,57626.0,0.0,14979.0,0.0
+real,ufu_matched,60,session,relative_own,logreg,0.5782774270958317,0.5193132670070697,0.0008793874611477523,0.0001017088004321033,0.9961716707985137,0.004578637248689816,57507.0,0.0,13191.0,0.0
+real,ufu_matched,60,session,relative_own,random_forest,0.0,0.0,0.00043969373057387614,0.00034491132335917905,0.9991783084943009,9.003615920933987e-05,57507.0,0.0,13191.0,0.0
+real,ufu_matched,60,session,relative_own,xgboost,0.2003443059105848,0.23728501463627907,0.0,0.0,0.9996846105508244,7.980899257218206e-05,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,per_query_share,-,logreg,1.0,0.0,0.0011371389583807142,0.0,0.9994322156773571,4.034007855560458e-05,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,per_query_share,-,random_forest,0.9872050359086721,0.008638168763547295,0.0005306648472443332,0.00041522443901536357,0.9994659633034993,0.00041836193071266553,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,per_query_share,-,xgboost,0.9471890378562609,0.08943378012205022,0.00010613296944886664,6.780586695473549e-05,0.9998938790267307,6.78081538283908e-05,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,headline,logreg,0.9992209644043333,0.00047644469521300345,0.6757182927753771,0.3873046199165991,0.6142098480917579,0.5051566455285444,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,headline,random_forest,0.0,0.0,7.580926389204761e-05,0.0,0.6107126199072697,0.5311656089617374,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,headline,xgboost,0.0,0.0,0.0,0.0,0.3310336149470774,0.3874747059676209,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,full,logreg,0.9657746013528788,0.01607760577461047,0.8101281176559775,0.3142174126929352,0.3836568074825292,0.3663843058375691,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,full,random_forest,0.0,0.0,0.0,0.0,0.9996563064218804,0.0005472593710205757,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,full,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,relative_own,logreg,0.5782774270958317,0.5193132670070697,0.0008793874611477523,0.0001017088004321033,0.9961716707985137,0.004578637248689816,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,relative_own,random_forest,0.0,0.0,0.00043969373057387614,0.00034491132335917905,0.9991783084943009,9.003615920933987e-05,57507.0,0.0,13191.0,0.0
+real,ufu_matched [own-baseline rows],60,session,relative_own,xgboost,0.2003443059105848,0.23728501463627907,0.0,0.0,0.9996846105508244,7.980899257218206e-05,57507.0,0.0,13191.0,0.0
+real,ufu_matched,60,peer_zscore_untrained,z >= 2.0,z_rate_peer,,,,,,,0.0,,0.0,
+real,ufu_matched,60,peer_zscore_untrained,z >= 2.0,z_unique_peer,,,,,,,0.0,,0.0,
 real,ufu_matched,300,per_query_share,-,logreg,0.9999132922916847,0.0,0.01990333919156415,0.00025047790533812373,0.9853451439187954,0.0013492987398466573,11533.0,0.0,4552.0,0.0
 real,ufu_matched,300,per_query_share,-,random_forest,0.9990808982918582,0.0009705842586633529,0.01296133567662566,0.006121649733344803,0.9874480344246365,0.005924008866012967,11533.0,0.0,4552.0,0.0
 real,ufu_matched,300,per_query_share,-,xgboost,0.9666868984652736,0.06386478608275732,0.00461335676625659,0.0007766990127268755,0.9956358669406976,0.0006848317592726569,11533.0,0.0,4552.0,0.0
@@ -134,6 +348,23 @@ real,ufu_matched,300,session,headline,xgboost,0.009312407873059914,0.02082317703
 real,ufu_matched,300,session,full,logreg,0.7872886499609815,0.4402131923391333,0.18022847100175748,0.24850939044530065,0.8370702539682492,0.24306053951866954,11533.0,0.0,4552.0,0.0
 real,ufu_matched,300,session,full,random_forest,0.0,0.0,0.003734622144112478,0.0,0.9944157302411952,0.000934119779971413,11533.0,0.0,4552.0,0.0
 real,ufu_matched,300,session,full,xgboost,0.0,0.0,0.0015817223198594025,0.002165862485740991,0.4992091388400703,0.00108293124287049,11533.0,0.0,4552.0,0.0
+real,ufu_matched,300,session,relative_own,logreg,0.5999124879670955,0.5476027380819866,0.004121475054229935,0.00048504728362251437,0.9960955396009034,0.0004350269702163201,11427.0,0.0,2766.0,0.0
+real,ufu_matched,300,session,relative_own,random_forest,0.0,0.0,0.00036153289949385393,0.0,0.9981150268791026,0.0014064042697987413,11427.0,0.0,2766.0,0.0
+real,ufu_matched,300,session,relative_own,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,per_query_share,-,logreg,1.0,0.0,0.004699927693420101,0.0,0.9966997143235178,0.0003489927063637809,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,per_query_share,-,random_forest,0.9991773868906975,0.0009618364689968507,0.002530730296456978,0.001980197243330319,0.9976860533977796,0.0017823450539438844,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,per_query_share,-,xgboost,0.9666579154633762,0.06403058760801005,0.0005061460592913955,0.0003233648557483427,0.9994939172176667,0.0003233206398957761,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,headline,logreg,0.9994224205828302,0.00013271856907418167,0.3498192335502531,0.4788447365315043,0.73295727837198,0.39346922390990374,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,headline,random_forest,0.0,0.0,0.00036153289949385393,0.0,0.1250776772117084,7.191644457017091e-06,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,headline,xgboost,0.009363787520784107,0.02093806542333749,0.0,0.0,0.699592281248867,0.2733039354684281,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,full,logreg,0.7874157696683295,0.44028315845124805,0.2622559652928416,0.3811249235623707,0.7626701193106026,0.37418613534545603,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,full,random_forest,0.0,0.0,0.0,0.0,0.9984878072578798,0.0010199155041183733,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,full,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,relative_own,logreg,0.5999124879670955,0.5476027380819866,0.004121475054229935,0.00048504728362251437,0.9960955396009034,0.0004350269702163201,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,relative_own,random_forest,0.0,0.0,0.00036153289949385393,0.0,0.9981150268791026,0.0014064042697987413,11427.0,0.0,2766.0,0.0
+real,ufu_matched [own-baseline rows],300,session,relative_own,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,11427.0,0.0,2766.0,0.0
+real,ufu_matched,300,peer_zscore_untrained,z >= 2.0,z_rate_peer,1.0,,0.10714285714285714,,0.8928571428571428,,5.0,,28.0,
+real,ufu_matched,300,peer_zscore_untrained,z >= 2.0,z_unique_peer,1.0,,0.10714285714285714,,0.9214285714285714,,5.0,,28.0,
 real,ufu_no_prefix,10,per_query_share,-,logreg,0.9989430233466299,0.0018615863341394814,0.0012449066320025998,1.4251123979440812e-05,0.9991841290064846,9.210246279716182e-05,345703.0,0.0,80006.0,0.0
 real,ufu_no_prefix,10,per_query_share,-,random_forest,1.6777407196350625e-05,1.7761004599912355e-05,0.0007374446916481264,0.00034829574764624584,0.3860373184042912,0.0654692990254861,345703.0,0.0,80006.0,0.0
 real,ufu_no_prefix,10,per_query_share,-,xgboost,0.009699076953338558,0.017320582529569407,0.00026248031397645177,4.419085950969598e-05,0.6760018309985055,0.18782488470505232,345703.0,0.0,80006.0,0.0
@@ -143,6 +374,23 @@ real,ufu_no_prefix,10,session,headline,xgboost,0.024948004500973377,0.0557401604
 real,ufu_no_prefix,10,session,full,logreg,0.0,0.0,0.8182836287278453,0.2046757642857568,0.027993848095633777,0.0023896572313909775,345703.0,0.0,80006.0,0.0
 real,ufu_no_prefix,10,session,full,random_forest,0.0,0.0,0.0001874859385546084,3.644071628906145e-05,0.40925343984390194,0.5182217758915831,345703.0,0.0,80006.0,0.0
 real,ufu_no_prefix,10,session,full,xgboost,0.0,0.0,0.00022748293877959151,2.0538055552277295e-05,0.4354869488741738,0.2362468354186928,345703.0,0.0,80006.0,0.0
+real,ufu_no_prefix,10,session,relative_own,logreg,5.613685818787907e-05,5.4620325518723036e-05,0.00015346642282557262,1.2788868568797708e-05,0.7377689300956602,0.3244542454621191,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix,10,session,relative_own,random_forest,0.0,0.0,6.39443428439886e-05,7.00475180009932e-05,0.5028906650457498,0.006736140495673086,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix,10,session,relative_own,xgboost,0.20291043566831796,0.38773089581760417,0.06421035131021958,0.14334281473451635,0.9130721997933108,0.09420824430588536,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,per_query_share,-,logreg,0.9989426593823788,0.001862227361425891,0.0002813551085135498,0.0,0.9998715558276239,1.7365152951743336e-05,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,per_query_share,-,random_forest,1.6783184406685494e-05,1.7767120506746554e-05,8.952207998158403e-05,7.00475180009932e-05,0.38133409172900923,0.06607341799280173,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,per_query_share,-,xgboost,0.009702416778554563,0.017326546779421886,1.7904415996316807e-05,1.1438711790056857e-05,0.6738537549230683,0.1892251995743993,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,headline,logreg,5.787304967822585e-07,1.2940807314573532e-06,0.43485222462368756,0.3520318220901511,0.10666788845933821,0.1557497739908538,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,headline,random_forest,0.0,0.0,3.8366605706393155e-05,5.719355895028429e-05,0.5135550158000849,0.033658669598506226,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,headline,xgboost,0.02495601648224455,0.05575806015548427,0.0001330042331154963,0.0002903101334294444,0.12688098195160372,0.21607402810124227,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,full,logreg,0.0,0.0,0.8350773087104983,0.20902816972590677,0.00797639342013345,0.002445402353286643,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,full,random_forest,0.0,0.0,2.5577737137595435e-06,5.7193558950284286e-06,0.39800375878859395,0.5290229346688072,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,full,xgboost,0.0,0.0,1.2788868568797718e-05,1.2788868568797718e-05,0.4304531221149423,0.24311607966063367,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,relative_own,logreg,5.613685818787907e-05,5.4620325518723036e-05,0.00015346642282557262,1.2788868568797708e-05,0.7377689300956602,0.3244542454621191,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,relative_own,random_forest,0.0,0.0,6.39443428439886e-05,7.00475180009932e-05,0.5028906650457498,0.006736140495673086,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix [own-baseline rows],10,session,relative_own,xgboost,0.20291043566831796,0.38773089581760417,0.06421035131021958,0.14334281473451635,0.9130721997933108,0.09420824430588536,345584.0,0.0,78193.0,0.0
+real,ufu_no_prefix,10,peer_zscore_untrained,z >= 2.0,z_rate_peer,,,,,,,0.0,,0.0,
+real,ufu_no_prefix,10,peer_zscore_untrained,z >= 2.0,z_unique_peer,,,,,,,0.0,,0.0,
 real,ufu_no_prefix,60,per_query_share,-,logreg,0.9999895880331795,2.3281865590153352e-05,0.006181988116696709,7.611826057140924e-05,0.9942685665367718,0.00015036811898425152,57626.0,0.0,14979.0,0.0
 real,ufu_no_prefix,60,per_query_share,-,random_forest,3.470655606844133e-06,7.760621863394265e-06,0.003938847720141531,0.0018603210886030805,0.618345547717104,0.14584490427789618,57626.0,0.0,14979.0,0.0
 real,ufu_no_prefix,60,per_query_share,-,xgboost,1.3882622427376532e-05,1.4518794060564251e-05,0.0014019627478469858,0.0002360327061841737,0.9037183381715023,0.14384494878571222,57626.0,0.0,14979.0,0.0
@@ -152,12 +400,46 @@ real,ufu_no_prefix,60,session,headline,xgboost,0.0,0.0,0.0,0.0,0.085915034458160
 real,ufu_no_prefix,60,session,full,logreg,0.0,0.0,0.7246144602443421,0.28038881415624173,0.1849377911917764,0.11833525264984246,57626.0,0.0,14979.0,0.0
 real,ufu_no_prefix,60,session,full,random_forest,0.0,0.0,0.001001401962747847,0.0001828301480423146,0.1275763076370409,0.0016402039792263229,57626.0,0.0,14979.0,0.0
 real,ufu_no_prefix,60,session,full,xgboost,0.0,0.0,0.0012016823552974164,0.0,0.4993991588223513,0.0,57626.0,0.0,14979.0,0.0
+real,ufu_no_prefix,60,session,relative_own,logreg,3.477837480654529e-06,7.776681021440136e-06,0.0008793874611477523,0.0001017088004321033,0.5045041065605502,0.44236492652292025,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix,60,session,relative_own,random_forest,0.0,0.0,0.00043969373057387614,0.00034491132335917905,0.9988804375539813,0.00014027632559612127,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix,60,session,relative_own,xgboost,0.0,0.0,0.0,0.0,0.9379897568366087,0.04078427791754106,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,per_query_share,-,logreg,0.9999895664875581,2.3330043064303376e-05,0.0011371389583807142,0.0,0.9990656514487049,3.6158840942536325e-05,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,per_query_share,-,random_forest,3.477837480654529e-06,7.776681021440136e-06,0.0005306648472443332,0.00041522443901536357,0.58789661104986,0.15617996675013715,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,per_query_share,-,xgboost,1.3911349922618116e-05,1.4548837994228103e-05,0.00010613296944886664,6.780586695473549e-05,0.897110032533283,0.15462497611505557,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,headline,logreg,0.4064618220390561,0.31975481063265193,0.6757182927753771,0.3873046199165991,0.3457640886656513,0.3894076540911714,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,headline,random_forest,0.0,0.0,7.580926389204761e-05,0.0,0.610865209334646,0.5317594643748174,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,headline,xgboost,0.0,0.0,0.0,0.0,0.01876255921734455,0.006589339608786966,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,full,logreg,0.0,0.0,0.8101281176559775,0.3142174126929352,0.08909100500521876,0.1337038450715646,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,full,random_forest,0.0,0.0,0.0,0.0,0.02835219143974846,0.00033873089266996033,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,full,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,relative_own,logreg,3.477837480654529e-06,7.776681021440136e-06,0.0008793874611477523,0.0001017088004321033,0.5045041065605502,0.44236492652292025,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,relative_own,random_forest,0.0,0.0,0.00043969373057387614,0.00034491132335917905,0.9988804375539813,0.00014027632559612127,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix [own-baseline rows],60,session,relative_own,xgboost,0.0,0.0,0.0,0.0,0.9379897568366087,0.04078427791754106,57507.0,0.0,13191.0,0.0
+real,ufu_no_prefix,60,peer_zscore_untrained,z >= 2.0,z_rate_peer,,,,,,,0.0,,0.0,
+real,ufu_no_prefix,60,peer_zscore_untrained,z >= 2.0,z_unique_peer,,,,,,,0.0,,0.0,
 real,ufu_no_prefix,300,per_query_share,-,logreg,0.9999132922916847,0.0,0.01990333919156415,0.00025047790533812373,0.9807618167444012,0.00024743151226408526,11533.0,0.0,4552.0,0.0
 real,ufu_no_prefix,300,per_query_share,-,random_forest,1.7341541663053846e-05,3.8776865993233154e-05,0.01296133567662566,0.006121649733344803,0.8023056802539728,0.15861578067358115,11533.0,0.0,4552.0,0.0
 real,ufu_no_prefix,300,per_query_share,-,xgboost,6.936616665221538e-05,7.254487353976204e-05,0.00461335676625659,0.0007766990127268755,0.9678493874915673,0.057402624130774176,11533.0,0.0,4552.0,0.0
 real,ufu_no_prefix,300,session,headline,logreg,0.5012399202289084,0.4782624330165315,0.22847100175746923,0.3125461147216637,0.7711370801628764,0.3123043188334521,11533.0,0.0,4552.0,0.0
 real,ufu_no_prefix,300,session,headline,random_forest,0.0,0.0,0.003251318101933216,9.824551746484141e-05,0.42560113280801765,0.00018982649578159434,11533.0,0.0,4552.0,0.0
 real,ufu_no_prefix,300,session,headline,xgboost,0.0,0.0,4.393673110720562e-05,9.824551746484137e-05,0.4621096172106115,0.05191181093561783,11533.0,0.0,4552.0,0.0
-real,ufu_no_prefix,300,session,full,logreg,0.0,0.0,0.18022847100175748,0.24850939044530065,0.5479302115713799,0.25088072578708354,11533.0,0.0,4552.0,0.0
+real,ufu_no_prefix,300,session,full,logreg,0.0,0.0,0.18022847100175748,0.24850939044530065,0.5479302115713799,0.2508807257870835,11533.0,0.0,4552.0,0.0
 real,ufu_no_prefix,300,session,full,random_forest,0.0,0.0,0.003734622144112478,0.0,0.42130983079501216,1.7938171963701925e-05,11533.0,0.0,4552.0,0.0
 real,ufu_no_prefix,300,session,full,xgboost,0.0,0.0,0.0015817223198594025,0.002165862485740991,0.4992091388400703,0.00108293124287049,11533.0,0.0,4552.0,0.0
+real,ufu_no_prefix,300,session,relative_own,logreg,3.500481316180975e-05,7.827314176948594e-05,0.004121475054229935,0.00048504728362251437,0.6414282280154808,0.46772804533938883,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix,300,session,relative_own,random_forest,0.0,0.0,0.00036153289949385393,0.0,0.9979252086605147,0.0016487813648925003,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix,300,session,relative_own,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,per_query_share,-,logreg,1.0,0.0,0.004699927693420101,0.0,0.9956630099545413,7.425275341416241e-07,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,per_query_share,-,random_forest,1.7502406580904875e-05,3.9136570884742975e-05,0.002530730296456978,0.001980197243330319,0.7112686675726662,0.24030260910489787,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,per_query_share,-,xgboost,7.00096263236195e-05,7.321781977195025e-05,0.0005061460592913955,0.0003233648557483427,0.956730488439268,0.08984153081990223,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,headline,logreg,0.502494092937779,0.478952096890107,0.3498192335502531,0.4788447365315043,0.6496225244709397,0.47846938552709506,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,headline,random_forest,0.0,0.0,0.00036153289949385393,0.0,0.12507902184706574,7.389180147059881e-06,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,headline,xgboost,0.0,0.0,0.0,0.0,0.34777562509566684,0.20844288088088647,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,full,logreg,0.0,0.0,0.2622559652928416,0.3811249235623707,0.3142746362982828,0.3838052835121133,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,full,random_forest,0.0,0.0,0.0,0.0,0.1250831886347496,5.532793431613432e-06,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,full,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,relative_own,logreg,3.500481316180975e-05,7.827314176948594e-05,0.004121475054229935,0.00048504728362251437,0.6414282280154808,0.46772804533938883,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,relative_own,random_forest,0.0,0.0,0.00036153289949385393,0.0,0.9979252086605147,0.0016487813648925003,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix [own-baseline rows],300,session,relative_own,xgboost,0.0,0.0,0.0,0.0,0.5,0.0,11427.0,0.0,2766.0,0.0
+real,ufu_no_prefix,300,peer_zscore_untrained,z >= 2.0,z_rate_peer,1.0,,0.10714285714285714,,0.8928571428571428,,5.0,,28.0,
+real,ufu_no_prefix,300,peer_zscore_untrained,z >= 2.0,z_unique_peer,1.0,,0.10714285714285714,,0.9214285714285714,,5.0,,28.0,
