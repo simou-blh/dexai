@@ -40,4 +40,22 @@ The final detector of `docs/two_layer_plan.md`: Layer A trained on all four tool
 Names only; regular names come from another source than the tunnels; capture conditions and possible name cuts are not documented.
 
 ## 7. Frozen blob ids
-To be added after the final detector is fixed and before the download.
+Added 2026-12-18, after the outer test (raw results fd2c7ec) and before any download. The scoring script stops if one of these files, or one of the frozen `robust_final` files of the Korving protocol, has changed.
+
+| File | git blob id |
+|---|---|
+| `src/tunnel/layers.py` | `effe1c3c7578336179a0aa018dc95503b5e23cda` |
+| `src/tunnel/pipeline.py` | `fb170c637ecf7e7d20f20de3ecb729bf22c3ef3e` |
+| `src/tunnel/windows.py` | `a565d354966d797434fbe2eb10250316f3bbb89d` |
+| `src/tunnel/final.py` | `68debe178705e016f0c492d65ffaff9d66fd6b78` |
+| `src/robust/features.py` | `c8a62342f6b739fa1ede9625cae00e9d4e9e32e4` |
+| `src/sessions/features.py` | `58c80b1f1b21625ec527613676533f0646c7132a` |
+| `src/data/build_features.py` | `705d726d4fe1cb76c3530a3a9c42abbd384849a8` |
+| `src/experiments/encoding_robustness.py` | `b0a3a5e5ae6980d6c81e3d88d6a3b3e5a0fa30f6` |
+| `src/reliability/selective_classification.py` | `6dd6bb8c48911734262336a0721d41ebb64af6ab` |
+| `src/evaluation/selective_metrics.py` | `b75924f696a35394bafc7dd1ccd242e607d385f4` |
+| `src/experiments/two_layer_outer.py` | `ca1e7f6877230304bb45bc769777520261c10223` |
+| `src/experiments/blind_bubnov.py` | `6b19af06585c52f86152d4131820ec5a0a0fb9bd` |
+| `src/data/download_bubnov.py` | `c021601e19f72817b2b40b75031bd6fbbe0073b4` |
+| `results/tables/two_layer_selection.json` | `42a263cbd27f25a5db1a46ad90abefe09f416909` |
+| `results/tables/two_layer_final_reference.csv` | `3ea72e988ff368229fe7fbeee2a7517a9df43e67` |
