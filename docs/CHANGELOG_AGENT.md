@@ -106,3 +106,9 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - 3fc3016: dataset record, locked protocol, scripts. 3c5ad1e: summary rules. 1e605a5: amendment C1 (TCP queries), before any score. 282d99e: raw results of the single scoring run.
 - Result: 10 of 11 blind tunnels, campus FPR 11.4% (target under 1%, not met). Several written expectations failed, see report section 5.15.
 - Docs: report 5.15, summary and limitations; FINDINGS 12 and a caveat in 10; README 11 and commands; HANDOFF 23. Tests: 172 passed; leak check showed only the two allowed placeholders.
+## Detector v3 (2026-12-18)
+- a542daf: plan and expectations. 13f8414, ce5338c: code, summary rules and tests, before any score. A reboot stopped the two DomainRadar streams; the download now resumes from parts on disk. The Zenodo text says 461,338 CESNET names, the file has 461,388 (MD5 ok).
+- c37c7c9: locked selection (Logistic Regression in both layers for the final detector). 0d75c1f: raw results of the single outer run.
+- Result: target met for 5 of 8 tools, FPR under 2% in 23 of 24 folds. Several expectations failed, see report section 5.16.
+- a19b2e8: final fit and DNSTunnel2026 reader, scorer and summary, tested on made-up records only. The dataset is not downloaded.
+- Docs: report 5.16, summary and limitations; FINDINGS 13; README 12 and commands; HANDOFF 24. Tests: 192 passed; leak check showed only the two allowed placeholders.

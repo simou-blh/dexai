@@ -200,3 +200,11 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Always quote this result next to the leave-one-tool-out FPR of section 5.13.
 - Permission: no licence file; email sent 2026-12-18, no reply yet. Data in `data/raw/tu/` and `data/processed/tu_events/`, git-ignored, never redistributed. If the authors refuse, stop using it and update `docs/dataset_tu.md`.
 - These captures are now seen. A fix (more varied benign names, thresholds set on more networks) needs a plan first and another unseen network to test it. The enterprise benign and 150-command sets would have to come from the authors.
+
+## 24. Detector v3 (2026-12-18)
+- Plan `docs/v3_plan.md` (a542daf), code 13f8414 and ce5338c, locked selection c37c7c9, single outer run 0d75c1f, interpretation in report section 5.16. The outer script refuses to run again while its output files exist.
+- Pipeline: `stream_domainradar cesnet|umbrella` (isolated, resumable, raw parts deleted) -> `build_v3_tables` -> `v3_select` -> commit -> `v3_outer` -> commit -> `v3_summary` -> `v3_final`. Selection and outer test take about 17 minutes each, peak 4.6 GB at loading; finished blocks are kept in `data/processed/v3/inner` and `outer`.
+- Result, AND rule, suffix grouping: 5 of 8 tools meet the target, 23 of 24 folds under 2% FPR, Tu campus 0.69% on average. All 42 missed tunnels are in the folds without CIC.
+- The choice of AND is fixed and is not changed after this result.
+- The Tu captures are used in training: if the authors refuse, retrain without them and report only the folds that hold out Tu (`docs/v3_plan.md`, section 9).
+- Next: the blind test on DNSTunnel2026 (`docs/blind_test_protocol_dnstunnel2026.md`). **Do not download it without the user's explicit go.**

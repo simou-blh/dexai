@@ -54,6 +54,7 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 9. **Judging a minute of traffic instead of one name notices every lab tunnel, mostly because of volume.** With each tool left out of training in turn, the two-layer detector alerts all tunnels of all four tools with under 1% false positives on benign windows (grouped by source and domain; grouped by source only, two tools miss that limit). The name layer matters mainly for slowed-down tunnels (synthetic). This is not a blind test, and the low false-positive rate did not hold on a new network (finding 11).
 10. **A second blind test, on names only, was half passed.** The frozen name layer flags 97.8% of dnscapy names but only 56.7% of tuns names (we expected at least 90%), with 3.1% false positives. It still misses most short numbered polling names.
 11. **The first blind test of the full detector failed on false alarms.** On captures it had never seen, the frozen detector alerts 10 of 11 tunnels of four new tools, but also 11.4% of benign campus windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A plain count of new names did better on this test, though it failed on others.
+12. **Asking both layers to agree removes most of those false alarms, but the target is still missed.** Detector v3 was tested with one of eight tools and one of three networks held out together. False positives stay under 2% in 23 of 24 folds (campus average 0.69%). Five of eight tools reach 80% of tunnels alerted in every fold; dns2tcp, dnsshell and ozymandns do not, always when the CIC network is the missing one. This is not a blind test; one is prepared on DNSTunnel2026 and has not been run.
 
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
@@ -359,6 +360,12 @@ python -m src.data.download_tu                 # no licence: evaluation only, ne
 python -I scripts/run_isolated.py src.data.build_tu_events
 python -I scripts/run_isolated.py src.experiments.blind_tu       # runs once
 python -m src.experiments.blind_tu_summary
+python -I scripts/run_isolated.py src.data.stream_domainradar cesnet     # then: umbrella
+python -m src.data.build_v3_tables
+python -m src.experiments.v3_select            # commit the selection before the next line
+python -m src.experiments.v3_outer             # runs once
+python -m src.experiments.v3_summary
+python -m src.experiments.v3_final
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts

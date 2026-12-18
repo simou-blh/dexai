@@ -16,6 +16,7 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **Judging a minute of traffic notices every lab tunnel, mostly because of volume.** With each of four tools left out of training in turn, the two-layer detector alerts all tunnels with an FPR of 0.32 to 0.76% (CIC) and 0.04 to 0.12% (UFU) on benign windows grouped by source and domain. Grouped by source only, two tools miss the 1% limit. The name layer matters mainly for slowed-down tunnels (SYNTHETIC). This is not a blind test (section 5.13), and the low FPR did not hold on a new network (section 5.15).
 - **The name layer half-passed a second blind test.** On Bubnov v2 it flags 97.8% of dnscapy names but 56.7% of tuns names, where we expected at least 90%, at an FPR of 3.1%. These data could not test the tunnel layer (section 5.14).
 - **The first blind test of the full detector failed on false alarms.** On the Tu et al. captures it alerts 10 of 11 tunnels of four new tools, but also 11.4% of campus benign windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A simple count of new names alerts all 11 tunnels without a false alarm there, though it failed in the earlier test (section 5.15).
+- **Asking both layers to agree fixes most false alarms, but not on every network.** Detector v3, tested with one of eight tools and one of three networks held out together, keeps the FPR under 2% in 23 of 24 folds (the campus network: 0.69% on average, against 11.4% for the previous detector). Five of eight tools reach 80% of tunnels in every fold; dns2tcp, dnsshell and ozymandns fall to 50 or 57% when CIC is the missing network. The target is therefore missed, and this is not a blind test (section 5.16).
 - **Rates relative to a host's own past do not help here.** Tunnel sessions look normal against their own history because the tunnel runs from the first window. A peer comparison could not be tested: UFU never has four sources active in the same minute.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
@@ -427,6 +428,63 @@ What this changes: the FPR of section 5.13 (under 1%) describes the two networks
 
 Limits: 11 blind tunnels from one simulated environment, all fast (most windows hold hundreds of new names), so slow tunnels remain untested. The authors filtered the benign captures by hand. ALEXA is one automated client visiting popular sites, not normal use. Enterprise traffic and attacks with real commands could not be tested. These captures are now seen: any fix needs another unseen network.
 
+### 5.16 Detector v3: one tool and one network held out together
+Plan and expectations: `docs/v3_plan.md`, committed before any code (a542daf). Changes against v2: 830,344 more benign host names from a public source (DomainRadar, sampled), the Tu captures in training, trigger = **both** layers must be unusual (AND), and thresholds set on benign windows of networks the models were not trained on. Selection was locked (c37c7c9), the test ran once, and the raw tables were committed before interpretation (0d75c1f). **This is not a blind test:** the failure of section 5.15 shaped the design.
+
+**Target (for every tool: 80% of tunnels alerted in its worst network fold, FPR under 2% on every held-out network): not met.** Five of eight tools meet it; dns2tcp, dnsshell and ozymandns do not. The FPR limit holds in 23 of 24 folds. Grouping by source and suffix, AND rule, means of five seeds (`v3_summary_folds.csv`):
+
+| Held-out tool (tunnels) | Alerted, CIC held out | Alerted, UFU held out | Alerted, Tu held out | Highest FPR (always Tu) | Target |
+|---|---|---|---|---|---|
+| DNSExfiltrator (13) | 100% | 100% | 100% | 0.24% | met |
+| cobaltstrike (6) | 100% | 100% | 100% | 0.18% | met |
+| det (1) | 100% | 100% | 100% | 0.20% | met |
+| iodine (132) | 84.4% | 100% | 100% | 0.19% | met |
+| dnscat2 (21) | 81.0% | 100% | 100% | 0.24% | met |
+| dns2tcp (36) | **57.2%** | 100% | 100% | 1.01% | missed |
+| ozymandns (2) | **50%** | 100% | 100% | 0.77% | missed |
+| dnsshell (2) | **50%** | 100% | 100% | **2.73%** | missed |
+
+No false alarm was raised in any fold on CIC (905 windows, so the 95% interval reaches 0.4%) or UFU (29,916 sampled windows). On Tu campus the mean FPR over the eight tools is 0.69%: 0% on ALEXA and 0.73% on the daily captures.
+
+The rules side by side (worst fold over all tools and networks; suffix grouping):
+
+| Rule | Tools with at least 80% of tunnels in every fold | Highest FPR CIC / UFU / Tu | Tools meeting the target |
+|---|---|---|---|
+| **AND (main)** | 5 of 8 | 0 / 0 / 2.7% | 5 |
+| OR | 7 of 8 | 0 / 0 / 11.3% | 0 |
+| Name layer only | 3 of 8 | 0 / 0 / 11.3% | 0 |
+| Volume layer only | 5 of 8 | 0 / 53.1% / 0.3% | 5 |
+| Count rule | 5 of 8 | 0 / 61.6% / 0% | 0 |
+
+Why (post hoc, from saved tables; nothing was rescored):
+- **All misses are in the folds that hold out CIC** (42 of 213 tunnels). Thresholds then come from UFU and Tu only, the two busy networks, and the AND threshold rises to about 0.975 (seven of the eight tools), against 0.80 to 0.96 in the other folds. Short tunnels with little volume or short names fall below it: the iodine and dns2tcp scenarios of Korving-F often have one or two eligible windows, and the four idle dnscat2 tunnels of UFU send few names.
+- **The three networks set the result as much as the models do.** Which network is missing moves recall from 100% to 50 or 57%. Two networks are too few to set a threshold that holds on a third.
+- **AND removes the v2 false alarms.** The name layer alone still alerts on 39.9% of ALEXA windows and 7.7% of daily windows; the volume layer does not agree, so AND stays quiet.
+- **The name layer still fails on some tools.** It flags 33 to 41% of ozymandns names, but 70 to 89% without the public names: more benign host names also hide this tool.
+- **Volume only meets the target for as many tools, but is fragile:** with dnscat2 and UFU held out it alerts on 53% of UFU's benign windows, and it notices only 1 of 13 DNSExfiltrator tunnels in two of three folds.
+
+Ablations of AND: without the public names the Tu window FPR is lower (0.23% against 0.69%) and 4 tools meet the target instead of 5, although more single names are flagged by mistake (Tu daily 20.7% against 12.4%). So the public names did not lower the window FPR; they changed which tunnels are found. With names that share a suffix with the held-out network removed as well, FPR is unchanged (0.67%) and iodine falls to 76.1%, below the target.
+
+Source-only grouping: AND alerts on 11.8% of Tu windows (12.3% on the daily captures), so the grouping by suffix is needed. Slow tunnels (SYNTHETIC, worst fold): at one tenth of the queries, AND alerts 82% of iodine, 43% of dnscat2, 31% of dns2tcp and 8% of DNSExfiltrator tunnels; at one hundredth, 0 to 50% depending on the tool. **AND pays for its low FPR with slow tunnels:** OR finds 92% of the DNSExfiltrator tunnels at one tenth.
+
+Against the expectations written before the code:
+
+| Expectation (worst network fold) | Result | |
+|---|---|---|
+| iodine, dns2tcp, dnscat2, DNSExfiltrator, cobaltstrike, det, ozymandns at least 95% | 3 of 7 (84, 57, 81, 100, 100, 100, 50%) | **not met** |
+| dnsshell 1 of 2 | 1 of 2, but 2 of 2 in the other two folds | met in the worst fold; my reason (AND can never alert on plain numbers) was wrong |
+| FPR: CIC under 2%, UFU under 1% | 0 and 0 | met |
+| FPR: Tu 0.5 to 3%, ALEXA under 5% | 0.18 to 2.73% (mean 0.69%), ALEXA 0% | met, partly below the range |
+| At least one fold over 2% | one (dnsshell, Tu) | met |
+| Full target missed | missed | met |
+| OR: highest recall, FPR over 5% on Tu | 7.7 to 11.3%; highest for 7 of 8 tools (dnscat2: name layer) | mostly met |
+| Volume only: all tunnels, FPR 1 to 5% on Tu | 8% of DNSExfiltrator, 62% of dnscat2, 67% of dns2tcp; Tu FPR up to 0.3% | **wrong** |
+| Count rule misses most DNSExfiltrator and dnscat2 tunnels | 92% and 38% missed | half met |
+| Source-only FPR over 2% on Tu | 11.8% | met |
+| Higher per-name FPR on Tu without public names | ALEXA 72.9 against 65.4%, daily 20.7 against 12.4% | met |
+
+Limits: not blind; three networks, so each threshold rests on two; det, dnsshell and ozymandns have one or two tunnels, so one tunnel is 50 or 100 points; the Tu captures have no licence yet, and if the authors refuse, the results fall back to the folds that hold out Tu, retrained without its tunnels. 100% in those folds cannot be assumed to survive that.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -438,7 +496,8 @@ Limits: 11 blind tunnels from one simulated environment, all fast (most windows 
 
 ## 7. Limitations
 - **The false-positive rate does not carry over to a new network** (section 5.15): 11.4% of campus windows against under 1% on the two networks used for training. The name layer has seen too few machine-generated benign host names.
-- Ten tools in total: four used for training, six seen only in blind tests (dnscapy and tuns as names only; cobaltstrike, det, dnsshell and ozymandns). Attack traffic comes from laboratories only.
+- The v3 detector (section 5.16) depends on which networks set its thresholds: without CIC it misses 42 of 213 tunnels, with CIC none. It also notices few slowed-down tunnels (SYNTHETIC), and a tunnel that sends fewer than 5 queries a minute is never judged.
+- Ten tools in total: eight are used in training v3, and dnscapy and tuns were seen as names only. Attack traffic comes from laboratories only.
 - Short polling names are a blind spot of the models in sections 5.1 to 5.12: on iodine and dns2tcp most names are 8 to 10 characters before the domain and are missed (section 5.12). The two-layer detector (section 5.13) notices these tunnels from whole windows, and 10 of 11 blind tunnels (section 5.15), but with far too many false alarms on a new network. On the blind names of section 5.14, Layer A alone still misses most short numbered names (72% for tuns).
 - The UFU tunnel traffic is idle polling without data, and 3.4 million names are near copies of each other. Its recall figures describe one traffic pattern, not a population of attacks.
 - CIC captures are cut at 96 bytes, so the visible name stops at 41 characters and the models are trained on that view.
@@ -447,7 +506,7 @@ Limits: 11 blind tunnels from one simulated environment, all fast (most windows 
 - Stress tests are synthetic feature perturbations. Policy B is tuned on perturbations of the same kind.
 - The encoding test (section 5.9) uses generated strings, not traffic from real tools; it shows that names made of ordinary words, without numbers, are not detected by these lexical features.
 - On CIC, long benign names (25 visible characters or more, 2.8% of benign test queries) have a false-positive rate of 1.2 to 1.8% with the full feature set, far above the headline FPR.
-- Except in sections 5.10, 5.13 and 5.15, detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation. Our own session detector (section 5.10) uses simple volume and entropy statistics per source and window; it did not generalise from CIC to UFU, and CIC has only 18 captures to split.
+- Except in sections 5.10, 5.13, 5.15 and 5.16, detection uses one query name at a time. Methods that use several queries, such as GraphTunnel, report better generalisation. Our own session detector (section 5.10) uses simple volume and entropy statistics per source and window; it did not generalise from CIC to UFU, and CIC has only 18 captures to split.
 - The encoding-robust selection (section 5.11) used hex as a training encoding while it was known that dnscat2 is hex, so its UFU result is not a blind test. Its trees miss dictionary-word names, with or without a number.
 - The peer baseline for sessions could not be tested: UFU never has four active sources in one window.
 - Stateful features could not be reproduced (DNSDB lookups).
