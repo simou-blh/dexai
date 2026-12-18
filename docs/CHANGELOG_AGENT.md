@@ -112,3 +112,4 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - Result: target met for 5 of 8 tools, FPR under 2% in 23 of 24 folds. Several expectations failed, see report section 5.16.
 - a19b2e8: final fit and DNSTunnel2026 reader, scorer and summary, tested on made-up records only. The dataset is not downloaded.
 - Docs: report 5.16, summary and limitations; FINDINGS 13; README 12 and commands; HANDOFF 24. Tests: 192 passed; leak check showed only the two allowed placeholders.
+- Freeze: `v3_final_reference.csv` reproduced exactly for all five seeds by `blind_dnstunnel2026 --check-only`; protocol for DNSTunnel2026 written before any download.
