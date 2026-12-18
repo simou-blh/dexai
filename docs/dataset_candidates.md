@@ -91,6 +91,11 @@ Nothing was downloaded or saved. GitHub metadata came from the public API; Mende
 - The author confirmed by email, received 2026-12-18: "I just added the license files to the projects... please feel free to use the datasets as you see fit."
 - The earlier finding ("MIT not confirmed for the data") is superseded. Details and citation: [dataset_korving.md](dataset_korving.md).
 
+## Next blind dataset (2026-12-18, metadata only)
+- **Bubnov v2** (doi:10.17632/mzn9hvdcxg.2, CC BY 4.0) now has files labelled per tool: dns2tcp, dnscapy, iodine, tuns. This supersedes "Not stated" in the first table, which describes version 1. Chosen; protocol in [blind_test_protocol_bubnov.md](blind_test_protocol_bubnov.md).
+- **Tu et al.** (https://github.com/Utah1A/DNS-tunnelling-detection-by-fusing-encoding-feature-and-behavioral-feature, paper doi:10.1016/j.cose.2023.103357): pcaps of iodine, dnscat2, dns2tcp, ozymandns, DNS shell, Cobalt Strike, DET and dnsexfiltrator, plus benign captures. It could test the tunnel layer. **No licence found** (GitHub detects none, no LICENSE file): not downloaded; permission to be asked.
+- BCCC-CIC-Bell-DNS-2024 stays rejected: derived from our main dataset.
+
 ## Open questions before any download
 - Korving-F: the actual licence text; the length of the names; whether the logs and pcaps hold the same names.
 - GraphTunnel: licence or written permission; per-tool file layout; snap length.
