@@ -166,3 +166,33 @@ def test_balanced_brier_and_ece():
     assert balanced_brier_ece([1, 0, 0], [1.0, 0.0, 0.0]) == (0.0, 0.0)
     b, e = balanced_brier_ece([1, 0, 0, 0], [0.5] * 4)
     assert b == pytest.approx(0.25) and e == pytest.approx(0.0)
+
+
+def _raw_tables():
+    tun, ben = [], []
+    for m, r in (("two_layer", 1.0), ("count_rule", 0.0)):
+        for c, x in (("a", r), ("b", 0.5)):
+            tun.append({"seed": 42, "held_out": "t", "key": "suffix", "method": m, "variant": "full", "capture": c,
+                        "windows": 2, "recall_locked": x, "recall_equal_fpr": x})
+        for lab, n, el in (("CIC", 200, 200), ("UFU", 1000, 4000)):
+            ben.append({"seed": 42, "held_out": "t", "key": "suffix", "method": m, "lab": lab, "capture": lab,
+                        "scored": n, "false_alarms_locked": 1, "false_alarms_equal_fpr": 2, "threshold_locked": 0.5,
+                        "threshold_equal_fpr": 0.4, "eligible": el, "all_windows": el * 10, "client_hours": 8})
+    return pd.DataFrame(tun), pd.DataFrame(ben)
+
+
+def test_summary_target_and_margin():
+    from src.experiments import two_layer_summary as su
+    tun, ben = _raw_tables()
+    s = su.add_target(su.tunnel_table(tun).merge(su.fpr_table(ben), on=su.KEY)).set_index("method")
+    assert s.loc["two_layer", "fpr_CIC"] == pytest.approx(0.005) and s.loc["two_layer", "fpr_UFU"] == pytest.approx(0.001)
+    assert s.loc["two_layer", "alerts_per_client_hour_UFU"] == pytest.approx(0.5)
+    assert bool(s.loc["two_layer", "target_met"]) and not bool(s.loc["count_rule", "target_met"])
+    m = su.margin_table(s.reset_index())
+    assert m["margin_alerted_locked"].iloc[0] == 0.5 and m["margin_recall_locked"].iloc[0] == 0.5
+
+
+def test_wilson_interval_of_zero_alarms_is_not_zero():
+    from src.experiments.two_layer_summary import wilson
+    lo, hi = wilson(0, 200)
+    assert lo == 0.0 and 0.015 < hi < 0.025
