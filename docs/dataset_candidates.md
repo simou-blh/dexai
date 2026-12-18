@@ -102,3 +102,13 @@ Nothing was downloaded or saved. GitHub metadata came from the public API; Mende
 - Belgrade: columns of `dataset.csv` (`dataset_description.txt`).
 - Bubnov: whether a tool column exists.
 - For every dataset: size on disk, and whether any captures contain personal data.
+
+## Sources for v3 (2026-12-18, licences read on the publishers' pages)
+| Source | Licence | Decision |
+|---|---|---|
+| DomainRadar, benign CESNET and Umbrella names (doi:10.5281/zenodo.13330074) | CC BY 4.0 | training names, see [dataset_domainradar.md](dataset_domainradar.md) |
+| Tranco | mixes five providers, some CC BY-NC or CC BY-SA | not used |
+| Cisco Umbrella list, direct | none stated on its page | not used |
+| CrUX | CC BY 4.0 | reserve; websites only |
+| n0kovo_subdomains | GPL-3.0 | not used; a guessing wordlist |
+| **DNSTunnel2026** (doi:10.5281/zenodo.23326431) | CC BY 4.0 | **reserved as the final blind test. Not downloaded; only the public description was read.** DNS logs of 25 enterprises with timestamps and a company identifier; synthetic tunnels |

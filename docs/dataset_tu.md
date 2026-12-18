@@ -7,6 +7,7 @@
 - **No licence file**, and GitHub detects no licence. The README calls the dataset "publicly available" and asks users to cite the paper. That is not an explicit licence.
 - The project owner sent the authors a permission email on 2026-12-18. No reply yet.
 - The project owner decided to use the data for evaluation in the meantime. If the authors refuse or set conditions, use stops and this file is updated.
+- **Change on 2026-12-18:** after the blind test (report section 5.15) the project owner approved using the captures for **training** detector v3 as well ([v3_plan.md](v3_plan.md)), still without a licence and with the paper cited. **No model trained on them is published.** If the authors refuse, v3 falls back to the folds that hold out the Tu campus network, retrained without the Tu tunnels.
 - **The captures are never redistributed**: they stay in `data/raw/tu/` (git-ignored), and so do all derived event tables. Only counts and rates are committed, with no name and no address. According to the README the addresses belong to isolated networks.
 
 ## Contents at this commit (file tree and README only, read before any download)
