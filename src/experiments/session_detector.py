@@ -21,12 +21,24 @@ Protocol (5 seeds):
     (encoding_robustness.generate, "plain" layout), keeping the timestamps
     ("same timing") or keeping one exfiltration query in ten ("one in ten").
     Only sessions that contain injected names are scored (recall).
-  - Feature sets: "headline" (no length, no numeric-first share) and "full"
-    (ablation). Windows 10, 60 (headline) and 300 seconds.
+  - Feature sets: "headline" (no length, no numeric-first share), "full"
+    (ablation) and "relative_own" (rate and distinct-name count as z-scores
+    against the same source's previous 30 windows, plus the two entropy
+    features). Windows 10, 60 (headline) and 300 seconds.
+  - Relative variant (a), own baseline: the first 30 windows of every source
+    have no baseline and get no score; every detector is therefore also
+    reported on the rows that have one ("[own-baseline rows]"). Expected to
+    collapse: CIC attack captures and the UFU tunnel are attack traffic from
+    the start, so the baseline is the attack itself.
+  - Relative variant (b), peers: z-score against the other sources active in
+    the same capture and window (at least 3). UFU only: CIC has a single client,
+    so it does not apply there and no model can be trained on it; it is scored
+    untrained, flagged at z >= 2 (fixed, not tuned).
 
 Run from the project root (needs dns_events.parquet and data/processed/ufu_events/):
     python -m src.experiments.session_detector
 """
+import gc
 import warnings
 
 import numpy as np
@@ -37,8 +49,9 @@ from sklearn.metrics import roc_auc_score
 from src.data.inspect_quality import OUT_DIR, ROOT, load_config
 from src.experiments.distribution_shift import BUILDERS
 from src.experiments.encoding_robustness import generate
-from src.sessions.features import (CI_COLUMNS, FEATURE_SETS, HEADLINE_WINDOW, WINDOWS,
-                                   capture_split, name_table, sessions, share_flagged, visible)
+from src.sessions.features import (BASELINE_WINDOWS, CI_COLUMNS, FEATURE_SETS, HEADLINE_WINDOW,
+                                   MIN_PEERS, PEER_SCORES, WINDOWS, add_relative, capture_split,
+                                   name_table, sessions, share_flagged, visible)
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
@@ -48,9 +61,22 @@ PREFIX = "dnscat."
 SYNTHETIC = {"synthetic_words_same_timing": 1.0, "synthetic_words_one_in_ten": 0.1}
 
 
-def metrics(y, score):
+SUMMARY_COLS = FEATURE_SETS["full"] + ["z_rate_own", "z_unique_own", "z_rate_peer", "z_unique_peer", "n_events"]
+PEER_Z = 2.0           # fixed, conventional cut for the untrained peer z-scores (not tuned)
+OWN_ROWS = " [own-baseline rows]"
+
+
+def build_sessions(events, window, info, codes):
+    """Session table with the relative (own-baseline and peer) columns added."""
+    tab, idx = sessions(events, window, info, codes)
+    return add_relative(tab), idx
+
+
+def metrics(y, score, threshold=THRESHOLD):
     y, s = np.asarray(y), np.asarray(score, dtype=float)
-    d = s >= THRESHOLD
+    ok = np.isfinite(s)          # rows without a score (e.g. baseline warm-up) are left out
+    y, s = y[ok], s[ok]
+    d = s >= threshold
     pos, neg = y == 1, y == 0
     return {"n_pos": int(pos.sum()), "n_neg": int(neg.sum()),
             "recall": float(d[pos].mean()) if pos.any() else np.nan,
@@ -80,12 +106,35 @@ def score_session_table(tab, idx, n, flags_by_key, sess_models):
     for key, flags in flags_by_key.items():
         cols[f"perq|{key}"] = share_flagged(idx, flags, n)
     for key, (model, feats) in sess_models.items():
-        cols[f"sess|{key}"] = model.predict_proba(tab[feats].to_numpy(float))[:, 1]
+        X = tab[feats].to_numpy(float)
+        ok = np.isfinite(X).all(axis=1)
+        sc = np.full(len(tab), np.nan)
+        if ok.any():
+            sc[ok] = model.predict_proba(X[ok])[:, 1]
+        cols[f"sess|{key}"] = sc
     return pd.concat([tab.reset_index(drop=True), pd.DataFrame(cols)], axis=1)
 
 
+def slim(scored):
+    """Keep only the columns used after scoring (memory: UFU tables are kept for all
+    captures until the end). Values are unchanged; label is stored as int8."""
+    keep = ["label", "z_rate_own"] + PEER_SCORES + SUMMARY_COLS
+    keep += [c for c in scored.columns if c.startswith(("perq|", "sess|"))]
+    out = scored[list(dict.fromkeys(keep))].copy()
+    out["label"] = out["label"].astype(np.int8)
+    return out
+
+
 def collect(rows, tab, test, data, seed, window, keys):
-    """Metrics for every score column of one session table."""
+    """Metrics for every score column of one session table, on all rows and on the rows
+    where the own-baseline features exist (same rows for every detector)."""
+    collect_rows(rows, tab, test, data, seed, window, keys)
+    if "z_rate_own" in tab:
+        warm = tab[np.isfinite(tab["z_rate_own"].to_numpy(float))]
+        collect_rows(rows, warm, test + OWN_ROWS, data, seed, window, keys)
+
+
+def collect_rows(rows, tab, test, data, seed, window, keys):
     y = tab["label"].to_numpy()
     for k in keys:
         det, rest = k.split("|", 1)
@@ -121,7 +170,7 @@ def main(cic_only=False):
     info = name_table(names)
     kinds = ev.groupby("capture")["folder_kind"].first()
     attack_caps, benign_caps = list(kinds[kinds == "Attacks"].index), list(kinds[kinds == "Benign"].index)
-    cic_tabs = {w: sessions(ev, w, info, codes) for w in WINDOWS}
+    cic_tabs = {w: build_sessions(ev, w, info, codes) for w in WINDOWS}
     labels = ev["label"].to_numpy()
 
     rows, models_by_seed, feat_summ = [], {}, []
@@ -140,7 +189,7 @@ def main(cic_only=False):
             tab, idx = cic_tabs[w]
             part = tab["capture"].map(sp).to_numpy()
             for fs, feats in FEATURE_SETS.items():
-                tr = part == "train"
+                tr = (part == "train") & np.isfinite(tab[feats].to_numpy(float)).all(axis=1)
                 for mname, build in BUILDERS.items():
                     m = build(cfg, seed).fit(tab.loc[tr, feats].to_numpy(float),
                                              tab.loc[tr, "label"].to_numpy())
@@ -152,7 +201,7 @@ def main(cic_only=False):
                 collect(rows, scored[mask], name, "real", seed, w, keys)
             if seed == seeds[0] and w == HEADLINE_WINDOW:
                 g = tab.groupby("label")
-                feat_summ.append(g[FEATURE_SETS["full"] + ["n_events"]].mean().assign(
+                feat_summ.append(g[SUMMARY_COLS].mean().assign(own_baseline_share=g["z_rate_own"].apply(lambda s: s.notna().mean()),
                     dataset="CIC", sessions=g.size()).reset_index())
 
         # ---- SYNTHETIC dictionary-word sessions (CIC test attack captures) ----
@@ -168,13 +217,13 @@ def main(cic_only=False):
             sflags = {f"{seed}|{k}": m.predict_proba(sinfo[CI_COLUMNS].to_numpy())[:, 1][sc] >= 0.5
                       for k, m in perq.items()}
             for w in WINDOWS:
-                tab, idx = sessions(sub, w, sinfo, sc)
+                tab, idx = build_sessions(sub, w, sinfo, sc)
                 here = {k: v for (ww, k), v in sess_models.items() if ww == w}
                 scored = score_session_table(tab, idx, len(tab), sflags, here)
                 scored = scored[scored["label"] == 1]
                 if seed == seeds[0] and w == HEADLINE_WINDOW:
                     g = scored.groupby("label")
-                    feat_summ.append(g[FEATURE_SETS["full"] + ["n_events"]].mean().assign(
+                    feat_summ.append(g[SUMMARY_COLS].mean().assign(own_baseline_share=g["z_rate_own"].apply(lambda s: s.notna().mean()),
                         dataset=f"{variant} (test captures, seed {seed})",
                         sessions=g.size()).reset_index())
                 keys = [c for c in scored.columns if c.startswith(("perq|", "sess|"))]
@@ -209,21 +258,30 @@ def main(cic_only=False):
                 for k, m in perq.items():
                     vflags[f"{seed}|{k}"] = m.predict_proba(Xv)[:, 1][ecodes] >= 0.5
             for w in WINDOWS:
-                tab, idx = sessions(t, w, vinfo, ecodes)
+                tab, idx = build_sessions(t, w, vinfo, ecodes)
                 here = {k: v for _, (_, sm) in models_by_seed.items()
                         for (ww, k), v in sm.items() if ww == w}
-                ufu_tabs[(view, w)].append(score_session_table(tab, idx, len(tab), vflags, here))
+                ufu_tabs[(view, w)].append(slim(score_session_table(tab, idx, len(tab), vflags, here)))
+                del tab, idx
             del vflags, vinfo, Xv
         del t
+        gc.collect()
 
     for (view, w), parts in ufu_tabs.items():
         tab = pd.concat(parts, ignore_index=True)
         keys = [c for c in tab.columns if c.startswith(("perq|", "sess|"))]
         for seed in seeds:
             collect(rows, tab, f"ufu_{view}", "real", seed, w, keys)
+        # Variant (b): untrained peer z-scores (no CIC model possible: one client there).
+        for col in PEER_SCORES:
+            s = tab[col].to_numpy(float)
+            m = metrics(tab["label"].to_numpy(), s, threshold=PEER_Z)
+            rows.append({"data": "real", "test": f"ufu_{view}", "window": w, "seed": -1,
+                         "detector": "peer_zscore_untrained", "feature_set": f"z >= {PEER_Z}",
+                         "model": col, **m, "scored_share": float(np.isfinite(s).mean())})
         if w == HEADLINE_WINDOW:
             g = tab.groupby("label")
-            feat_summ.append(g[FEATURE_SETS["full"] + ["n_events"]].mean().assign(
+            feat_summ.append(g[SUMMARY_COLS].mean().assign(own_baseline_share=g["z_rate_own"].apply(lambda s: s.notna().mean()),
                 dataset=f"UFU {view}", sessions=g.size()).reset_index())
 
     # ---------------- outputs ----------------

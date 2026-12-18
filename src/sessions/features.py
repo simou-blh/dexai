@@ -32,6 +32,8 @@ CI_COLUMNS = ["ci_entropy", "ci_digit_ratio", "ci_special_ratio", "ci_unique_cha
 # Grouping keys and provenance: must never appear in a feature list.
 NOT_FEATURES = {"ts", "src_ip", "dst_ip", "capture", "source_file", "session", "window",
                 "label", "label_share", "n_events", "n_unique"}
+# Relative variant (a): rates relative to the source's own past (defined after add_relative).
+FEATURE_SETS["relative_own"] = ["z_rate_own", "z_unique_own", "entropy_mean", "entropy_std"]
 
 
 def visible(names, n=VISIBLE):
@@ -117,6 +119,41 @@ def sessions(events, window, info, codes):
     table["label"] = (lab_sum > 0).astype(int)
     table["label_share"] = lab_sum / cnt
     return table, idx
+
+
+BASELINE_WINDOWS = 30
+MIN_PEERS = 3
+Z_FLOOR = 0.1          # standard-deviation floor (log units) so a flat baseline does not explode
+RELATIVE_OWN = ["z_rate_own", "z_unique_own", "entropy_mean", "entropy_std"]
+PEER_SCORES = ["z_rate_peer", "z_unique_peer"]
+_RELATIVE_BASE = (("log_query_rate", "rate"), ("log_unique_names", "unique"))
+
+
+def add_relative(table, k=BASELINE_WINDOWS, min_peers=MIN_PEERS, floor=Z_FLOOR):
+    """Add per-source relative versions of the two volume features (in place).
+
+    (a) *_own: z-score against the same source's previous k non-empty windows in
+        the same capture; NaN during the first k windows (warm-up).
+    (b) *_peer: leave-one-out z-score against the other sources of the same
+        capture and window; NaN when fewer than min_peers other sources are active.
+    """
+    t = table.sort_values(["capture", "src_ip", "window"])
+    g = t.groupby(["capture", "src_ip"], sort=False, observed=True)
+    for col, short in _RELATIVE_BASE:
+        mean = g[col].transform(lambda s: s.shift(1).rolling(k, min_periods=k).mean())
+        sd = g[col].transform(lambda s: s.shift(1).rolling(k, min_periods=k).std())
+        # NaN wherever the rolling mean is NaN (warm-up)
+        table.loc[t.index, f"z_{short}_own"] = (t[col] - mean) / np.maximum(sd.fillna(0.0), floor)
+
+        w = table.groupby(["capture", "window"], observed=True)[col]
+        n, s1 = w.transform("size"), w.transform("sum")
+        s2 = table[col].pow(2).groupby([table["capture"], table["window"]], observed=True).transform("sum")
+        others = n - 1
+        m_loo = (s1 - table[col]) / others.where(others > 0)
+        var = (s2 - table[col] ** 2) / others.where(others > 0) - m_loo ** 2
+        z = (table[col] - m_loo) / np.maximum(np.sqrt(var.clip(lower=0)), floor)
+        table[f"z_{short}_peer"] = z.where(others >= min_peers)
+    return table
 
 
 def share_flagged(idx, flags, n_sessions):

@@ -82,6 +82,27 @@ def test_no_ip_or_timestamp_in_feature_lists():
     assert not {"length_mean", "length_std", "numeric_first_share"} & set(HEADLINE)
 
 
+def test_add_relative_own_baseline_and_peers():
+    from src.sessions.features import add_relative
+    # one source, 5 windows: rates 1,1,1,1 then 3 -> with k=3 only windows 3 and 4 are scored
+    t = pd.DataFrame({"capture": "A", "src_ip": "s", "window": range(5),
+                      "log_query_rate": [1.0, 1.0, 1.0, 1.0, 3.0],
+                      "log_unique_names": [1.0, 2.0, 3.0, 4.0, 5.0]})
+    add_relative(t, k=3, min_peers=3, floor=0.1)
+    assert t["z_rate_own"].isna().tolist() == [True, True, True, False, False]
+    assert t.loc[3, "z_rate_own"] == pytest.approx(0.0)
+    assert t.loc[4, "z_rate_own"] == pytest.approx(2.0 / 0.1)      # flat baseline -> floor
+    assert t.loc[3, "z_unique_own"] == pytest.approx((4 - 2) / 1.0)  # prev 1,2,3: mean 2, sd 1
+    assert t["z_rate_peer"].isna().all()                             # single source: no peers
+    # peers: 4 sources in one window, leave-one-out z of the busy one
+    p = pd.DataFrame({"capture": "B", "src_ip": list("abcd"), "window": 0,
+                      "log_query_rate": [1.0, 2.0, 3.0, 10.0], "log_unique_names": 1.0})
+    add_relative(p, k=3, min_peers=3, floor=0.1)
+    others = np.array([1.0, 2.0, 3.0])
+    assert p.loc[3, "z_rate_peer"] == pytest.approx((10 - others.mean()) / others.std())
+    assert p["z_rate_own"].isna().all()
+
+
 def test_capture_split_disjoint_and_complete():
     attack = [f"a{i}" for i in range(12)]
     benign = [f"b{i}" for i in range(6)]
