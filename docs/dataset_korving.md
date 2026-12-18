@@ -18,6 +18,7 @@ F. Korving and R. Vaarandi, "DACA: Automated Attack Scenarios and Dataset Genera
 
 ## Contents (from the repository tree and the scenario descriptors, before download)
 - 136 scenario folders, each with a `.metadata` descriptor and one `<id>_full_dataset.tar.gz` (704.5 MB in total; largest 20.2 MB). Archives hold `dns.pcap` (captured on the DNS server with `tcpdump -i any -s 0 port 53`, so names are not cut), the DNS server's query log and Filebeat JSON, and terminal recordings.
+- Scenario ids are not unique: four dnscat2 ids occur in both groups (132 ids, 136 scenarios). Use group plus id as the key; the `blind_korving` tables use the id alone, so their dnscat2 rows are merged pairs.
 - Tunnel domain in every scenario: `example.attack`.
 - DNS servers: BIND9, CoreDNS, Dnsmasq, PowerDNS (34 scenarios each).
 

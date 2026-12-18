@@ -279,6 +279,8 @@ Results, mean over five seeds (`results/tables/robust_final_summary.csv`):
 ### 5.12 Blind test on new tools: Korving-F (iodine, dns2tcp)
 Protocol: `docs/blind_test_protocol.md`, fixed before the download. The models are the frozen ones of section 5.11 (same configurations, seeds and threshold). The scoring script was committed first (1281136), the CIC gate reproduced all 45 reference rows exactly, all 272 downloaded files matched the pinned commit, scoring ran once, and the raw tables were committed before any interpretation (cd9e153). Data: 136 scenarios, 728,287 distinct tunnel names (`docs/dataset_korving.md`).
 
+*Correction (found 2026-12-18, after the test):* the scoring grouped names by scenario id, but four dnscat2 ids occur in both the C2 and the file-transfer group. The 8 dnscat2 scenarios were therefore scored as 4 merged pairs (132 units, not 136). The iodine and dns2tcp scenarios, the blind part, all have unique ids and are unaffected. The raw tables are left as produced. The two-layer detector uses group plus id.
+
 Recall at threshold 0.5, names cut to 41 characters, mean over five seeds (`results/tables/blind_korving_summary.csv`):
 
 | Tool | Cell | Names | Current LogReg / RF / XGBoost | Selected LogReg / RF / XGBoost |
