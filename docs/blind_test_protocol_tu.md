@@ -1,6 +1,6 @@
 # Blind-test protocol: Tu et al. captures (both layers)
 
-Status: amended once (section 8) after the download and before any score. **Sections 1 to 6 were written before any capture was downloaded**, when only the file tree (names, sizes, blob ids) and the README had been read. Changes must be committed, with the reason, before the first score.
+Status: **done; scored once (raw results 282d99e, report section 5.15).** Amended once (section 8) after the download and before any score. **Sections 1 to 6 were written before any capture was downloaded**, when only the file tree (names, sizes, blob ids) and the README had been read. Changes must be committed, with the reason, before the first score.
 
 ## 1. Data
 [dataset_tu.md](dataset_tu.md): commit `5d71ddeddf84f8a7c7a024ce40a92891235bc3ce`, 65 distinct captures. No licence; permission asked, no reply yet; never redistributed. A file whose git blob id differs stops the test.

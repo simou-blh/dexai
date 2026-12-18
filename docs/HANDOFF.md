@@ -192,3 +192,11 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Order kept: freeze a5da784, download with published hashes, layout stop, amendment B1 52ca2de, one scoring run, raw results 48f254d, interpretation in report section 5.14.
 - Layer A: dnscapy 0.978, tuns 0.567 (expectation of 0.90 missed), FPR 0.031 on non-empty regular names. Cause: short numbered polls such as `r45773.tunnel`.
 - Bubnov v2 is now seen. Any change made because of it needs another unseen dataset. The tunnel layer (Layer B) has never had a blind test; it needs captures with time and client, and benign traffic from a real network.
+
+## 23. Tu et al. blind test, both layers (2026-12-18)
+- Order kept: protocol and scripts 3fc3016, summary rules 3c5ad1e, download (65 captures match their blob ids), builder stop, amendment C1 (TCP) 1e605a5, one scoring run, raw results 282d99e, interpretation in report section 5.15.
+- Result, suffix grouping: 10 of 11 blind tunnels, 50 of 50 seen tunnels, campus FPR 11.4% (daily 9.5%, ALEXA 52.5%). Target not met. Volume only: 11 of 11 at 2.0%. Count rule: 11 of 11 at 0%.
+- Cause: Layer A flags long machine-generated host names (89.7% of those with 30 or more characters) and none of the plain-number names of `dnsshell_txt_down`.
+- Always quote this result next to the leave-one-tool-out FPR of section 5.13.
+- Permission: no licence file; email sent 2026-12-18, no reply yet. Data in `data/raw/tu/` and `data/processed/tu_events/`, git-ignored, never redistributed. If the authors refuse, stop using it and update `docs/dataset_tu.md`.
+- These captures are now seen. A fix (more varied benign names, thresholds set on more networks) needs a plan first and another unseen network to test it. The enterprise benign and 150-command sets would have to come from the authors.

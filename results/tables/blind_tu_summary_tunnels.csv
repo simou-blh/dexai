@@ -1,0 +1,61 @@
+status,tool,key,method,share_alerted,alerted_mean,alerted_min,alerted_max,recall_mean,recall_min,recall_max,tunnels,without_window,eligible
+blind,ALL blind,source,count_rule,0.8,8.8,8,9,0.608801652892562,0.47340613931523023,0.6624262101534829,11,0,384
+blind,ALL blind,source,two_layer,0.9090909090909091,10.0,10,10,0.909090909090909,0.9090909090909091,0.9090909090909091,11,0,384
+blind,ALL blind,source,volume_only,1.0,11.0,11,11,1.0,1.0,1.0,11,0,384
+blind,ALL blind,suffix,count_rule,1.0,11.0,11,11,0.8567048979728404,0.821499194585319,0.8733544565482365,11,0,384
+blind,ALL blind,suffix,two_layer,0.9090909090909091,10.0,10,10,0.909090909090909,0.9090909090909091,0.9090909090909091,11,0,384
+blind,ALL blind,suffix,volume_only,1.0,11.0,11,11,0.9966942148760332,0.9917355371900828,1.0,11,0,384
+blind,cobaltstrike,source,count_rule,1.0,6.0,6,6,0.84258658008658,0.8023268398268398,0.856439393939394,6,0,60
+blind,cobaltstrike,source,two_layer,1.0,6.0,6,6,1.0,1.0,1.0,6,0,60
+blind,cobaltstrike,source,volume_only,1.0,6.0,6,6,1.0,1.0,1.0,6,0,60
+blind,cobaltstrike,suffix,count_rule,1.0,6.0,6,6,0.9026515151515152,0.8731060606060606,0.9138257575757577,6,0,60
+blind,cobaltstrike,suffix,two_layer,1.0,6.0,6,6,1.0,1.0,1.0,6,0,60
+blind,cobaltstrike,suffix,volume_only,1.0,6.0,6,6,0.9939393939393939,0.9848484848484849,1.0,6,0,60
+blind,det,source,count_rule,0.0,0.0,0,0,0.0,0.0,0.0,1,0,133
+blind,det,source,two_layer,1.0,1.0,1,1,1.0,1.0,1.0,1,0,133
+blind,det,source,volume_only,1.0,1.0,1,1,1.0,1.0,1.0,1,0,133
+blind,det,suffix,count_rule,1.0,1.0,1,1,0.15789473684210525,0.015037593984962405,0.24812030075187969,1,0,133
+blind,det,suffix,two_layer,1.0,1.0,1,1,1.0,1.0,1.0,1,0,133
+blind,det,suffix,volume_only,1.0,1.0,1,1,1.0,1.0,1.0,1,0,133
+blind,dnsshell,source,count_rule,0.9,1.8,1,2,0.5442857142857143,0.07857142857142857,0.7285714285714286,2,0,84
+blind,dnsshell,source,two_layer,0.5,1.0,1,1,0.5,0.5,0.5,2,0,84
+blind,dnsshell,source,volume_only,1.0,2.0,2,2,1.0,1.0,1.0,2,0,84
+blind,dnsshell,suffix,count_rule,1.0,2.0,2,2,0.9571428571428571,0.9571428571428572,0.9571428571428572,2,0,84
+blind,dnsshell,suffix,two_layer,0.5,1.0,1,1,0.5,0.5,0.5,2,0,84
+blind,dnsshell,suffix,volume_only,1.0,2.0,2,2,1.0,1.0,1.0,2,0,84
+blind,ozymandns,source,count_rule,0.5,1.0,1,1,0.2763636363636363,0.11818181818181818,0.34545454545454546,2,0,107
+blind,ozymandns,source,two_layer,1.0,2.0,2,2,1.0,1.0,1.0,2,0,107
+blind,ozymandns,source,volume_only,1.0,2.0,2,2,1.0,1.0,1.0,2,0,107
+blind,ozymandns,suffix,count_rule,1.0,2.0,2,2,0.9678321678321679,0.9342657342657343,0.9807692307692308,2,0,107
+blind,ozymandns,suffix,two_layer,1.0,2.0,2,2,1.0,1.0,1.0,2,0,107
+blind,ozymandns,suffix,volume_only,1.0,2.0,2,2,1.0,1.0,1.0,2,0,107
+seen tool,ALL seen tool,source,count_rule,0.9840000000000001,49.2,46,50,0.8987635897435897,0.8131923076923077,0.9225923076923077,50,0,296
+seen tool,ALL seen tool,source,two_layer,1.0,50.0,50,50,1.0,1.0,1.0,50,0,296
+seen tool,ALL seen tool,source,volume_only,1.0,50.0,50,50,0.9995,0.9975,1.0,50,0,296
+seen tool,ALL seen tool,suffix,count_rule,1.0,50.0,50,50,0.9676245421245421,0.9591630036630037,0.9699322344322344,50,0,296
+seen tool,ALL seen tool,suffix,two_layer,1.0,50.0,50,50,1.0,1.0,1.0,50,0,296
+seen tool,ALL seen tool,suffix,volume_only,1.0,50.0,50,50,1.0,1.0,1.0,50,0,296
+seen tool,DNSExfiltrator,source,count_rule,1.0,1.0,1,1,0.875,0.875,0.875,1,0,8
+seen tool,DNSExfiltrator,source,two_layer,1.0,1.0,1,1,1.0,1.0,1.0,1,0,8
+seen tool,DNSExfiltrator,source,volume_only,1.0,1.0,1,1,0.975,0.875,1.0,1,0,8
+seen tool,DNSExfiltrator,suffix,count_rule,1.0,1.0,1,1,0.875,0.875,0.875,1,0,8
+seen tool,DNSExfiltrator,suffix,two_layer,1.0,1.0,1,1,1.0,1.0,1.0,1,0,8
+seen tool,DNSExfiltrator,suffix,volume_only,1.0,1.0,1,1,1.0,1.0,1.0,1,0,8
+seen tool,dns2tcp,source,count_rule,1.0,4.0,4,4,1.0,1.0,1.0,4,0,9
+seen tool,dns2tcp,source,two_layer,1.0,4.0,4,4,1.0,1.0,1.0,4,0,9
+seen tool,dns2tcp,source,volume_only,1.0,4.0,4,4,1.0,1.0,1.0,4,0,9
+seen tool,dns2tcp,suffix,count_rule,1.0,4.0,4,4,1.0,1.0,1.0,4,0,9
+seen tool,dns2tcp,suffix,two_layer,1.0,4.0,4,4,1.0,1.0,1.0,4,0,9
+seen tool,dns2tcp,suffix,volume_only,1.0,4.0,4,4,1.0,1.0,1.0,4,0,9
+seen tool,dnscat2,source,count_rule,0.911111111111111,8.2,5,9,0.7782165242165242,0.45370370370370366,0.8636182336182336,9,0,119
+seen tool,dnscat2,source,two_layer,1.0,9.0,9,9,1.0,1.0,1.0,9,0,119
+seen tool,dnscat2,source,volume_only,1.0,9.0,9,9,1.0,1.0,1.0,9,0,119
+seen tool,dnscat2,suffix,count_rule,1.0,9.0,9,9,0.9619658119658119,0.9594017094017094,0.9636752136752137,9,0,119
+seen tool,dnscat2,suffix,two_layer,1.0,9.0,9,9,1.0,1.0,1.0,9,0,119
+seen tool,dnscat2,suffix,volume_only,1.0,9.0,9,9,1.0,1.0,1.0,9,0,119
+seen tool,iodine,source,count_rule,1.0,36.0,36,36,0.9183119658119658,0.880591168091168,0.93005698005698,36,0,160
+seen tool,iodine,source,two_layer,1.0,36.0,36,36,1.0,1.0,1.0,36,0,160
+seen tool,iodine,source,volume_only,1.0,36.0,36,36,1.0,1.0,1.0,36,0,160
+seen tool,iodine,suffix,count_rule,1.0,36.0,36,36,0.9680148555148556,0.9569037444037445,0.9707926332926333,36,0,160
+seen tool,iodine,suffix,two_layer,1.0,36.0,36,36,1.0,1.0,1.0,36,0,160
+seen tool,iodine,suffix,volume_only,1.0,36.0,36,36,1.0,1.0,1.0,36,0,160

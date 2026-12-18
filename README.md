@@ -51,8 +51,9 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 6. **An alert layer works in the lab, with a thin margin (demonstration).** Grouping decisions per host in 10-second windows flags all 6 held-out attack sessions after 6.6 s on average, with no false alert in 17 to 18 hours of benign traffic. One benign burst of internationalised domain names came close to alerting. The testbed has one client and the destination address separates the classes, so this is not a benchmark. Recommendations are dry-run only: nothing is blocked.
 7. **Synthetic hex and base32 training names remove the trees' dependence on `dnscat.`, but the test is not blind.** Model choices were locked on CIC plus generated names before UFU was scored. Without `dnscat.`, the selected Random Forest and XGBoost find 100% of tunnel names (before: 3% and 11%) at 0.1% FPR. Hex was chosen knowing that dnscat2 uses hex. The same models miss dictionary-word names.
 8. **The blind test on two new tools failed.** On Korving-F, the frozen models find about 21% of distinct iodine names and 1 to 4% of dns2tcp names. Most of these names are short polling messages, unlike the long names the models were trained on.
-9. **Judging a minute of traffic instead of one name notices every lab tunnel, mostly because of volume.** With each tool left out of training in turn, the two-layer detector alerts all tunnels of all four tools with under 1% false positives on benign windows (grouped by source and domain; grouped by source only, two tools miss that limit). The name layer matters mainly for slowed-down tunnels (synthetic). This is not a blind test, and real networks were not tested.
-10. **A second blind test, on names only, was half passed.** The frozen name layer flags 97.8% of dnscapy names but only 56.7% of tuns names (we expected at least 90%), with 3.1% false positives. It still misses most short numbered polling names. The tunnel layer has no blind test yet.
+9. **Judging a minute of traffic instead of one name notices every lab tunnel, mostly because of volume.** With each tool left out of training in turn, the two-layer detector alerts all tunnels of all four tools with under 1% false positives on benign windows (grouped by source and domain; grouped by source only, two tools miss that limit). The name layer matters mainly for slowed-down tunnels (synthetic). This is not a blind test, and the low false-positive rate did not hold on a new network (finding 11).
+10. **A second blind test, on names only, was half passed.** The frozen name layer flags 97.8% of dnscapy names but only 56.7% of tuns names (we expected at least 90%), with 3.1% false positives. It still misses most short numbered polling names.
+11. **The first blind test of the full detector failed on false alarms.** On captures it had never seen, the frozen detector alerts 10 of 11 tunnels of four new tools, but also 11.4% of benign campus windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A plain count of new names did better on this test, though it failed on others.
 
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
@@ -354,6 +355,10 @@ python -m src.experiments.two_layer_summary
 python -m src.experiments.two_layer_final
 python -m src.data.download_bubnov
 python -I scripts/run_isolated.py src.experiments.blind_bubnov   # runs once
+python -m src.data.download_tu                 # no licence: evaluation only, never redistribute
+python -I scripts/run_isolated.py src.data.build_tu_events
+python -I scripts/run_isolated.py src.experiments.blind_tu       # runs once
+python -m src.experiments.blind_tu_summary
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts

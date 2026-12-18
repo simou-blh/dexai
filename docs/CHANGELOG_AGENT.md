@@ -102,3 +102,7 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - a5da784: final detector frozen, exact reproduction checked. 52ca2de: amendment B1 (file layout), before any score. 48f254d: raw results of the single scoring run.
 - Result: dnscapy 0.978, tuns 0.567 (expected at least 0.90), regular FPR 0.031. Layer B not testable on names only.
 - Docs: report 5.13 and 5.14, FINDINGS 10 and 11, README findings 9 and 10 and commands, HANDOFF 21 and 22. Tests: 165 passed before every commit of the final code.
+## Tu et al. blind test (2026-12-18)
+- 3fc3016: dataset record, locked protocol, scripts. 3c5ad1e: summary rules. 1e605a5: amendment C1 (TCP queries), before any score. 282d99e: raw results of the single scoring run.
+- Result: 10 of 11 blind tunnels, campus FPR 11.4% (target under 1%, not met). Several written expectations failed, see report section 5.15.
+- Docs: report 5.15, summary and limitations; FINDINGS 12 and a caveat in 10; README 11 and commands; HANDOFF 23. Tests: 172 passed; leak check showed only the two allowed placeholders.

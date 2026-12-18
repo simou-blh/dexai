@@ -1,6 +1,6 @@
 # DEXAI: key findings on one page
 
-DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent tests: UFU-Do53-EXF (tool: dnscat2) and, as blind tests, Korving-F (tools: iodine, dns2tcp) and Bubnov v2 (tools: dnscapy, tuns; names only). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
+DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent tests: UFU-Do53-EXF (tool: dnscat2) and, as blind tests, Korving-F (tools: iodine, dns2tcp) Bubnov v2 (tools: dnscapy, tuns; names only) and Tu et al. (tools: cobaltstrike, det, dnsshell, ozymandns; campus benign traffic). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
 
 **1. A near-perfect lab score did not mean a reliable detector.**
 All models exceed 99.9% accuracy on held-out CIC traffic. On the other tool's tunnel, Random Forest finds 70.8% and XGBoost 71.5% of tunnel names; Logistic Regression keeps 99.95%.
@@ -40,10 +40,14 @@ With every model frozen before the download, the detectors find about 21% of dis
 
 **10. Judging a minute of traffic instead of one name notices every lab tunnel, mostly because of volume.**
 A two-layer detector, tested on each of four tools while that tool was left out of training and selection, alerts 100% of tunnels at a false-positive rate of 0.32 to 0.76% (CIC) and 0.04 to 0.12% (UFU) on benign windows. Counting distinct names alone alerts 0 to 100% of tunnels, depending on the tool, at 1.64% on UFU. A version without the name layer does as well at full speed; the name layer helps when tunnels are slowed down (SYNTHETIC, 1 query in 100: 92% against 3% of DNSExfiltrator tunnels).
-*Source:* `results/tables/two_layer_summary.csv`, `two_layer_margin.csv`; report section 5.13. *Limit:* not blind, as finding 9 shaped the design. Grouping by source only misses the 1% target for two tools. The CIC figure rests on about 286 windows per seed (95% interval up to 2.7%). Lab tunnels never repeat a name, and benign lab traffic repeats often; real networks were not tested.
+*Source:* `results/tables/two_layer_summary.csv`, `two_layer_margin.csv`; report section 5.13. *Limit:* not blind, as finding 9 shaped the design. Grouping by source only misses the 1% target for two tools. The CIC figure rests on about 286 windows per seed (95% interval up to 2.7%). Lab tunnels never repeat a name, and benign lab traffic repeats often. **The low false-positive rate did not hold on a new network (finding 12).**
 
 **11. On two new tools in a blind test, the name layer works for one and half-fails for the other.**
 Frozen before the download, it flags 97.8% of dnscapy names but 56.7% of tuns names (expected: at least 90%), with 3.1% false positives on regular names that have a subdomain. It finds every long tuns name and 28% of the short numbered ones. Older models already find 94 to 99.6% of dnscapy names, and at most 39.5% of tuns names.
-*Source:* `results/tables/blind_bubnov_runs.csv`, `blind_bubnov_lengths.csv`; report section 5.14. *Limit:* names only, so the tunnel layer of finding 10 has no blind test; the false-positive rate is 11.7% on regular names of 13 to 29 characters.
+*Source:* `results/tables/blind_bubnov_runs.csv`, `blind_bubnov_lengths.csv`; report section 5.14. *Limit:* names only, so the tunnel layer is not tested here (see finding 12); the false-positive rate is 11.7% on regular names of 13 to 29 characters.
+
+**12. The first blind test of the full detector failed: it finds new tunnels but raises far too many false alarms on a new network.**
+Frozen before the download, it alerts 10 of 11 tunnels of four new tools (cobaltstrike 6/6, det 1/1, ozymandns 2/2, dnsshell 1/2) and all 50 tunnels of tools seen in training. But it also alerts 11.4% of benign campus windows (target: under 1%; 3.4 to 19.0% between seeds). The name layer flags 90% of long, machine-generated host names. A plain count of distinct names alerts all 11 blind tunnels with no false alarm here.
+*Source:* `results/tables/blind_tu_summary_tunnels.csv`, `blind_tu_summary_benign.csv`, `blind_tu_summary_names.csv`; report section 5.15. *Limit:* few, fast tunnels from one lab; the count rule failed on other data (finding 10); the enterprise and 150-command sets are not public.
 
 Cost (for context): calibration and REVIEW add about 0.1 ms per 1,000 queries; SHAP is the only expensive part (`results/tables/benchmark_*.csv`).
