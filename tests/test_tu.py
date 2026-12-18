@@ -51,3 +51,16 @@ def test_windows_names_and_missing_windows(tmp_path):
     n = pd.DataFrame(name_rows(names, np.full(7, 0.9), 0.95, 42))
     det = n[(n["level"] == "tool") & (n["group"] == "det") & (n["names_in"] == "all")].iloc[0]
     assert (det["n"], det["flagged"], det["review"]) == (6, 6, 6)
+
+
+def test_summary_counts_missing_windows_and_pools_benign():
+    from src.experiments.blind_tu_summary import benign_summary, tunnel_summary
+    base = {"key": "suffix", "method": "two_layer", "seed": 42}
+    t = tunnel_summary(pd.DataFrame([
+        {**base, "capture": "a", "tool": "det", "status": "blind", "alerts": 1, "eligible": 4},
+        {**base, "capture": "b", "tool": "ozymandns", "status": "blind", "alerts": 0, "eligible": 0}])).set_index("tool")
+    assert t.loc["ALL blind", "share_alerted"] == 0.5 and t.loc["ALL blind", "recall_mean"] == 0.125
+    assert t.loc["ozymandns", "without_window"] == 1
+    b = benign_summary(pd.DataFrame([{**base, "capture": c, "alerts": a, "eligible": 100, "windows": 200, "client_hours": 2}
+                                     for c, a in (("ALEXA", 9), ("daily_1", 1), ("daily_2", 2))])).set_index("capture")
+    assert b.loc["campus, all", "fpr_mean"] == pytest.approx(0.04) and b.loc["daily (3)", "fpr_mean"] == pytest.approx(0.015)
