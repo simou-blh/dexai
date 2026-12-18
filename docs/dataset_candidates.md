@@ -86,6 +86,11 @@ Nothing was downloaded or saved. GitHub metadata came from the public API; Mende
 | Belgrade | CC BY 4.0. Files: `dataset.csv` (8.25 GB), `dataset_modified.csv` (10 MB), `dataset_description.txt` (1.6 KB), `english_words.txt`. The file contents are behind a Cloudflare browser check, so the columns could not be read by script. Still unknown whether raw names are included. |
 | Bubnov | CC BY 4.0. Files: `training.csv` (1.9 MB), `validating.csv` (0.6 MB). The description gives labels 0 and 1 only; no tool column is described. Header not readable by script (same Cloudflare check). |
 
+## Korving-F licence confirmed (2026-12-18)
+- `LICENSE.txt` now exists at commit `9b47c3fcc570769dcebe762df1d50dfe77dadedf` ("Add MIT License to the project", 2026-12-18T06:14:06Z): the standard **MIT License** text, "Copyright (c) 2022 Frank Korving". The GitHub API reports `spdx_id` MIT.
+- The author confirmed by email, received 2026-12-18: "I just added the license files to the projects... please feel free to use the datasets as you see fit."
+- The earlier finding ("MIT not confirmed for the data") is superseded. Details and citation: [dataset_korving.md](dataset_korving.md).
+
 ## Open questions before any download
 - Korving-F: the actual licence text; the length of the names; whether the logs and pcaps hold the same names.
 - GraphTunnel: licence or written permission; per-tool file layout; snap length.

@@ -6,7 +6,7 @@ Status: **written before any download.** Nothing from this dataset has been down
 Test the frozen DEXAI detectors on tunnel tools that played no part in training, selection or design: **iodine** and **dns2tcp**. This is the blind test that UFU could not be: hex was chosen as a training encoding knowing that dnscat2 uses hex (report section 5.11). dnscat2 scenarios in Korving-F are scored too, but reported separately as **not blind** (same tool as UFU).
 
 ## 2. Preconditions (all required before the download)
-1. The licence of the data is confirmed in writing (licence file, or an answer from the author) and recorded in `docs/dataset_candidates.md`. As of 2026-12-18 it is **not** confirmed: the README's MIT statement names DACA, the generation framework, and the repository has no LICENSE file.
+1. The licence of the data is confirmed in writing (licence file, or an answer from the author) and recorded in `docs/dataset_candidates.md`. **Done 2026-12-18:** MIT `LICENSE.txt` at commit 9b47c3f and the author's email; see `docs/dataset_korving.md`.
 2. The user gives an explicit go.
 3. The scoring script (`src/experiments/blind_korving.py`, step 5.1) and its tests are committed and pushed **before** the download.
 
@@ -75,3 +75,17 @@ Recorded now so that the results can be compared with them, not to choose anythi
 - base32 scenarios (iodine, dns2tcp): high recall for all models, as for SYNTHETIC base32 (`encoding_robustness_summary.csv`).
 - base64 and base128 scenarios: unknown. The selected trees were trained with hex and base32 only.
 - The current tree models may depend on the base domain, as they did on `dnscat.`. V2 shows whether they do.
+
+## 8. Amendments made before the download (2026-12-18)
+Made after the licence was confirmed and before any archive was downloaded, opened or scored. The only dataset files read so far are the repository tree (names and sizes) and the 136 `.metadata` scenario descriptors (about 2 KB each, no traffic), read to define the cells below.
+
+- **A1 Location.** Data go to `data/raw/korving_f/<group>/<id>/` (git-ignored), as the user asked, instead of `data/external/`. One folder per scenario; archives are read as streams, never extracted to disk.
+- **A2 Cells.** From the descriptors: iodine (96 file-transfer scenarios; encodings raw, base32, base64, base128; record types cname, mx, null, private, srv, txt), dns2tcp (32; record types KEY and TXT, compression on and off; file transfer and command-and-control), dnscat2 (8, not blind). DNS servers BIND9, CoreDNS, Dnsmasq, PowerDNS. Tunnel domain `example.attack` everywhere.
+- **A3 dns2tcp has no encoding option.** Its primary cell is the tool itself ("dns2tcp"); record type and compression are the breakdown.
+- **A4 Count check made precise.** The capture is taken on the DNS server on every interface, so each client query also appears as the server's forwarded query: packet counts and log lines differ by design. The check therefore compares distinct names: at least 99% of the distinct tunnel names in the pcap that are written only with `[A-Za-z0-9._+-]` must appear in the server log text of the same archive (query log or Filebeat JSON). Names with other bytes (iodine raw and base128) are left out of the check, because logs escape them. A failing scenario stops the build (`src/data/build_korving_table.py`).
+- **A5 CIC names.** Names are removed if they occur anywhere in the CIC table (all splits), as `robust_final` did for UFU; this includes the training and validation splits named in section 4.
+- **A6 Distinct names.** Exact strings per scenario; after the cut, duplicates within a scenario and view are dropped (as for UFU). A cell's recall pools the names of its scenarios.
+- **A7 Secondary policies.** Computed with `conformal.run_seed` (same fitting on CIC as `conformal.py`), on at most 200,000 names per view, tool and encoding (seeded sample, seed 42), for memory.
+- **A8 Session-level analysis dropped.** It needs session models that exist only inside `session_detector.main`, Korving has no benign sessions, and report section 5.10 already shows no transfer. Dropped before any data were seen.
+- **A9 Isolated Python.** The scripts that read the archives run with `python -I` through a launcher that puts only the project root on `sys.path`.
+- **A10 Scripts.** Download: `src/data/download_korving.py` (pinned commit, SHA-256 per file). Name table and count check: `src/data/build_korving_table.py`. Scoring: `src/experiments/blind_korving.py` (frozen-file check, CIC gate against `robust_final_runs.csv`, then scoring). Tests: `tests/test_korving.py`.
