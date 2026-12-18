@@ -1,0 +1,136 @@
+Blind test on Korving-F (docs/blind_test_protocol.md). Frozen models of robust_final, seeds [42, 43, 44, 45, 46], threshold 0.5, nothing fitted on Korving.
+iodine and dns2tcp: BLIND. dnscat2: NOT BLIND (same tool as UFU). Ablation rows (longest_label) are never chosen models.
+Reproducibility gate: 45 CIC-test rows equal robust_final_runs.csv.
+
+=== recall per tool and encoding, V1_matched (mean of 5 seeds) ===
+model                    current|logreg  current|random_forest  current|xgboost  selected|logreg  selected|random_forest  selected|xgboost  xgboost_monotone_best  xgboost_unconstrained_best  ablation|logreg+longest_label
+tool    encoding n                                                                                                                                                                                                          
+iodine  base32   159402          0.1960                 0.1948           0.1952           0.1966                  0.1971            0.1978                 0.1968                      0.1978                         0.1985
+        base128  140196          0.2222                 0.2210           0.2212           0.2228                  0.2239            0.2243                 0.2229                      0.2243                         0.2249
+        raw      152903          0.2037                 0.2026           0.2028           0.2042                  0.2053            0.2057                 0.2043                      0.2057                         0.2063
+        base64   147683          0.2096                 0.2082           0.2083           0.2103                  0.2113            0.2116                 0.2101                      0.2116                         0.2122
+dns2tcp dns2tcp  118495          0.0092                 0.0081           0.0080           0.0099                  0.0292            0.0114                 0.0440                      0.0114                         0.0099
+dnscat2 dnscat2  9608            0.9996                 0.8464           0.7834           1.0000                  0.9998            0.9994                 0.9998                      0.9994                         1.0000
+
+=== recall per tool and encoding, V2_no_domain (mean of 5 seeds) ===
+model                    current|logreg  current|random_forest  current|xgboost  selected|logreg  selected|random_forest  selected|xgboost  xgboost_monotone_best  xgboost_unconstrained_best  ablation|logreg+longest_label
+tool    encoding n                                                                                                                                                                                                          
+iodine  base32   159402          0.1960                 0.1948           0.1951           0.1966                  0.1970            0.1981                 0.2088                      0.1981                         0.1985
+        base128  140196          0.2222                 0.2209           0.2211           0.2228                  0.2239            0.2248                 0.2332                      0.2248                         0.2249
+        raw      152903          0.2036                 0.2025           0.2027           0.2042                  0.2052            0.2059                 0.2190                      0.2059                         0.2063
+        base64   147683          0.2096                 0.2082           0.2083           0.2103                  0.2112            0.2119                 0.2220                      0.2119                         0.2122
+dns2tcp dns2tcp  118495          0.0089                 0.0080           0.0079           0.0096                  0.0102            0.0630                 0.2259                      0.0630                         0.0099
+dnscat2 dnscat2  9608            0.9905                 0.0313           0.1357           1.0000                  1.0000            1.0000                 1.0000                      1.0000                         1.0000
+
+=== secondary: current models, policies fitted on CIC (missed / REVIEW share of tunnel names) ===
+        view    tool encoding         model policy  missed_attack  review_attack  coverage
+  V1_matched dns2tcp  dns2tcp        logreg      A         0.9908         0.0000    1.0000
+  V1_matched dns2tcp  dns2tcp        logreg      B         0.9908         0.0001    0.9999
+  V1_matched dns2tcp  dns2tcp        logreg      C         0.8519         0.1452    0.8548
+V2_no_domain dns2tcp  dns2tcp        logreg      A         0.9911         0.0000    1.0000
+V2_no_domain dns2tcp  dns2tcp        logreg      B         0.9910         0.0000    1.0000
+V2_no_domain dns2tcp  dns2tcp        logreg      C         0.9899         0.0072    0.9928
+  V1_matched dnscat2  dnscat2        logreg      A         0.0004         0.0000    1.0000
+  V1_matched dnscat2  dnscat2        logreg      B         0.0003         0.0002    0.9998
+  V1_matched dnscat2  dnscat2        logreg      C         0.0000         0.0505    0.9495
+V2_no_domain dnscat2  dnscat2        logreg      A         0.0095         0.0000    1.0000
+V2_no_domain dnscat2  dnscat2        logreg      B         0.0088         0.0014    0.9986
+V2_no_domain dnscat2  dnscat2        logreg      C         0.0000         0.2233    0.7767
+  V1_matched  iodine  base128        logreg      A         0.7778         0.0000    1.0000
+  V1_matched  iodine  base128        logreg      B         0.7778         0.0001    0.9999
+  V1_matched  iodine  base128        logreg      C         0.7747         0.0048    0.9952
+V2_no_domain  iodine  base128        logreg      A         0.7778         0.0000    1.0000
+V2_no_domain  iodine  base128        logreg      B         0.7778         0.0001    0.9999
+V2_no_domain  iodine  base128        logreg      C         0.7753         0.0043    0.9957
+  V1_matched  iodine   base32        logreg      A         0.8040         0.0000    1.0000
+  V1_matched  iodine   base32        logreg      B         0.8040         0.0000    1.0000
+  V1_matched  iodine   base32        logreg      C         0.8009         0.0046    0.9954
+V2_no_domain  iodine   base32        logreg      A         0.8040         0.0000    1.0000
+V2_no_domain  iodine   base32        logreg      B         0.8040         0.0000    1.0000
+V2_no_domain  iodine   base32        logreg      C         0.8018         0.0038    0.9962
+  V1_matched  iodine   base64        logreg      A         0.7904         0.0000    1.0000
+  V1_matched  iodine   base64        logreg      B         0.7904         0.0001    0.9999
+  V1_matched  iodine   base64        logreg      C         0.7875         0.0050    0.9950
+V2_no_domain  iodine   base64        logreg      A         0.7904         0.0000    1.0000
+V2_no_domain  iodine   base64        logreg      B         0.7904         0.0001    0.9999
+V2_no_domain  iodine   base64        logreg      C         0.7881         0.0045    0.9955
+  V1_matched  iodine      raw        logreg      A         0.7963         0.0000    1.0000
+  V1_matched  iodine      raw        logreg      B         0.7963         0.0000    1.0000
+  V1_matched  iodine      raw        logreg      C         0.7913         0.0065    0.9935
+V2_no_domain  iodine      raw        logreg      A         0.7964         0.0000    1.0000
+V2_no_domain  iodine      raw        logreg      B         0.7963         0.0000    1.0000
+V2_no_domain  iodine      raw        logreg      C         0.7940         0.0039    0.9961
+  V1_matched dns2tcp  dns2tcp random_forest      A         0.9919         0.0000    1.0000
+  V1_matched dns2tcp  dns2tcp random_forest      B         0.9444         0.0524    0.9476
+  V1_matched dns2tcp  dns2tcp random_forest      C         0.8774         0.1220    0.8780
+V2_no_domain dns2tcp  dns2tcp random_forest      A         0.9920         0.0000    1.0000
+V2_no_domain dns2tcp  dns2tcp random_forest      B         0.9904         0.0063    0.9937
+V2_no_domain dns2tcp  dns2tcp random_forest      C         0.9774         0.0220    0.9780
+  V1_matched dnscat2  dnscat2 random_forest      A         0.1536         0.0000    1.0000
+  V1_matched dnscat2  dnscat2 random_forest      B         0.0000         0.9100    0.0900
+  V1_matched dnscat2  dnscat2 random_forest      C         0.0000         0.9894    0.0106
+V2_no_domain dnscat2  dnscat2 random_forest      A         0.9687         0.0000    1.0000
+V2_no_domain dnscat2  dnscat2 random_forest      B         0.0000         1.0000    0.0000
+V2_no_domain dnscat2  dnscat2 random_forest      C         0.0000         1.0000    0.0000
+  V1_matched  iodine  base128 random_forest      A         0.7790         0.0000    1.0000
+  V1_matched  iodine  base128 random_forest      B         0.7765         0.1813    0.8187
+  V1_matched  iodine  base128 random_forest      C         0.7692         0.2244    0.7756
+V2_no_domain  iodine  base128 random_forest      A         0.7791         0.0000    1.0000
+V2_no_domain  iodine  base128 random_forest      B         0.7764         0.1815    0.8185
+V2_no_domain  iodine  base128 random_forest      C         0.7677         0.2258    0.7742
+  V1_matched  iodine   base32 random_forest      A         0.8052         0.0000    1.0000
+  V1_matched  iodine   base32 random_forest      B         0.8030         0.1640    0.8360
+  V1_matched  iodine   base32 random_forest      C         0.7955         0.2010    0.7990
+V2_no_domain  iodine   base32 random_forest      A         0.8052         0.0000    1.0000
+V2_no_domain  iodine   base32 random_forest      B         0.8030         0.1641    0.8359
+V2_no_domain  iodine   base32 random_forest      C         0.7953         0.2012    0.7988
+  V1_matched  iodine   base64 random_forest      A         0.7918         0.0000    1.0000
+  V1_matched  iodine   base64 random_forest      B         0.7893         0.1735    0.8265
+  V1_matched  iodine   base64 random_forest      C         0.7827         0.2128    0.7872
+V2_no_domain  iodine   base64 random_forest      A         0.7918         0.0000    1.0000
+V2_no_domain  iodine   base64 random_forest      B         0.7893         0.1736    0.8264
+V2_no_domain  iodine   base64 random_forest      C         0.7820         0.2135    0.7865
+  V1_matched  iodine      raw random_forest      A         0.7974         0.0000    1.0000
+  V1_matched  iodine      raw random_forest      B         0.7952         0.1688    0.8312
+  V1_matched  iodine      raw random_forest      C         0.7812         0.2140    0.7860
+V2_no_domain  iodine      raw random_forest      A         0.7975         0.0000    1.0000
+V2_no_domain  iodine      raw random_forest      B         0.7951         0.1689    0.8311
+V2_no_domain  iodine      raw random_forest      C         0.7848         0.2104    0.7896
+  V1_matched dns2tcp  dns2tcp       xgboost      A         0.9920         0.0000    1.0000
+  V1_matched dns2tcp  dns2tcp       xgboost      B         0.9904         0.0042    0.9958
+  V1_matched dns2tcp  dns2tcp       xgboost      C         0.9894         0.0063    0.9937
+V2_no_domain dns2tcp  dns2tcp       xgboost      A         0.9921         0.0000    1.0000
+V2_no_domain dns2tcp  dns2tcp       xgboost      B         0.9906         0.0039    0.9961
+V2_no_domain dns2tcp  dns2tcp       xgboost      C         0.9905         0.0053    0.9947
+  V1_matched dnscat2  dnscat2       xgboost      A         0.2166         0.0000    1.0000
+  V1_matched dnscat2  dnscat2       xgboost      B         0.0066         0.8342    0.1658
+  V1_matched dnscat2  dnscat2       xgboost      C         0.0023         0.9308    0.0692
+V2_no_domain dnscat2  dnscat2       xgboost      A         0.8643         0.0000    1.0000
+V2_no_domain dnscat2  dnscat2       xgboost      B         0.0751         0.9242    0.0758
+V2_no_domain dnscat2  dnscat2       xgboost      C         0.0233         0.9767    0.0233
+  V1_matched  iodine  base128       xgboost      A         0.7788         0.0000    1.0000
+  V1_matched  iodine  base128       xgboost      B         0.7781         0.0872    0.9128
+  V1_matched  iodine  base128       xgboost      C         0.7774         0.1251    0.8749
+V2_no_domain  iodine  base128       xgboost      A         0.7789         0.0000    1.0000
+V2_no_domain  iodine  base128       xgboost      B         0.7781         0.0873    0.9127
+V2_no_domain  iodine  base128       xgboost      C         0.7775         0.1252    0.8748
+  V1_matched  iodine   base32       xgboost      A         0.8048         0.0000    1.0000
+  V1_matched  iodine   base32       xgboost      B         0.8042         0.0859    0.9141
+  V1_matched  iodine   base32       xgboost      C         0.8036         0.1149    0.8851
+V2_no_domain  iodine   base32       xgboost      A         0.8049         0.0000    1.0000
+V2_no_domain  iodine   base32       xgboost      B         0.8042         0.0860    0.9140
+V2_no_domain  iodine   base32       xgboost      C         0.8037         0.1149    0.8851
+  V1_matched  iodine   base64       xgboost      A         0.7917         0.0000    1.0000
+  V1_matched  iodine   base64       xgboost      B         0.7909         0.0900    0.9100
+  V1_matched  iodine   base64       xgboost      C         0.7902         0.1223    0.8777
+V2_no_domain  iodine   base64       xgboost      A         0.7917         0.0000    1.0000
+V2_no_domain  iodine   base64       xgboost      B         0.7910         0.0901    0.9099
+V2_no_domain  iodine   base64       xgboost      C         0.7903         0.1223    0.8777
+  V1_matched  iodine      raw       xgboost      A         0.7972         0.0000    1.0000
+  V1_matched  iodine      raw       xgboost      B         0.7965         0.0871    0.9129
+  V1_matched  iodine      raw       xgboost      C         0.7955         0.1195    0.8805
+V2_no_domain  iodine      raw       xgboost      A         0.7973         0.0000    1.0000
+V2_no_domain  iodine      raw       xgboost      B         0.7966         0.0872    0.9128
+V2_no_domain  iodine      raw       xgboost      C         0.7960         0.1191    0.8809
+
+No FPR is estimated on Korving-F (no benign traffic). Reference FPRs: robust_final_summary.csv.

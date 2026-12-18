@@ -1,0 +1,1063 @@
+level,view,tool,encoding,model,recall_mean,recall_std,n,server,record_type,compression,blind,ablation
+tool_encoding,V1_matched,iodine,base32,current|logreg,0.19596115481612525,0.0001832018393590464,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,current|random_forest,0.19476543581636366,0.0006243892189442441,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,current|xgboost,0.1951832473871093,0.0001531929003267311,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,selected|logreg,0.19657469793352655,3.395783892980614e-05,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,selected|random_forest,0.19709413934580494,0.0014135205173444972,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,selected|xgboost,0.19781307637294387,0.0002328539251273499,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,xgboost_monotone_best,0.19680305140462478,0.001051147824842036,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,xgboost_unconstrained_best,0.19781307637294387,0.0002328539251273499,159402,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base32,ablation|logreg+longest_label,0.1984504585889763,1.2229199564380205e-05,159402,,,,BLIND,True
+tool_encoding,V2_no_domain,iodine,base32,current|logreg,0.19595111730091214,0.0001814425774328997,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,current|random_forest,0.19475288892234727,0.0006243892189442355,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,current|xgboost,0.19513556918984704,0.00017036769443295265,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,selected|logreg,0.19657469793352655,3.395783892980614e-05,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,selected|random_forest,0.19701885798170662,0.0014198197988648726,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,selected|xgboost,0.1981091830717306,0.0002913271532603342,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,xgboost_monotone_best,0.20880415553129822,0.012772710685430557,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.1981091830717306,0.0002913271532603342,159402,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.1984504585889763,1.2229199564380205e-05,159402,,,,BLIND,True
+tool_encoding,V1_matched,iodine,base128,current|logreg,0.22218893549031357,0.00025183177043439027,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,current|random_forest,0.22096493480555793,0.00029321219570415123,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,current|xgboost,0.22116037547433592,0.00014233608134876875,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,selected|logreg,0.22284801278210503,2.0549602400765642e-05,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,selected|random_forest,0.22394647493509087,0.0003955239747457402,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,selected|xgboost,0.22426602756141403,0.0001621375506580685,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,xgboost_monotone_best,0.22290222260264203,0.0014457223021051445,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,xgboost_unconstrained_best,0.22426602756141403,0.0001621375506580685,140196,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base128,ablation|logreg+longest_label,0.22491369225940824,1.4265742246568892e-05,140196,,,,BLIND,True
+tool_encoding,V2_no_domain,iodine,base128,current|logreg,0.2221775228965163,0.0002487623957035825,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,current|random_forest,0.2209435361921881,0.0002890617474048379,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,current|xgboost,0.2210790607435305,0.00015119331404629834,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,selected|logreg,0.22284087991098178,2.0549602400752998e-05,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,selected|random_forest,0.2238694399269594,0.00041347894856377034,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,selected|xgboost,0.22475819566892064,0.0005490318757855255,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,xgboost_monotone_best,0.233234899711832,0.01098863951943687,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.22475819566892064,0.0005490318757855255,140196,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.22491369225940824,1.4265742246568892e-05,140196,,,,BLIND,True
+tool_encoding,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009154816658930757,0.00010028069219807018,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.008130300856576227,7.702336273499995e-05,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.008015528081353644,5.317349762276341e-05,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.009917718047174987,1.8295694661107584e-05,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.029194480779779743,0.0021526480212492446,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.011408076290138824,0.00045705747164022603,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.04400185661842272,0.02785962199804871,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.011408076290138824,0.00045705747164022603,118495,,,,BLIND,False
+tool_encoding,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009899151862947804,0.0,118495,,,,BLIND,True
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.008926958943415334,8.125308174630753e-05,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.007978395712899277,6.740782496380736e-05,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.00790075530613106,5.858999943528378e-05,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.009630786109118527,1.829569466110678e-05,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.010224904004388372,2.5034637704867717e-05,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.06303219545128487,0.08403894121555193,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.22593864720030382,0.10911198285406998,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.06303219545128487,0.08403894121555193,118495,,,,BLIND,False
+tool_encoding,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009899151862947804,0.0,118495,,,,BLIND,True
+tool_encoding,V1_matched,iodine,raw,current|logreg,0.20365983662845072,0.0001552773143400192,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,current|random_forest,0.20255063667815545,0.00034747538749218073,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,current|xgboost,0.20278215600740337,0.000152539895092843,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,selected|logreg,0.20420397245312386,9.918543709480278e-06,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,selected|random_forest,0.20525692759461883,0.0005376140298483852,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,selected|xgboost,0.20567941767002612,0.0001566212568076121,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,xgboost_monotone_best,0.2043426224469108,0.0013361701844446037,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,xgboost_unconstrained_best,0.20567941767002612,0.0001566212568076121,152903,,,,BLIND,False
+tool_encoding,V1_matched,iodine,raw,ablation|logreg+longest_label,0.20626933415302515,3.4108957470822915e-05,152903,,,,BLIND,True
+tool_encoding,V2_no_domain,iodine,raw,current|logreg,0.20362713615821795,0.00015527731434001463,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,current|random_forest,0.202536248471253,0.0003500508588457196,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,current|xgboost,0.20268928667194236,0.00019164819132798416,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,selected|logreg,0.20420397245312386,9.918543709480278e-06,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,selected|random_forest,0.2051941426917719,0.0005736188197755346,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,selected|xgboost,0.20594232945069751,0.00033149955533892114,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,xgboost_monotone_best,0.21903428971308608,0.015813352347590477,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.20594232945069751,0.00033149955533892114,152903,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.20626933415302515,3.4108957470822915e-05,152903,,,,BLIND,True
+tool_encoding,V1_matched,iodine,base64,current|logreg,0.20958268724226894,0.0002358012933592702,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,current|random_forest,0.20821760121340982,0.00031526015363982844,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,current|xgboost,0.2083381296425452,8.320663669782435e-05,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,selected|logreg,0.2102774185248133,2.8966434371192095e-05,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,selected|random_forest,0.21128227351827902,0.0004208107965876425,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,selected|xgboost,0.21158427171712385,0.00012682336917254776,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,xgboost_monotone_best,0.2100620924547849,0.0019657400639959645,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,xgboost_unconstrained_best,0.21158427171712385,0.00012682336917254776,147683,,,,BLIND,False
+tool_encoding,V1_matched,iodine,base64,ablation|logreg+longest_label,0.21216389157858387,8.293066035979207e-06,147683,,,,BLIND,True
+tool_encoding,V2_no_domain,iodine,base64,current|logreg,0.20955424795000105,0.00023576240150788736,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,current|random_forest,0.208216246961397,0.0003145540014581757,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,current|xgboost,0.20825010326171597,0.00010190690156139537,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,selected|logreg,0.2102774185248133,2.8966434371192095e-05,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,selected|random_forest,0.21117393335725848,0.00044627175984784527,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,selected|xgboost,0.21186731038779008,0.0003490779945373246,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,xgboost_monotone_best,0.22203909725560828,0.012881484156064986,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.21186731038779008,0.0003490779945373246,147683,,,,BLIND,False
+tool_encoding,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.21216389157858387,8.293066035979207e-06,147683,,,,BLIND,True
+tool_encoding,V1_matched,dnscat2,dnscat2,current|logreg,0.9995628642797669,0.0003852363764221861,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,current|random_forest,0.8464404662781015,0.036686117007759964,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,current|xgboost,0.7833680266444629,0.1253508445698603,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,selected|logreg,1.0,0.0,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,selected|random_forest,0.9998126561199001,0.00011401385460137932,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,selected|xgboost,0.999375520399667,0.0010485762739180775,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,xgboost_monotone_best,0.9997710241465446,0.00022563991869987477,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,xgboost_unconstrained_best,0.999375520399667,0.0010485762739180775,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V1_matched,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,9608,,,,NOT BLIND (same tool as UFU),True
+tool_encoding,V2_no_domain,dnscat2,dnscat2,current|logreg,0.990466278101582,0.004988567602115605,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,current|random_forest,0.03130724396336386,0.012992786291770387,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,current|xgboost,0.13567860116569525,0.07665748879267283,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,selected|logreg,1.0,0.0,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,selected|random_forest,0.9999791840133222,4.654596123018803e-05,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,selected|xgboost,1.0,0.0,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,xgboost_monotone_best,0.9999791840133223,4.654596123016735e-05,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,xgboost_unconstrained_best,1.0,0.0,9608,,,,NOT BLIND (same tool as UFU),False
+tool_encoding,V2_no_domain,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,9608,,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V1_matched,iodine,base32,current|logreg,0.22926032660902979,0.00021881971903003482,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|random_forest,0.2281524175472302,0.0004513640330154715,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|xgboost,0.22833173230867754,0.00016074159971835793,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|logreg,0.22997118155619595,3.921693472274891e-05,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|random_forest,0.2306628242074928,0.0011135123603476776,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|xgboost,0.2311367275056036,0.000300890424869248,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_monotone_best,0.23048350944604548,0.00048084077546210323,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_unconstrained_best,0.2311367275056036,0.000300890424869248,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,ablation|logreg+longest_label,0.23200768491834775,1.753834638185708e-05,31230,DNSMASQ,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base32,current|logreg,0.22924111431316044,0.00020923867118417813,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|random_forest,0.22808837656099903,0.0004513640330154554,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|xgboost,0.22821645853346145,0.0001886221770736259,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|logreg,0.22997118155619595,3.921693472274891e-05,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|random_forest,0.23057316682676912,0.0011269667026316413,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|xgboost,0.2315786103105988,0.00037710843472142,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_monotone_best,0.24228626320845342,0.012736925461694765,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.2315786103105988,0.00037710843472142,31230,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.23200768491834775,1.753834638185708e-05,31230,DNSMASQ,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base128,current|logreg,0.20726272055252792,0.00024770687813388005,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|random_forest,0.2063292505260886,0.00016343960752022022,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|xgboost,0.2064371661360816,0.00011350393335111471,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|logreg,0.20794258889548373,1.477695347502251e-05,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|random_forest,0.20910807748340798,0.00020845458125593963,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|xgboost,0.20922678465440026,0.00018730432156380077,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_monotone_best,0.20819079479846758,0.0007878116705116816,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_unconstrained_best,0.20922678465440026,0.00018730432156380077,37066,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,ablation|logreg+longest_label,0.20996600658285222,1.4776953475025678e-05,37066,BIND9,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base128,current|logreg,0.20725732477202827,0.00024755991468093506,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|random_forest,0.20630227162359036,0.0001634396075202139,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|xgboost,0.20638860411158472,0.00014147855827039896,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|logreg,0.20791560999298547,1.477695347502251e-05,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|random_forest,0.20899476609291537,0.00024697118634535176,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|xgboost,0.20968542599687043,0.0005387005220620622,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_monotone_best,0.22130254141261535,0.013631628119040272,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.20968542599687043,0.0005387005220620622,37066,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.20996600658285222,1.4776953475025678e-05,37066,BIND9,,,BLIND,True
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009287527500423083,0.000121093544220669,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.00833982061262481,0.00010862620772300755,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.008231511254019292,4.413066444544005e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.00995769165679472,4.4130664445439525e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.029378913521746486,0.003541145141215248,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.010384159756303944,9.08201581655016e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.05093247588424438,0.03235201593943642,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.010384159756303944,9.08201581655016e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009984768996446099,0.0,29545,COREDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.009030292773734981,8.760994486745485e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.008157048569977999,0.00010154002369267198,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.00812997123032662,5.5615761466084816e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.009653071585716703,4.4130664445440135e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.010235234388221357,3.0273386055166475e-05,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.061912337112878656,0.08013926747806067,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.2384227449653072,0.10023741216311823,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.061912337112878656,0.08013926747806067,29545,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009984768996446099,0.0,29545,COREDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,raw,current|logreg,0.23572040725377943,0.00023174308431189427,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|random_forest,0.23412978643173013,0.0004752535552603132,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|xgboost,0.23427376504062253,0.0002071071607691665,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|logreg,0.23643344417400844,2.424005968895486e-05,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|random_forest,0.23747557505742006,0.000856878395665171,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|xgboost,0.23797607212642694,0.0001187515551451016,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_monotone_best,0.23661170340406565,0.0017874311669476342,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_unconstrained_best,0.23797607212642694,0.0001187515551451016,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,ablation|logreg+longest_label,0.23866168454972403,0.0,29171,DNSMASQ,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,raw,current|logreg,0.2356861266326146,0.00023174308431189616,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|random_forest,0.2340955058105653,0.0004752535552603132,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|xgboost,0.234164067052895,0.0002512093649249121,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|logreg,0.23643344417400844,2.424005968895486e-05,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|random_forest,0.23741386993932329,0.000886205443399961,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|xgboost,0.23849028144389975,0.0004315819928015562,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_monotone_best,0.2487744677933564,0.013824210387660654,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.23849028144389975,0.0004315819928015562,29171,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.23866168454972403,0.0,29171,DNSMASQ,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base128,current|logreg,0.26608695652173914,0.0002987757699722967,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|random_forest,0.26472463768115945,0.0001507002488629389,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|xgboost,0.265,0.00023057829821300252,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|logreg,0.266731884057971,3.031376907731521e-05,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|random_forest,0.2680072463768116,0.00033502250016136255,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|xgboost,0.26849275362318836,0.00024653660632178146,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_monotone_best,0.2663333333333333,0.002291706048810957,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_unconstrained_best,0.26849275362318836,0.00024653660632178146,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,ablation|logreg+longest_label,0.26918840579710146,4.1310703807948244e-05,27600,DNSMASQ,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base128,current|logreg,0.266036231884058,0.0002836750598705016,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|random_forest,0.26466666666666666,0.00013891514139623267,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|xgboost,0.2648478260869565,0.00023951440407302645,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|logreg,0.266731884057971,3.031376907731521e-05,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|random_forest,0.26794927536231883,0.0003564746051086557,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|xgboost,0.26917391304347826,0.0007852378007308998,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_monotone_best,0.2718768115942029,0.0066151919507496885,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.26917391304347826,0.0007852378007308998,27600,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.26918840579710146,4.1310703807948244e-05,27600,DNSMASQ,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base64,current|logreg,0.21036037145601894,0.00016152519950494247,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|random_forest,0.2093849299209301,0.0002404653518607861,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|xgboost,0.20944897406212282,0.00013150082828818725,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|logreg,0.21103037170234257,2.698340062098463e-05,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|random_forest,0.2121289750474173,0.0003265065808730625,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|xgboost,0.21241471044658472,0.0001764268746899479,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_monotone_best,0.21130132768431165,0.001106182306187672,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_unconstrained_best,0.21241471044658472,0.0001764268746899479,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,ablation|logreg+longest_label,0.21296154888292235,2.203185434884091e-05,40597,POWERDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base64,current|logreg,0.2103554449836195,0.00016283463192885104,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|random_forest,0.2093849299209301,0.0002404653518607861,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|xgboost,0.2093602975589329,0.00014426238849517742,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|logreg,0.21103037170234257,2.698340062098463e-05,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|random_forest,0.21203044559942855,0.000325109854460114,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|xgboost,0.2126068428701628,0.0003493977038007189,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_monotone_best,0.2254304505259009,0.014582508092958808,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.2126068428701628,0.0003493977038007189,40597,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.21296154888292235,2.203185434884091e-05,40597,POWERDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,raw,current|logreg,0.1924089173289297,9.480427841300494e-05,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|random_forest,0.19148518939002995,0.00039989645507399347,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|xgboost,0.19171741149757454,0.00013080598467991305,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|logreg,0.19293012694808545,1.153920929662799e-05,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|random_forest,0.19384869439570646,0.0008468553297442886,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|xgboost,0.19452987924450407,0.00020102746600043954,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_monotone_best,0.19330684281143565,0.0010820739317166028,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_unconstrained_best,0.19452987924450407,0.00020102746600043954,38756,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,ablation|logreg+longest_label,0.19513365672412014,6.72845743131668e-05,38756,BIND9,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,raw,current|logreg,0.1924089173289297,9.480427841300494e-05,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|random_forest,0.19148518939002995,0.00039989645507399347,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|xgboost,0.1916245226545567,0.00018837560376141986,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|logreg,0.19293012694808545,1.153920929662799e-05,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|random_forest,0.1937764475178037,0.0008818251362697387,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|xgboost,0.1946588915264733,0.00029779209508212854,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_monotone_best,0.2084786871710187,0.0159800280720853,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.1946588915264733,0.00029779209508212854,38756,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.19513365672412014,6.72845743131668e-05,38756,BIND9,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base128,current|logreg,0.20302175446210602,0.0002460786291985379,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|random_forest,0.20167091629143385,0.00033132819366576434,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|xgboost,0.20189334346009874,0.00014980416938625157,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|logreg,0.20366733575652365,3.09275599495246e-05,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|random_forest,0.20481202191721368,0.000357086361064701,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|xgboost,0.2051592253024467,0.00020711342883763574,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_monotone_best,0.20357510985732113,0.0019206334613424436,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_unconstrained_best,0.2051592253024467,0.00020711342883763574,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,ablation|logreg+longest_label,0.20573970596213315,1.2130787053106708e-05,36866,COREDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base128,current|logreg,0.20302175446210602,0.0002460786291985379,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|random_forest,0.20167091629143385,0.00033132819366576434,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|xgboost,0.20181196766668474,0.00014980416938624843,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|logreg,0.20366733575652365,3.09275599495246e-05,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|random_forest,0.20479032170563666,0.00036362021544919103,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|xgboost,0.2054793034232084,0.0004853830932770205,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_monotone_best,0.21169098898714261,0.008574831980384275,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.2054793034232084,0.0004853830932770205,36866,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.20573970596213315,1.2130787053106708e-05,36866,COREDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,raw,current|logreg,0.18928679555382552,0.00012040492112862701,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|random_forest,0.18833527961593358,0.000438147130084226,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|xgboost,0.18871588599109035,0.00014635114671240963,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|logreg,0.18969767743609706,0.0,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|random_forest,0.1906059426495394,0.0004735411193386632,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|xgboost,0.1909216729380217,0.0001398142803100579,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_monotone_best,0.1897279529432118,0.0011704296537019736,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_unconstrained_best,0.1909216729380217,0.0001398142803100579,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,ablation|logreg+longest_label,0.19157908394965617,2.648555147683772e-05,46242,POWERDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,raw,current|logreg,0.1892435448293759,0.00012040492112862701,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|random_forest,0.18832662947104364,0.0004451884278325918,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|xgboost,0.18862073439730115,0.000174617267749546,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|logreg,0.18969767743609706,0.0,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|random_forest,0.1905540417801998,0.0004979941077014156,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|xgboost,0.19118117728471953,0.00032459661495797275,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_monotone_best,0.20527226331041043,0.01686960118572861,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.19118117728471953,0.00032459661495797275,46242,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.19157908394965617,2.648555147683772e-05,46242,POWERDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base32,current|logreg,0.18466241165969727,0.00017170165731584028,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|random_forest,0.18320494950235983,0.001117740625349687,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|xgboost,0.1838896632675519,0.00016531380706874587,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|logreg,0.18517594698359133,3.708642283056988e-05,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|random_forest,0.18515638373315726,0.002496926291174784,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|xgboost,0.18633996038441786,0.000280423176122547,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_monotone_best,0.18527865404837013,0.0013896493344969694,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_unconstrained_best,0.18633996038441786,0.000280423176122547,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,ablation|logreg+longest_label,0.18709803633873767,0.0,40893,COREDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base32,current|logreg,0.18466241165969727,0.00017170165731584028,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|random_forest,0.18320494950235983,0.001117740625349687,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|xgboost,0.1838603183919008,0.00016906938612910554,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|logreg,0.18517594698359133,3.708642283056988e-05,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|random_forest,0.1850732399188125,0.0024925996590438463,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|xgboost,0.1867801335191842,0.00034884558769685074,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_monotone_best,0.19798987601790036,0.013461296475796048,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.1867801335191842,0.00034884558769685074,40893,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.18709803633873767,0.0,40893,COREDNS,,,BLIND,True
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|logreg,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|random_forest,0.8416073670992047,0.036532919537280384,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|xgboost,0.8019254918375889,0.11720512168180391,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|logreg,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|random_forest,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|xgboost,0.9993302637086646,0.0014975758744242805,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_monotone_best,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_unconstrained_best,0.9993302637086646,0.0014975758744242805,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|logreg,0.9980745081624111,0.0014975758744242929,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|random_forest,0.030891586437840103,0.014254653953712195,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|xgboost,0.13654248639598157,0.09008163186640591,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|logreg,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|random_forest,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|xgboost,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_monotone_best,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_unconstrained_best,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2389,COREDNS,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009118974115412017,0.00012089785040001024,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.008046951860772806,6.06864464497695e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.007911252841198221,8.099424219773567e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.009953523085795706,1.858135351308417e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.010706652644434645,0.00010345659790329382,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.01007565220341283,6.346740487115417e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.024235844896020625,0.01961837513248249,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.01007565220341283,6.346740487115417e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009939953183838246,0.0,29477,BIND9,,,BLIND,True
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.00892221053702887,0.00011504444114267529,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.007904467890219492,4.797684847077655e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.007795908674559826,9.102966967465287e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.009682125046646537,1.8581353513084342e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.010258845879838519,3.868017183224714e-05,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.037385079892797775,0.04427589931386668,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.10303626556298132,0.06773307936052556,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.037385079892797775,0.04427589931386668,29477,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009939953183838246,0.0,29477,BIND9,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base32,current|logreg,0.1892302366838302,0.00019745756062662558,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|random_forest,0.18806628878023451,0.0005313515272557332,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|xgboost,0.18849465622430878,0.00017007696773860696,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|logreg,0.18978408550041106,2.3699647678823196e-05,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|random_forest,0.19045476180173943,0.0011295105555367958,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|xgboost,0.19102591839383845,0.00020615515121927904,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_monotone_best,0.18988793215351998,0.001004559453614627,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_unconstrained_best,0.19102591839383845,0.00020615515121927904,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,ablation|logreg+longest_label,0.19157544026653975,1.529805679517983e-05,46222,POWERDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base32,current|logreg,0.1892086019644325,0.00019745756062661667,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|random_forest,0.18806628878023451,0.0005313515272557332,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|xgboost,0.1884860023365497,0.00017267162770312947,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|logreg,0.18978408550041106,2.3699647678823196e-05,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|random_forest,0.19036822292414868,0.0011679142131565678,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|xgboost,0.19109947643979058,0.00022431354499294,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_monotone_best,0.2008351001687508,0.011515708150813805,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.19109947643979058,0.00022431354499294,46222,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.19157544026653975,1.529805679517983e-05,46222,POWERDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base64,current|logreg,0.24271562362646654,0.00024544330274039577,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|random_forest,0.24092369070561587,0.00043192262697828635,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|xgboost,0.2409304527166379,0.00035781199054191795,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|logreg,0.24343915880582884,4.4082918519139894e-05,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|random_forest,0.244494032525273,0.0004712835476675112,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|xgboost,0.2449335632417081,0.00016666676869008423,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_monotone_best,0.243452682827873,0.0012656436358506162,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_unconstrained_best,0.2449335632417081,0.00016666676869008423,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,ablation|logreg+longest_label,0.24548804814551847,1.5120316309967589e-05,29577,DNSMASQ,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base64,current|logreg,0.2426480035162457,0.0002454433027403922,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|random_forest,0.24091692869459375,0.00042806787802728165,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|xgboost,0.2407275923859756,0.0003153591998204329,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|logreg,0.24343915880582884,4.4082918519139894e-05,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|random_forest,0.24440612638198603,0.0005085014304498926,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|xgboost,0.2456300503769821,0.0006949590827702114,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_monotone_best,0.24982925922169255,0.0074725729111290206,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.2456300503769821,0.0006949590827702114,29577,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.24548804814551847,1.5120316309967589e-05,29577,DNSMASQ,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base128,current|logreg,0.2234378232981585,0.00023277467411545223,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|random_forest,0.22215497620525554,0.0004837301092802072,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,current|xgboost,0.2223515414856197,0.00010819625834550867,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|logreg,0.22409993792675356,2.3133333100545014e-05,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|random_forest,0.22496379060624871,0.0006828253042853306,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,selected|xgboost,0.22533105731429753,9.573119968612402e-05,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_monotone_best,0.22443099524105112,0.001032871588596759,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,xgboost_unconstrained_best,0.22533105731429753,9.573119968612402e-05,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base128,ablation|logreg+longest_label,0.22592075315539004,0.0,38664,POWERDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base128,current|logreg,0.2234378232981585,0.00023277467411545223,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|random_forest,0.22214463066418375,0.00047795671975420836,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,current|xgboost,0.22228946823918888,0.000113624470497046,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|logreg,0.22409993792675356,2.3133333100545014e-05,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|random_forest,0.22485516242499481,0.000686830179120613,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,selected|xgboost,0.22588454376163875,0.00046071065233274633,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_monotone_best,0.2376319056486654,0.014129647836215812,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.22588454376163875,0.00046071065233274633,38664,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.22592075315539004,0.0,38664,POWERDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base64,current|logreg,0.19690181369778553,0.0002527539202846201,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|random_forest,0.1955505317782459,0.00045991146765576814,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|xgboost,0.19581256743564712,0.00011402322879912465,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|logreg,0.19744643682885474,3.3495362509396975e-05,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|random_forest,0.19837126856085907,0.0007024637406654277,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|xgboost,0.19869495966706058,0.00013666378336607476,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_monotone_best,0.1961722242203155,0.004455949723017404,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_unconstrained_best,0.19869495966706058,0.00013666378336607476,38926,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,ablation|logreg+longest_label,0.19954786004213124,1.4070866708761927e-05,38926,BIND9,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base64,current|logreg,0.19687612392745207,0.00025275392028461217,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|random_forest,0.1955505317782459,0.00045991146765576814,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|xgboost,0.19579201561938037,0.00012921724646723515,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|logreg,0.19744643682885474,3.3495362509396975e-05,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|random_forest,0.19831988902019218,0.0007337117140506157,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|xgboost,0.1988953398756615,0.00023291428775918836,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_monotone_best,0.2065303396187638,0.011811870333169466,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.1988953398756615,0.00023291428775918836,38926,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.19954786004213124,1.4070866708761927e-05,38926,BIND9,,,BLIND,True
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009169955186944018,6.432808528416666e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.008079727108554613,0.00010732931934908201,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.007952645308006153,8.656396967122505e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.009952511537689787,1.831725494967466e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.021135709985954116,0.0028693460017826665,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.011410607986087886,0.0006109108890311565,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.02731589860210019,0.011742903428634544,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.011410607986087886,0.0006109108890311565,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009832118252959668,0.0,29902,POWERDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.00892916861748378,5.287736038004818e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.007925891244732794,8.526218168672275e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.007845629054912715,8.394020733068814e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.009651528325864491,1.831725494967466e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.010153167012239984,5.0718182356040375e-05,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.044993645909972575,0.0575556045471319,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.1780817336633001,0.07889090231127796,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.044993645909972575,0.0575556045471319,29902,POWERDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009832118252959668,0.0,29902,POWERDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,raw,current|logreg,0.20793101667785407,0.0002081442078870873,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|random_forest,0.20681055403521453,9.762828729894515e-05,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,current|xgboost,0.2069293127484897,0.00016968737259415468,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|logreg,0.2085299736665462,1.1545763295814213e-05,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|random_forest,0.2098982805803687,8.444997797179722e-05,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,selected|xgboost,0.21013063458460265,0.00021553809536575315,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_monotone_best,0.2085299736665462,0.0014514406765642144,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,xgboost_unconstrained_best,0.21013063458460265,0.00021553809536575315,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,raw,ablation|logreg+longest_label,0.21055403521454022,3.915358828962158e-05,38734,COREDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,raw,current|logreg,0.20787938245469095,0.0002081442078870973,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|random_forest,0.2067899003459493,9.898430067991255e-05,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,current|xgboost,0.20685186141374504,0.0001994779136890861,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|logreg,0.2085299736665462,1.1545763295814213e-05,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|random_forest,0.2098311560902566,0.00013854915954974195,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,selected|xgboost,0.21034233489957144,0.00034230803002979266,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_monotone_best,0.22362782051944027,0.015996487338151538,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.21034233489957144,0.00034230803002979266,38734,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.21055403521454022,3.915358828962158e-05,38734,COREDNS,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base64,current|logreg,0.19615893009874816,0.00029811506900988375,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|random_forest,0.19469714641163208,0.00015977020975479212,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,current|xgboost,0.19482155353393982,0.00015267528678457855,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|logreg,0.1970090454345178,2.839191133427695e-05,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|random_forest,0.1979576497421144,0.00021167371110691587,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,selected|xgboost,0.1981494440556722,8.072162093355247e-05,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_monotone_best,0.1971749215975948,0.000909280234780866,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,xgboost_unconstrained_best,0.1981494440556722,8.072162093355247e-05,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base64,ablation|logreg+longest_label,0.19850711453230696,0.0,38583,COREDNS,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base64,current|logreg,0.19613301194826738,0.0002981150690098833,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|random_forest,0.19469714641163208,0.00015977020975479212,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,current|xgboost,0.19475416634268977,0.00016019010590531503,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|logreg,0.1970090454345178,2.839191133427695e-05,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|random_forest,0.19776585542855663,0.0002516864605927018,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,selected|xgboost,0.19829458569836458,0.00021325456735582038,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_monotone_best,0.21281393359769848,0.016776883070927805,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.19829458569836458,0.00021325456735582038,38583,COREDNS,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.19850711453230696,0.0,38583,COREDNS,,,BLIND,True
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009042643130093673,0.00010853069923831568,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.008055189205640662,5.556686187533397e-05,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.007967265226066078,5.128589120456899e-05,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.009806905414088126,0.0,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.05558824524026919,0.008376819188650745,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.013756721111900173,0.00133381904610515,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.07365324135132394,0.05074427296602974,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.013756721111900173,0.00133381904610515,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.00984072232930912,0.0,29571,DNSMASQ,,,BLIND,True
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.008826214872679315,8.621655530067945e-05,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.007926684927800886,5.658652237219433e-05,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.007831997565182105,5.1285891204569406e-05,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.009536370092320178,0.0,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.010253288695005242,2.8293261186096942e-05,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.10795712015149979,0.1546513338944033,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.3843698217848568,0.19747617098379036,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.10795712015149979,0.1546513338944033,29571,DNSMASQ,,,BLIND,False
+tool_encoding_server,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.00984072232930912,0.0,29571,DNSMASQ,,,BLIND,True
+tool_encoding_server,V1_matched,iodine,base32,current|logreg,0.18946342889154102,0.00015728264891212354,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|random_forest,0.18842584699320458,0.0003755150765707983,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,current|xgboost,0.1887473512433933,0.00013517243759176371,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|logreg,0.1901697639866527,4.35700217258793e-05,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|random_forest,0.1909248118469445,0.0008914901848244343,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,selected|xgboost,0.19153372141169595,0.00018819147791687398,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_monotone_best,0.19044742674817935,0.001213598160361352,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,xgboost_unconstrained_best,0.19153372141169595,0.00018819147791687398,41057,BIND9,,,BLIND,False
+tool_encoding_server,V1_matched,iodine,base32,ablation|logreg+longest_label,0.19197213629831697,2.0378011704072736e-05,41057,BIND9,,,BLIND,True
+tool_encoding_server,V2_no_domain,iodine,base32,current|logreg,0.18946342889154102,0.00015728264891212354,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|random_forest,0.18842584699320458,0.0003755150765707983,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,current|xgboost,0.18868889592517718,0.00017563637262654928,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|logreg,0.1901697639866527,4.35700217258793e-05,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|random_forest,0.1908809703582824,0.0008690144323701811,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,selected|xgboost,0.1918259980027766,0.0002719856643231309,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_monotone_best,0.2030786467593833,0.01355527771793195,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.1918259980027766,0.0002719856643231309,41057,BIND9,,,BLIND,False
+tool_encoding_server,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.19197213629831697,2.0378011704072736e-05,41057,BIND9,,,BLIND,True
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|logreg,0.9982441471571907,0.0015473875855620289,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|random_forest,0.7848662207357859,0.042792091584806125,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|xgboost,0.6557692307692308,0.1938638055550992,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|logreg,1.0,0.0,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|random_forest,0.9997491638795987,0.0003739244109531519,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|xgboost,0.9993311036789297,0.0014956976438125452,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_monotone_best,0.9995819397993311,0.0007241015081809516,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_unconstrained_best,0.9993311036789297,0.0014956976438125452,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2392,POWERDNS,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|logreg,0.9698996655518395,0.013700643485095285,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|random_forest,0.021070234113712373,0.009811508636592615,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|xgboost,0.0714046822742475,0.04016686206147655,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|logreg,1.0,0.0,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|random_forest,0.9999163879598661,0.00018696220547659626,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|xgboost,1.0,0.0,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_monotone_best,0.9999163879598661,0.00018696220547659626,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_unconstrained_best,1.0,0.0,2392,POWERDNS,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2392,POWERDNS,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|logreg,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|random_forest,0.866584564860427,0.045107452638512936,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|xgboost,0.8212643678160919,0.11406117352164852,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|logreg,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|random_forest,0.9999178981937604,0.0001835852198275206,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|xgboost,0.9995073891625615,0.0006745351693413292,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_monotone_best,0.9999178981937602,0.00018358521982756872,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_unconstrained_best,0.9995073891625615,0.0006745351693413292,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|logreg,0.9954022988505746,0.0033776687078364556,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|random_forest,0.03111658456486043,0.013217498363533685,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|xgboost,0.15246305418719214,0.08650088661656873,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|logreg,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|random_forest,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|xgboost,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_monotone_best,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_unconstrained_best,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2436,BIND9,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|logreg,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|random_forest,0.8923462986198244,0.024629037784956884,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,current|xgboost,0.8538686741948975,0.07894379029397341,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|logreg,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|random_forest,0.999581764951903,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,selected|xgboost,0.9993308239230447,0.0005611211988707838,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_monotone_best,0.999581764951903,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,xgboost_unconstrained_best,0.9993308239230447,0.0005611211988707838,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V1_matched,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),True
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|logreg,0.9984107068172312,0.0014608322205414517,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|random_forest,0.04215809284818068,0.014858826504723676,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,current|xgboost,0.18201589293182768,0.09238423126396283,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|logreg,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|random_forest,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,selected|xgboost,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_monotone_best,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,xgboost_unconstrained_best,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),False
+tool_encoding_server,V2_no_domain,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,2391,DNSMASQ,,,NOT BLIND (same tool as UFU),True
+tool_encoding_record,V1_matched,iodine,base32,current|logreg,0.0985656744277434,6.985207783247055e-05,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|random_forest,0.09808756590365786,0.00039915952797524247,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|xgboost,0.09832334544978223,6.12643250282278e-05,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|logreg,0.09879162982611259,1.8668753071670624e-05,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|random_forest,0.09893571732652193,0.0008554784028865386,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|xgboost,0.09926646363427974,0.0002641683108981692,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_monotone_best,0.09896518976978748,0.00045968660676764194,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_unconstrained_best,0.09926646363427974,0.0002641683108981692,61074,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,ablation|logreg+longest_label,0.09960048465795593,0.0,61074,,cname,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base32,current|logreg,0.0985656744277434,6.985207783247055e-05,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|random_forest,0.09808756590365786,0.00039915952797524247,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|xgboost,0.09830042243835348,7.285782971898504e-05,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|logreg,0.09879162982611259,1.8668753071670624e-05,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|random_forest,0.09889969545141959,0.0008534232625033829,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|xgboost,0.09948259488489374,0.00025137577729345185,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_monotone_best,0.11655368896748206,0.018623867537779566,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.09948259488489374,0.00025137577729345185,61074,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.09960048465795593,0.0,61074,,cname,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base128,current|logreg,0.45819847328244273,0.0006493287697806216,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|random_forest,0.4559796437659033,0.001365537696183059,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|xgboost,0.4566513994910942,0.00023431785105792671,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|logreg,0.45948091603053437,5.574784300308089e-05,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|random_forest,0.4617608142493639,0.0013375610382493353,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|xgboost,0.4625547073791349,0.0007325416474482108,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_monotone_best,0.4607226463104325,0.0003641433856488088,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_unconstrained_best,0.4625547073791349,0.0007325416474482108,9825,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,ablation|logreg+longest_label,0.4649567430025446,0.00016724352900921986,9825,,null,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base128,current|logreg,0.45819847328244273,0.0006493287697806216,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|random_forest,0.4559796437659033,0.001365537696183059,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|xgboost,0.4564885496183206,0.00024931193310771674,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|logreg,0.45948091603053437,5.574784300308089e-05,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|random_forest,0.4616386768447837,0.001400369837464857,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|xgboost,0.46328753180661575,0.0011768826071908232,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_monotone_best,0.46607633587786257,0.005303570587515777,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.46328753180661575,0.0011768826071908232,9825,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.4649567430025446,0.00016724352900921986,9825,,null,-,BLIND,True
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009496164213145345,8.944764051105684e-05,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.00852166701223305,0.00011356470195006558,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.008279770543921487,9.955670945392099e-05,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.01027714423940839,3.090839695210126e-05,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.028695832469417377,0.0052620127454973305,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.012288340590227383,0.0006057769828495984,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.052940769921902,0.04611746843327564,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.012288340590227383,0.0006057769828495984,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.010194208307415855,0.0,28938,,TXT,compressed,BLIND,True
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.009261179072499827,5.9853853326729174e-05,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.008362706475914023,0.00010366991499066945,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.008169189301264774,0.00011356470195006628,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.00996613449443638,3.090839695210166e-05,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.01057433132904831,5.463884270109148e-05,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.07388900407768333,0.10233906113464283,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.23181975257446957,0.1255923180284438,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.07388900407768333,0.10233906113464283,28938,,TXT,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.010194208307415855,0.0,28938,,TXT,compressed,BLIND,True
+tool_encoding_record,V1_matched,iodine,raw,current|logreg,0.48055611525287123,0.0004214487338978776,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|random_forest,0.47813822284908325,0.0006795656640757673,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|xgboost,0.47860165222647594,0.0003386608163201993,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|logreg,0.4820672980052388,0.0,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|random_forest,0.4854120491638122,0.0009353612241334036,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|xgboost,0.4862180132984082,0.000539717720571392,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_monotone_best,0.48255087648599637,0.004171156402303357,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_unconstrained_best,0.4862180132984082,0.000539717720571392,9926,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,ablation|logreg+longest_label,0.4874672577070321,0.00015278814112534963,9926,,txt,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,raw,current|logreg,0.48045536973604674,0.00042144873389788164,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|random_forest,0.47799717912552897,0.0007109521968316588,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|xgboost,0.47827926657263753,0.0003809726053030108,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|logreg,0.4820672980052388,0.0,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|random_forest,0.4853516018537175,0.0010139824815705155,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|xgboost,0.4864195043320573,0.000681057577318388,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_monotone_best,0.49010679024783393,0.010909255630664177,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.4864195043320573,0.000681057577318388,9926,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.4874672577070321,0.00015278814112534963,9926,,txt,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base128,current|logreg,0.1255292272846067,6.423852776266444e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|random_forest,0.12483230246537155,0.0003385901174038677,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|xgboost,0.12507622615210384,8.29315827365597e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|logreg,0.125694746929175,1.1928795136884205e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|random_forest,0.12603885355867236,0.00050195523271672,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|xgboost,0.12630020036588552,7.124064480266196e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_monotone_best,0.1255510061852078,0.0011425519294344642,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_unconstrained_best,0.12630020036588552,7.124064480266196e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,ablation|logreg+longest_label,0.12666173011586374,9.739820443848498e-06,45916,,cname,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base128,current|logreg,0.1255292272846067,6.423852776266444e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|random_forest,0.12483230246537155,0.0003385901174038677,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|xgboost,0.12505444725150275,8.293158273655754e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|logreg,0.12567296802857392,1.192879513688146e-05,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|random_forest,0.1260040073177106,0.0005076399647777397,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|xgboost,0.12658768185382002,0.00035272407082342466,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_monotone_best,0.1394503005488283,0.01453374100701295,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.12658768185382002,0.00035272407082342466,45916,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.12666173011586374,9.739820443848498e-06,45916,,cname,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base64,current|logreg,0.1486309082420148,0.000204972213419513,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|random_forest,0.1474938892093049,0.0001296939820726496,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|xgboost,0.14759276042954053,8.899426956699672e-05,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|logreg,0.1491362500343303,4.512833134260436e-05,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|random_forest,0.14997665540633326,0.00018464459986236386,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|xgboost,0.15010299085441212,0.00010742691612759085,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_monotone_best,0.1494768064595864,0.00027913709477404516,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_unconstrained_best,0.15010299085441212,0.00010742691612759085,36411,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,ablation|logreg+longest_label,0.1507072038669633,1.5042777114205605e-05,36411,,private,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base64,current|logreg,0.14860344401417153,0.00020497221341952022,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|random_forest,0.1474938892093049,0.0001296939820726496,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|xgboost,0.14750487490044217,0.00010882212933541575,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|logreg,0.1491362500343303,4.512833134260436e-05,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|random_forest,0.14987229134052896,0.0002188538827622075,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|xgboost,0.1501689050012359,0.00015705120381748563,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_monotone_best,0.16738348301337508,0.019034637841992063,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.1501689050012359,0.00015705120381748563,36411,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.1507072038669633,1.5042777114205605e-05,36411,,private,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,raw,current|logreg,0.2999553720852393,0.0002646109835017601,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|random_forest,0.2984045520473056,0.0005073052569179721,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|xgboost,0.29857190672765815,0.00017816266230805518,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|logreg,0.30074751757224144,2.4947762774739544e-05,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|random_forest,0.3018185875264978,0.0008965588688594616,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|xgboost,0.3024545353118375,0.0001331846076794986,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_monotone_best,0.2997657034475064,0.003761780158131155,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_unconstrained_best,0.3024545353118375,0.0001331846076794986,17926,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,ablation|logreg+longest_label,0.3033024656922905,0.0,17926,,srv,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,raw,current|logreg,0.2999553720852393,0.0002646109835017601,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|random_forest,0.2984045520473056,0.0005073052569179721,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|xgboost,0.2984714939194466,0.00028608460124865387,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|logreg,0.30074751757224144,2.4947762774739544e-05,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|random_forest,0.3017404886756666,0.0009284456642359338,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|xgboost,0.3026553609282606,0.0002634323095641596,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_monotone_best,0.30644873368291864,0.009149283759177812,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.3026553609282606,0.0002634323095641596,17926,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.3033024656922905,0.0,17926,,srv,-,BLIND,True
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009006272697259822,0.000107992256413312,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.008042258171013537,6.435651597760926e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.007870584351271047,5.006850738891753e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.00965335094090459,1.808261992423702e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.03094750742819412,0.0032430125635898952,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.010194783757015517,0.00016736601988295207,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.05923407065037967,0.03472175690011098,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.010194783757015517,0.00016736601988295207,30290,,KEY,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009607131066358535,0.0,30290,,KEY,none,BLIND,True
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.008742159128425223,6.765896841175012e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.007883790029712777,4.8967966240315055e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.007758336084516343,4.6689123881581215e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.009356223175965666,1.8082619924238077e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.009904258831297457,2.334456194079009e-05,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.05627599867943216,0.0707478223621462,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.2671046550016507,0.09648108796197999,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.05627599867943216,0.0707478223621462,30290,,KEY,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009607131066358535,0.0,30290,,KEY,none,BLIND,True
+tool_encoding_record,V1_matched,iodine,base32,current|logreg,0.2803561491374513,0.0002918221614274127,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|random_forest,0.27851975514746796,0.001188973879756367,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|xgboost,0.27916527545909847,0.00021043595326866957,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|logreg,0.28152476349471345,6.815497336625946e-05,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|random_forest,0.28235948803561495,0.002157762489743035,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|xgboost,0.28350584307178633,0.0005936398599040328,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_monotone_best,0.28227045075125207,0.0013543246690250893,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_unconstrained_best,0.28350584307178633,0.0005936398599040328,17970,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,ablation|logreg+longest_label,0.284251530328325,0.0,17970,,mx,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base32,current|logreg,0.2803005008347245,0.0002918221614274228,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|random_forest,0.27851975514746796,0.001188973879756367,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|xgboost,0.27912075681691706,0.00022741031432056233,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|logreg,0.28152476349471345,6.815497336625946e-05,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|random_forest,0.28227045075125207,0.0021776198373731903,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|xgboost,0.28426265998887035,0.0005106319308605344,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_monotone_best,0.287779632721202,0.006423655954743326,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.28426265998887035,0.0005106319308605344,17970,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.284251530328325,0.0,17970,,mx,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base64,current|logreg,0.1100976467507202,5.0541569404415284e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|random_forest,0.10954019978300722,0.0002072094579826865,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|xgboost,0.1096187661341614,5.290933302304877e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|logreg,0.11032212203973213,1.024584828286525e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|random_forest,0.110714953795503,0.00038509490216309645,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|xgboost,0.1108346739496427,9.720065140309068e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_monotone_best,0.11044558344868868,0.0004171121622857206,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_unconstrained_best,0.1108346739496427,9.720065140309068e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,ablation|logreg+longest_label,0.11105540798383777,8.365700091662721e-06,53458,,cname,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base64,current|logreg,0.11007894047663587,5.0541569404417045e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|random_forest,0.10954019978300722,0.0002072094579826865,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|xgboost,0.10960005986007708,6.744643038392581e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|logreg,0.11032212203973213,1.024584828286525e-05,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|random_forest,0.11061768117026452,0.0003609390005678667,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|xgboost,0.1111938344120618,0.0002636854867573215,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_monotone_best,0.12521979872049088,0.015327095000768308,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.1111938344120618,0.0002636854867573215,53458,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.11105540798383777,8.365700091662721e-06,53458,,cname,-,BLIND,True
+tool_encoding_record,V1_matched,dnscat2,dnscat2,current|logreg,0.9995628642797669,0.0003852363764221861,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,current|random_forest,0.8464404662781015,0.036686117007759964,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,current|xgboost,0.7833680266444629,0.1253508445698603,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,selected|logreg,1.0,0.0,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,selected|random_forest,0.9998126561199001,0.00011401385460137932,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,selected|xgboost,0.999375520399667,0.0010485762739180775,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,xgboost_monotone_best,0.9997710241465446,0.00022563991869987477,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,xgboost_unconstrained_best,0.999375520399667,0.0010485762739180775,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V1_matched,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,9608,,-,-,NOT BLIND (same tool as UFU),True
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,current|logreg,0.990466278101582,0.004988567602115605,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,current|random_forest,0.03130724396336386,0.012992786291770387,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,current|xgboost,0.13567860116569525,0.07665748879267283,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,selected|logreg,1.0,0.0,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,selected|random_forest,0.9999791840133222,4.654596123018803e-05,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,selected|xgboost,1.0,0.0,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,xgboost_monotone_best,0.9999791840133223,4.654596123016735e-05,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,xgboost_unconstrained_best,1.0,0.0,9608,,-,-,NOT BLIND (same tool as UFU),False
+tool_encoding_record,V2_no_domain,dnscat2,dnscat2,ablation|logreg+longest_label,1.0,0.0,9608,,-,-,NOT BLIND (same tool as UFU),True
+tool_encoding_record,V1_matched,iodine,base32,current|logreg,0.29572039942938655,0.00031613870933583794,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|random_forest,0.2941731592230879,0.00029444547053657173,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|xgboost,0.29438165258422033,0.00025023053332585553,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|logreg,0.2965543728739164,0.0,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|random_forest,0.29760781301437506,0.0007426280836470402,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|xgboost,0.2981564797541973,0.00011244322139756111,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_monotone_best,0.29664215955228795,0.0018066888443257108,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_unconstrained_best,0.2981564797541973,0.00011244322139756111,18226,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,ablation|logreg+longest_label,0.2988368265115769,3.005171499535352e-05,18226,,srv,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base32,current|logreg,0.29572039942938655,0.00031613870933583794,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|random_forest,0.2941731592230879,0.00029444547053657173,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|xgboost,0.29435970591462746,0.0002687907102801881,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|logreg,0.2965543728739164,0.0,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|random_forest,0.2975200263360035,0.0007899657915033882,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|xgboost,0.2990672665423022,0.000735499992469567,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_monotone_best,0.30233732031164273,0.006499744355656676,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.2990672665423022,0.000735499992469567,18226,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.2988368265115769,3.005171499535352e-05,18226,,srv,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base32,current|logreg,0.4720975114271203,0.0003322585522355779,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|random_forest,0.4687861858811579,0.00024250556396776475,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|xgboost,0.46937531742001015,0.0006889111206831339,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|logreg,0.47317420010157446,5.563459192535241e-05,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|random_forest,0.4756119857795835,0.0002744389250605474,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|xgboost,0.4760385982732352,0.0005258376477621162,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_monotone_best,0.47362112747587604,0.001994844735539648,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_unconstrained_best,0.4760385982732352,0.0005258376477621162,9845,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,ablation|logreg+longest_label,0.4775622143219909,5.56345919253522e-05,9845,,null,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base32,current|logreg,0.4720975114271203,0.0003322585522355779,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|random_forest,0.4687861858811579,0.00024250556396776475,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|xgboost,0.4692737430167598,0.0006889111206831135,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|logreg,0.47317420010157446,5.563459192535241e-05,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|random_forest,0.47544946673438293,0.00038944214347750087,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|xgboost,0.47614017267648556,0.0006203527266471117,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_monotone_best,0.47746063991874055,0.005105364339719893,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.47614017267648556,0.0006203527266471117,9845,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.4775622143219909,5.56345919253522e-05,9845,,null,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,raw,current|logreg,0.1463556691117888,0.00015097812208065376,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|random_forest,0.14555344927058436,0.00010816242031390792,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|xgboost,0.14561389049149703,8.986745368717001e-05,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|logreg,0.14673480040660458,0.0,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|random_forest,0.14757548284293526,0.00013542962766961814,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|xgboost,0.14798758207643065,0.0002303499966071019,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_monotone_best,0.14698205994670183,0.00042472663627408724,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_unconstrained_best,0.14798758207643065,0.0002303499966071019,36399,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,ablation|logreg+longest_label,0.14862496222423693,5.630347408422659e-05,36399,,private,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,raw,current|logreg,0.14630072254732274,0.00015097812208065376,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|random_forest,0.14555344927058436,0.00010816242031390792,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|xgboost,0.14554245995769116,0.00011427036096095163,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|logreg,0.14673480040660458,0.0,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|random_forest,0.1475205362784692,0.00018894748607433887,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|xgboost,0.14807000192312975,0.00027787428904069215,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_monotone_best,0.16202093464106157,0.015773140855328632,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.14807000192312975,0.00027787428904069215,36399,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.14862496222423693,5.630347408422659e-05,36399,,private,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base64,current|logreg,0.32397213832213523,0.000333088974569594,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|random_forest,0.32160512852123524,0.0006001682275602641,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|xgboost,0.3218640202182087,0.0002371372010315109,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|logreg,0.32524194045490973,3.376210056743769e-05,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|random_forest,0.3267952906367503,0.0007804329426377999,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|xgboost,0.327411699439068,0.00020720873221933422,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_monotone_best,0.32148184676077174,0.010661965874376296,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_unconstrained_best,0.327411699439068,0.00020720873221933422,16223,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,ablation|logreg+longest_label,0.3280527645934784,0.0,16223,,srv,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base64,current|logreg,0.3238981692658571,0.0003307996761387834,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|random_forest,0.32160512852123524,0.0006001682275602641,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|xgboost,0.3217530666337915,0.00025933161521249864,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|logreg,0.32524194045490973,3.376210056743769e-05,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|random_forest,0.3266966652283795,0.0008048797914812513,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|xgboost,0.3279664673611539,0.0005726301750597991,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_monotone_best,0.3259939591937373,0.01262078018545923,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.3279664673611539,0.0005726301750597991,16223,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.3280527645934784,0.0,16223,,srv,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base32,current|logreg,0.31474459910562447,0.0003161781293194278,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|random_forest,0.3121370535995465,0.002336535220971315,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|xgboost,0.3137998362411035,0.00022883292970439693,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|logreg,0.31575234616111353,2.8167386502482586e-05,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|random_forest,0.3144926623417522,0.006805703413114156,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|xgboost,0.3176418718901556,0.0004658276018668734,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_monotone_best,0.3162058323360836,0.0011515949282056024,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_unconstrained_best,0.3176418718901556,0.0004658276018668734,15877,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,ablation|logreg+longest_label,0.31876299048938717,0.0,15877,,txt,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base32,current|logreg,0.31470680859104366,0.00029407614864090107,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|random_forest,0.31207406940857846,0.002336535220971315,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|xgboost,0.31366127102097374,0.00024796900781039524,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|logreg,0.31575234616111353,2.8167386502482586e-05,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|random_forest,0.3144044844743969,0.006795495100164295,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|xgboost,0.31774264659570445,0.00045723225830778604,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_monotone_best,0.32240347672734143,0.006651082850760543,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.31774264659570445,0.00045723225830778604,15877,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.31876299048938717,0.0,15877,,txt,-,BLIND,True
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|logreg,0.008749797308253609,0.00010608352348821837,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.007776876925571591,4.8102471134072884e-05,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.007770390789687044,1.776301467505033e-05,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.009534619750283769,0.0,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.01410734554888925,0.0014712237680835096,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.009878384952164749,9.890028008416954e-05,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.04008431976649911,0.02522209436798215,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.009878384952164749,9.890028008416954e-05,30835,,TXT,none,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009567050429706502,0.0,30835,,TXT,none,BLIND,True
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.008555213231717203,0.00010608352348821837,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.007647154207880655,2.71334531063429e-05,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.007653640343765202,2.2931953338302365e-05,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.009275174314901897,0.0,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.009891357223933842,3.243067942273446e-05,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.05294632722555538,0.06902358572103844,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.16838657369871898,0.0946554990882317,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.05294632722555538,0.06902358572103844,30835,,TXT,none,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.009567050429706502,0.0,30835,,TXT,none,BLIND,True
+tool_encoding_record,V1_matched,iodine,base128,current|logreg,0.3296282435129741,0.0005266924109926276,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|random_forest,0.3278068862275449,0.00012159174581845481,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|xgboost,0.3281062874251497,0.0002661019087786934,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|logreg,0.33062624750499003,3.416433118169432e-05,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|random_forest,0.33206087824351294,0.0001685286437887482,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|xgboost,0.3323353293413173,0.00019225343073132016,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_monotone_best,0.32966566866267466,0.0036773370531620326,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_unconstrained_best,0.3323353293413173,0.00019225343073132016,16032,,srv,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,ablation|logreg+longest_label,0.33320858283433136,0.0,16032,,srv,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base128,current|logreg,0.3296282435129741,0.0005266924109926276,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|random_forest,0.3277445109780439,0.00012159174581848365,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|xgboost,0.32798153692614773,0.0002661019087786869,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|logreg,0.33062624750499003,3.416433118169432e-05,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|random_forest,0.33202345309381237,0.00019225343073133233,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|xgboost,0.3324226546906187,0.000277552338588923,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_monotone_best,0.33605289421157686,0.007713702760610011,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.3324226546906187,0.000277552338588923,16032,,srv,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.33320858283433136,0.0,16032,,srv,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,raw,current|logreg,0.47961421319796954,0.0003546040446004569,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|random_forest,0.4772588832487309,0.0002959874058297034,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|xgboost,0.4776243654822335,0.0005858492607615684,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|logreg,0.4809340101522842,4.5402395482222725e-05,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|random_forest,0.4842233502538071,0.0006031858183761539,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|xgboost,0.4843857868020304,0.0003161910964953919,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_monotone_best,0.48243654822335025,0.0011236519604658935,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_unconstrained_best,0.4843857868020304,0.0003161910964953919,9850,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,ablation|logreg+longest_label,0.48586802030456855,8.494010421665534e-05,9850,,null,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,raw,current|logreg,0.47951269035532995,0.0003546040446004554,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|random_forest,0.4771776649746193,0.0002994493645431891,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|xgboost,0.4774619289340102,0.0006540151637931468,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|logreg,0.4809340101522842,4.5402395482222725e-05,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|random_forest,0.4840406091370558,0.0006825476675724636,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|xgboost,0.48491370558375635,0.0006074426518437148,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_monotone_best,0.48698477157360404,0.005439957317192219,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.48491370558375635,0.0006074426518437148,9850,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.48586802030456855,8.494010421665534e-05,9850,,null,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,raw,current|logreg,0.29483700242103483,0.0002803873565224821,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|random_forest,0.2932830358650977,9.75198923241324e-05,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|xgboost,0.2936546365632566,0.0002914741085647,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|logreg,0.2959968470243793,2.517952792635498e-05,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|random_forest,0.2978435898879568,0.00011260627216936117,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|xgboost,0.29818140870446486,0.00023214377713065313,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_monotone_best,0.29624458082315186,0.002007504877937967,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_unconstrained_best,0.29818140870446486,0.00023214377713065313,17761,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,ablation|logreg+longest_label,0.2987106581836608,3.0838497691853684e-05,17761,,mx,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,raw,current|logreg,0.29483700242103483,0.0002803873565224821,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|random_forest,0.2932830358650977,9.75198923241324e-05,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|xgboost,0.293575812172738,0.0003144922030013853,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|logreg,0.2959968470243793,2.517952792635498e-05,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|random_forest,0.2977872867518721,0.0001320425584095302,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|xgboost,0.29846292438488825,0.00040405101329899764,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_monotone_best,0.3053994707505208,0.010240006627900282,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.29846292438488825,0.00040405101329899764,17761,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.2987106581836608,3.0838497691853684e-05,17761,,mx,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base64,current|logreg,0.43997556257000303,0.000503996280246989,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|random_forest,0.4366968740454129,0.00027321877334279425,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|xgboost,0.43633031259545874,0.0011438628791352137,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|logreg,0.44160472456979943,0.00010182262498729076,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|random_forest,0.44380409326952447,0.00023441328649266306,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|xgboost,0.4442521128194684,0.0005339623501528264,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_monotone_best,0.4423378474697078,0.0015549218343403717,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_unconstrained_best,0.4442521128194684,0.0005339623501528264,9821,,null,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,ablation|logreg+longest_label,0.4456572650442928,4.553646222380188e-05,9821,,null,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base64,current|logreg,0.43997556257000303,0.000503996280246989,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|random_forest,0.4366968740454129,0.00027321877334279425,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|xgboost,0.4360452092454944,0.0010620836827537098,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|logreg,0.44160472456979943,0.00010182262498729076,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|random_forest,0.44360044801955,0.00043558190889335195,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|xgboost,0.44457794521942773,0.000856158151291229,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_monotone_best,0.4463496588942063,0.0037979975611461725,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.44457794521942773,0.000856158151291229,9821,,null,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.4456572650442928,4.553646222380188e-05,9821,,null,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base128,current|logreg,0.15116189639070482,0.00020500036430308395,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|random_forest,0.1501510739987914,7.421444864092052e-05,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|xgboost,0.150107125199143,5.95492044956367e-05,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|logreg,0.1519419875844641,3.1318338326074934e-05,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|random_forest,0.15299675877602592,0.00011157554255666694,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|xgboost,0.15315057957479536,0.0001325882369515561,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_monotone_best,0.1520793275833654,0.0009859060658435068,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_unconstrained_best,0.15315057957479536,0.0001325882369515561,36406,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,ablation|logreg+longest_label,0.1534637147722903,0.0,36406,,private,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base128,current|logreg,0.15115640279074877,0.00019422808910249696,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|random_forest,0.15013459319892325,6.263667665215469e-05,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|xgboost,0.15005768279953854,8.008229268313799e-05,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|logreg,0.1519419875844641,3.1318338326074934e-05,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|random_forest,0.15288139317694888,0.00012497185261855232,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|xgboost,0.15387573476899413,0.0006850499320628309,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_monotone_best,0.16509366587925067,0.013929317623837747,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.15387573476899413,0.0006850499320628309,36406,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.1534637147722903,0.0,36406,,private,-,BLIND,True
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|logreg,0.009404895891952729,0.00011823112207352021,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|random_forest,0.008209060213843556,0.00011823112207352067,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,current|xgboost,0.008166854248733821,7.208040775154463e-05,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|logreg,0.01024901519414744,3.14584690137842e-05,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|random_forest,0.04419667979741136,0.004807372340348641,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,selected|xgboost,0.013463702870005628,0.0012988290983463858,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_monotone_best,0.022924873382104673,0.008596332458829035,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.013463702870005628,0.0012988290983463858,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V1_matched,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.010270118176702307,0.0,28432,,KEY,compressed,BLIND,True
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|logreg,0.009186831738885763,0.00010374142658801849,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|random_forest,0.008047270680922904,0.0001150494318640695,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,current|xgboost,0.008047270680922904,8.020367368452016e-05,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|logreg,0.00996764209341587,3.14584690137842e-05,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|random_forest,0.010572594259988745,4.010183684226023e-05,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,selected|xgboost,0.07011817670230726,0.09613819433860918,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_monotone_best,0.23851294316263366,0.12466365686974369,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,xgboost_unconstrained_best,0.07011817670230726,0.09613819433860918,28432,,KEY,compressed,BLIND,False
+tool_encoding_record,V2_no_domain,dns2tcp,dns2tcp,ablation|logreg+longest_label,0.010270118176702307,0.0,28432,,KEY,compressed,BLIND,True
+tool_encoding_record,V1_matched,iodine,base128,current|logreg,0.3173451548451548,0.0003709653041336805,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|random_forest,0.3155094905094905,0.00015546827669817077,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|xgboost,0.3153971028971029,0.00019546048754370035,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|logreg,0.31824425574425574,0.0,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|random_forest,0.3198301698301698,0.000294848125702239,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|xgboost,0.3203171828171828,0.00025894657034626205,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_monotone_best,0.31824425574425574,0.0020328197547577103,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_unconstrained_best,0.3203171828171828,0.00025894657034626205,16016,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,ablation|logreg+longest_label,0.3209915084915085,0.0,16016,,txt,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base128,current|logreg,0.3172827172827173,0.0003709653041336729,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|random_forest,0.31544705294705294,0.00015546827669817077,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|xgboost,0.31523476523476524,0.00020423860182063562,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|logreg,0.31824425574425574,0.0,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|random_forest,0.31974275724275725,0.0003504299500599699,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|xgboost,0.3211038961038961,0.0009030811554327903,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_monotone_best,0.3251998001998002,0.007730239253772152,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.3211038961038961,0.0009030811554327903,16016,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.3209915084915085,0.0,16016,,txt,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base32,current|logreg,0.1412798681680857,0.00016930552054295896,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|random_forest,0.14056028563581432,0.00025866706241078446,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,current|xgboost,0.14068662455369405,7.670552070183692e-05,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|logreg,0.14186212578961824,7.864773997955369e-05,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|random_forest,0.1428453721505081,0.000345229472397048,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,selected|xgboost,0.1431090359791266,0.0001848538167587308,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_monotone_best,0.14184015380390003,0.001236015743199281,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,xgboost_unconstrained_best,0.1431090359791266,0.0001848538167587308,36410,,private,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base32,ablation|logreg+longest_label,0.143729744575666,3.0086380527627742e-05,36410,,private,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base32,current|logreg,0.1412798681680857,0.00016930552054295896,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|random_forest,0.14053282065366657,0.00025866706241078734,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,current|xgboost,0.14063718758582805,9.826170733314545e-05,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|logreg,0.14186212578961824,7.864773997955369e-05,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|random_forest,0.14274649821477617,0.000332201419702467,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,selected|xgboost,0.14314199395770394,0.00021131979194365374,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_monotone_best,0.15556715188135128,0.014344392512845219,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,xgboost_unconstrained_best,0.14314199395770394,0.00021131979194365374,36410,,private,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base32,ablation|logreg+longest_label,0.143729744575666,3.0086380527627742e-05,36410,,private,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base128,current|logreg,0.3133554152865446,0.00028639308136716357,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|random_forest,0.3119555027810762,0.0003353892347978104,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,current|xgboost,0.312467970751828,0.00030102105065411296,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|logreg,0.31419286294606585,7.125651053676951e-05,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|random_forest,0.3160052496718955,0.000611695984163094,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,selected|xgboost,0.31645522154865324,0.0001629698745128935,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_monotone_best,0.31496781451159306,0.001306003890716633,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,xgboost_unconstrained_best,0.31645522154865324,0.0001629698745128935,16001,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base128,ablation|logreg+longest_label,0.3173551653021686,0.0,16001,,mx,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base128,current|logreg,0.3133304168489469,0.00029841475873542664,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|random_forest,0.3119305043434785,0.0003229300839388571,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,current|xgboost,0.3123179801262421,0.0003324651228865861,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|logreg,0.31419286294606585,7.125651053676951e-05,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|random_forest,0.31589275670270606,0.0006351890980449648,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,selected|xgboost,0.316967689519405,0.0005217581767325063,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_monotone_best,0.31935504030998063,0.005034136987518769,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,xgboost_unconstrained_best,0.316967689519405,0.0005217581767325063,16001,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base128,ablation|logreg+longest_label,0.3173551653021686,0.0,16001,,mx,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base64,current|logreg,0.3162399694306458,0.0004986263948812442,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|random_forest,0.3141892752515603,0.0007014156108652943,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|xgboost,0.31448223156285826,0.00022962369605554069,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|logreg,0.31742453190676345,2.8481314195639318e-05,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|random_forest,0.319220481467329,0.0006566162995176337,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|xgboost,0.31990829193733283,0.0002269587273112398,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_monotone_best,0.3172716851356515,0.0030354320543414474,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_unconstrained_best,0.31990829193733283,0.0002269587273112398,15702,,txt,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,ablation|logreg+longest_label,0.3205324162527067,0.0,15702,,txt,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base64,current|logreg,0.3161762832760158,0.0004986263948812421,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|random_forest,0.31417653802063433,0.0006967742655258162,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|xgboost,0.31430391032989424,0.0002523450866916339,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|logreg,0.31742453190676345,2.8481314195639318e-05,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|random_forest,0.319118583619921,0.0007140237635039866,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|xgboost,0.3202521971723348,0.0005759989328541535,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_monotone_best,0.32316902305438794,0.006597221676540035,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.3202521971723348,0.0005759989328541535,15702,,txt,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.3205324162527067,0.0,15702,,txt,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,base64,current|logreg,0.3181478715459298,0.0004198013929310301,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|random_forest,0.3164301717699776,0.00046697364904915196,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,current|xgboost,0.3167289021657954,0.00017269650143778817,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|logreg,0.31920587503111775,4.4007143464436356e-05,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|random_forest,0.32056260891212346,0.0007329534737583757,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,selected|xgboost,0.32108538710480455,0.0002865537573617528,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_monotone_best,0.3195419467264128,0.0014486306752256124,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,xgboost_unconstrained_best,0.32108538710480455,0.0002865537573617528,16068,,mx,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,base64,ablation|logreg+longest_label,0.3221931789892955,0.0,16068,,mx,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,base64,current|logreg,0.3181478715459298,0.0004198013929310301,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|random_forest,0.3164301717699776,0.00046697364904915196,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,current|xgboost,0.3166417724670152,0.0001987642447432362,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|logreg,0.31920587503111775,4.4007143464436356e-05,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|random_forest,0.3204505850136918,0.0007545653256772477,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,selected|xgboost,0.3212471994025392,0.0004114138382135589,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_monotone_best,0.32712223052028877,0.008973940320806393,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,xgboost_unconstrained_best,0.3212471994025392,0.0004114138382135589,16068,,mx,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,base64,ablation|logreg+longest_label,0.3221931789892955,0.0,16068,,mx,-,BLIND,True
+tool_encoding_record,V1_matched,iodine,raw,current|logreg,0.0934650480824364,2.136007734212415e-05,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|random_forest,0.09284579217247424,0.00047319427539827913,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,current|xgboost,0.09309808161727365,7.453556243230966e-05,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|logreg,0.09357317213020756,7.326446085419651e-06,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|random_forest,0.09378286725315772,0.0007843575610126522,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,selected|xgboost,0.09415311020461656,9.077108944607484e-05,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_monotone_best,0.09366819023279435,0.0005559898935274883,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,xgboost_unconstrained_best,0.09415311020461656,9.077108944607484e-05,61041,,cname,-,BLIND,False
+tool_encoding_record,V1_matched,iodine,raw,ablation|logreg+longest_label,0.09440539964941597,8.973027268645018e-06,61041,,cname,-,BLIND,True
+tool_encoding_record,V2_no_domain,iodine,raw,current|logreg,0.09344866565095591,2.1360077342124813e-05,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|random_forest,0.09284579217247424,0.00047319427539827913,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,current|xgboost,0.09303910486394391,9.719629084838754e-05,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|logreg,0.09357317213020756,7.326446085419651e-06,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|random_forest,0.09373699644501236,0.0007868173320404045,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,selected|xgboost,0.09450369423829885,0.00031031629213286655,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_monotone_best,0.11491292737668127,0.02248678528070095,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,xgboost_unconstrained_best,0.09450369423829885,0.00031031629213286655,61041,,cname,-,BLIND,False
+tool_encoding_record,V2_no_domain,iodine,raw,ablation|logreg+longest_label,0.09440539964941597,8.973027268645018e-06,61041,,cname,-,BLIND,True
