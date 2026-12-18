@@ -89,3 +89,8 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 ## Consolidation (2026-12-18)
 - 671a55b: dashboard pages Robust detectors, Conformal (policy C), Session detector, each opening with its caveat (tests check them); `plot_robust_tradeoff.py` and `docs/figures/robust_tradeoff.png`.
 - `docs/FINDINGS.md` (8 findings, each with number, source file and limit) and `docs/blind_test_protocol.md` (Korving-F iodine/dns2tcp; frozen blob ids; no download). README and HANDOFF link them.
+## Korving-F blind test (2026-12-18)
+- 1281136: licence record, protocol amendments, download, table and scoring scripts, 11 tests, all before the download.
+- cd9e153: results as produced by the single scoring run (gate 45 of 45 rows identical, count check passed for 136 scenarios).
+- Result: iodine recall about 0.21, dns2tcp 0.008 to 0.044 (41-character view); dnscat2 (not blind) 1.000 for the selected models. Short polling names are missed.
+- Docs: report section 5.12, summary, limitations, future work; FINDINGS 9; README finding 8 and commands; protocol status; dataset_korving (downstream encoding); HANDOFF section 20.

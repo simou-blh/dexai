@@ -50,11 +50,12 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 5. **The tree models lean on one constant string.** Without the literal `dnscat.` text in the names, Random Forest finds 3% and XGBoost 11% of the tunnel queries; Logistic Regression still finds 98%.
 6. **An alert layer works in the lab, with a thin margin (demonstration).** Grouping decisions per host in 10-second windows flags all 6 held-out attack sessions after 6.6 s on average, with no false alert in 17 to 18 hours of benign traffic. One benign burst of internationalised domain names came close to alerting. The testbed has one client and the destination address separates the classes, so this is not a benchmark. Recommendations are dry-run only: nothing is blocked.
 7. **Synthetic hex and base32 training names remove the trees' dependence on `dnscat.`, but the test is not blind.** Model choices were locked on CIC plus generated names before UFU was scored. Without `dnscat.`, the selected Random Forest and XGBoost find 100% of tunnel names (before: 3% and 11%) at 0.1% FPR. Hex was chosen knowing that dnscat2 uses hex. The same models miss dictionary-word names.
+8. **The blind test on two new tools failed.** On Korving-F, the frozen models find about 21% of distinct iodine names and 1 to 4% of dns2tcp names. Most of these names are short polling messages, unlike the long names the models were trained on.
 
 ![Alert layer on test sessions](docs/figures/alerts_timeline.png)
 
 Full results, limits and evidence: [docs/DEXAI_report.md](docs/DEXAI_report.md).
-One-page summary with sources: [docs/FINDINGS.md](docs/FINDINGS.md). Next blind test (iodine, dns2tcp), fixed before any download: [docs/blind_test_protocol.md](docs/blind_test_protocol.md).
+One-page summary with sources: [docs/FINDINGS.md](docs/FINDINGS.md). Blind-test protocol, fixed before the download: [docs/blind_test_protocol.md](docs/blind_test_protocol.md).
 
 ![Current vs robust models](docs/figures/robust_tradeoff.png)
 
@@ -187,7 +188,7 @@ flowchart TB
 | Encoding robustness | `src/robust/` | `features.py` (character-bigram score, shortcut check, synthetic hex/base32 training names), `models.py` (model variants) |
 | Explainability | `src/explainability/` | `shap_analysis.py` |
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
-| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `session_detector`, `robust_validation` (selection, CIC + synthetic only), `robust_final` (test of the locked selection), `plot_*` (figures) |
+| Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `session_detector`, `robust_validation` (selection, CIC + synthetic only), `robust_final` (test of the locked selection), `blind_korving` (blind test on Korving-F), `plot_*` (figures) |
 | Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
 | UI | `dashboard/` | `app.py`, a ten-page Streamlit app |
 
@@ -339,6 +340,9 @@ python -m src.experiments.encoding_robustness
 python -m src.experiments.session_detector
 python -m src.experiments.robust_validation
 python -m src.experiments.robust_final
+python -m src.data.download_korving
+python -I scripts/run_isolated.py src.data.build_korving_table
+python -m src.experiments.blind_korving
 python -m src.response.aggregation
 python -m src.response.planner
 python -m src.experiments.plot_alerts

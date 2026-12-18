@@ -1,6 +1,8 @@
 # Blind-test protocol: Korving-F dns-tunnel-dataset (iodine, dns2tcp)
 
-Status: **written before any download.** Nothing from this dataset has been downloaded, opened or scored. This protocol is fixed in the same commit that adds it. Any later change must be a new commit that says why, and must be made before the first Korving score is computed.
+Status: **executed on 2026-12-18.** Scripts committed in 1281136 before the download, raw results in cd9e153, interpretation in report section 5.12. The text below is the protocol as fixed beforehand.
+
+Original status: written before any download; nothing from this dataset had been downloaded, opened or scored. This protocol is fixed in the same commit that adds it. Any later change must be a new commit that says why, and must be made before the first Korving score is computed.
 
 ## 1. Purpose
 Test the frozen DEXAI detectors on tunnel tools that played no part in training, selection or design: **iodine** and **dns2tcp**. This is the blind test that UFU could not be: hex was chosen as a training encoding knowing that dnscat2 uses hex (report section 5.11). dnscat2 scenarios in Korving-F are scored too, but reported separately as **not blind** (same tool as UFU).

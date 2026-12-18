@@ -1,6 +1,6 @@
 # DEXAI: key findings on one page
 
-DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent test: UFU-Do53-EXF (tool: dnscat2). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
+DEXAI detects DNS exfiltration from single query names and asks whether its decisions stay reliable when the traffic changes. Training data: CIC-Bell-DNS-EXF-2021 (tool: DNSExfiltrator). Independent tests: UFU-Do53-EXF (tool: dnscat2) and, as a blind test, Korving-F (tools: iodine, dns2tcp). Numbers are means of five seeds at threshold 0.5 unless stated. SYNTHETIC marks generated names, not traffic. Details: [DEXAI_report.md](DEXAI_report.md).
 
 **1. A near-perfect lab score did not mean a reliable detector.**
 All models exceed 99.9% accuracy on held-out CIC traffic. On the other tool's tunnel, Random Forest finds 70.8% and XGBoost 71.5% of tunnel names; Logistic Regression keeps 99.95%.
@@ -33,5 +33,9 @@ A per-source, per-minute session detector flags 60.4% of benign UFU sessions, be
 **8. Two public datasets do not contain what their labels suggest.**
 The CIC-Bell-DNS-EXF-2021 CSV files lack the exfiltration queries, so labels were rebuilt from the packet captures (251,568 tunnel queries, a rule with 0 matches in benign captures). The 3,446,975 dnscat2 queries of UFU-Do53-EXF carry 0 data bytes in either direction.
 *Source:* `results/tables/phase1_domains_report.txt` (the attacker domain appears in 1 CSV row), `phase1_exfil_rule_report.txt`, `ufu_payload_audit.txt`. *Limit:* the CIC labels come from our own packet rule; CIC captures are cut at 96 bytes, so names are visible up to 41 characters only.
+
+**9. The blind test on two new tools failed.**
+With every model frozen before the download, the detectors find about 21% of distinct iodine names and 1 to 4% of dns2tcp names. The training change of finding 3 made almost no difference (iodine, Random Forest: 20.6% before, 20.9% after). Most names these tools send are short polling messages (8 characters before the domain for 79% of iodine names, 10 for 99% of dns2tcp names), and recall follows the share of long names almost exactly.
+*Source:* `results/tables/blind_korving_runs.csv`, `blind_korving_summary.csv`; report section 5.12. *Limit:* no benign traffic, so recall only; it counts distinct names, not tunnels noticed; the short-name explanation was found after the test.
 
 Cost (for context): calibration and REVIEW add about 0.1 ms per 1,000 queries; SHAP is the only expensive part (`results/tables/benchmark_*.csv`).

@@ -1,6 +1,6 @@
 # DEXAI: handoff document for the next agent
 
-Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 18 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
+Read this file first. It summarises everything done from project creation to 2026-12-18 (sections 12 to 20 are the newest work and override older statements), the decisions behind it, the numbers, the traps, and what remains. Source of truth for the research design: the v2.0 specification (not in the repo). Source of truth for results: `results/tables/*` and `docs/DEXAI_report.md`.
 
 ## 1. Project and user context
 - Project: DEXAI, "Confidence-Aware and Explainable AI for Reliable DNS Data Exfiltration Detection Under Traffic Distribution Shifts". Research prototype, defensive security only.
@@ -98,7 +98,7 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 2. Systematic literature review: IEEE Xplore, ACM DL, Scopus with hit counts; the two blocked papers (see docs/literature_review.md).
 3. Stronger evaluation: several tools with data-carrying tunnels (github.com/ggyggy666/DNS-Tunnel-Datasets), leave-one-tool-out.
 4. Optional: REVIEW rate as drift alarm; conformal variants for shift (weighted/adaptive); per-domain aggregation; Isolation Forest.
-5. Waiting for the user: datasets for leave-one-tool-out. The Korving-F blind test is fully specified in `docs/blind_test_protocol.md` (models frozen at 671a55b, blob ids listed; scoring script must be committed BEFORE the download). Korving-F MIT licence NOT confirmed (README names DACA, no LICENSE file): do not download. GraphTunnel: no licence; evaluation only, never redistributed; a permission email was drafted for the user (not sent). Belgrade and Bubnov file contents are behind a Cloudflare browser check; do not try to bypass it. See `docs/dataset_candidates.md`, section "Read-only checks".
+5. Waiting for the user: datasets for leave-one-tool-out. Korving-F is done (MIT licence confirmed; blind test run, section 20). GraphTunnel: no licence; evaluation only, never redistributed; a permission email was drafted for the user (not sent). Belgrade and Bubnov file contents are behind a Cloudflare browser check; do not try to bypass it. See `docs/dataset_candidates.md`, section "Read-only checks".
 
 ## 11. Things not to do
 - Do not use `art_*` columns, timestamps, source_file or visible length as model features.
@@ -112,6 +112,8 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Do not present the alert-layer numbers as a benchmark: one client, and the destination separates the classes.
 - Do not rerun robust_validation and commit a new robust_selection.json now that UFU has been scored: the selection was locked in 3a33827 before the first UFU score. Any new selection must be locked against a new, unseen test set.
 - Do not use longest_label (= art_longest_label) in a chosen model; it failed the shortcut check and is ablation only.
+- Do not rerun the Korving-F scoring with changed models and call it blind: it was scored once (cd9e153). A fix for short polling names needs a new unseen dataset.
+- Do not compare the iodine cells raw/base32/base64/base128 as query-name encodings: the option `-O` sets the answer encoding.
 - Do not call the robust UFU result blind: hex was chosen as a training encoding while it was known that dnscat2 uses hex.
 
 ## 12. Session of 2026-12-17
@@ -172,3 +174,10 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 
 ## 19. Consolidation (2026-12-18)
 - No model tuned or re-selected. Dashboard pages for the robust selection, encoding table, policy C and sessions (671a55b); figure `docs/figures/robust_tradeoff.png` from `plot_robust_tradeoff`; one-page `docs/FINDINGS.md`; `docs/blind_test_protocol.md` for Korving-F (not downloaded).
+
+## 20. Korving-F blind test (2026-12-18)
+- Order kept: scripts 1281136, CIC gate (45 of 45 rows identical), download pinned to 9b47c3f (272 files match their git blob ids), count check, one scoring run, raw results cd9e153, then interpretation (report section 5.12).
+- Recall, 41-character view: iodine about 0.21 for every model; dns2tcp 0.008 to 0.044; dnscat2 (not blind) 1.000 for the selected models, 0.846 / 0.783 for current RF / XGBoost.
+- Cause (post hoc, from counts, no rescoring): short polling names (79% of iodine, 99% of dns2tcp names) are missed; recall equals the share of long names.
+- Read the blind_korving CSVs with `keep_default_na=False`: the iodine record type `null` is otherwise parsed as missing.
+- Data: `data/raw/korving_f/` and `data/processed/korving_names.parquet`, both git-ignored.

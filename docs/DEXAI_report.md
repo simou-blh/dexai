@@ -12,6 +12,7 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **Conformal prediction keeps its promise only on unchanged traffic.** Split conformal (policy C, alpha 0.005) covers the true class for 99.5% of clean CIC test queries, as guaranteed. On UFU its coverage falls to 37 to 56%; it misses no more tunnel queries than policy B but sends 38 to 61% of benign queries to REVIEW.
 - **A session-level detector does not fix the cross-lab problem.** Grouping queries by source and minute catches the SYNTHETIC dictionary-word tunnel (Logistic Regression, 99.85% of sessions) only at the original tunnel speed, and nothing at one tenth of it. On UFU it flags 60% of benign sessions, because benign traffic there is far busier than in CIC; the per-query Logistic Regression stays at recall 1.000 and FPR 0.006 per session.
 - **Training on synthetic hex and base32 names removes the trees' dependence on "dnscat.", but this test is not fully blind.** Choices were made on CIC plus generated hex/base32 names only and committed before UFU was scored. On UFU without "dnscat." the selected Random Forest and XGBoost find 100% of tunnel names (current models 3% and 11%) with an FPR of 0.1%. hex was picked as a training encoding while we already knew dnscat2 uses hex, so this shows that augmenting with the right encoding transfers, not that the models handle an unknown one. The same models find 0% of SYNTHETIC dictionary-word names.
+- **The blind test on two new tools failed.** On Korving-F, frozen models find about 21% of distinct iodine names and 1 to 4% of dns2tcp names (section 5.12). Recall follows the share of long names almost exactly: short polling names, 79% of iodine and 99% of dns2tcp names, are missed. The training changes that fixed dnscat2 made almost no difference on these tools.
 - **Rates relative to a host's own past do not help here.** Tunnel sessions look normal against their own history because the tunnel runs from the first window. A peer comparison could not be tested: UFU never has four sources active in the same minute.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
@@ -275,6 +276,34 @@ Results, mean over five seeds (`results/tables/robust_final_summary.csv`):
 - New weakness: the selected trees lose the dictionary-word names that carry a chunk number (RF 0.945 -> 0.021, XGBoost 0.990 -> 0.039). Trained on random-looking attack names, they seem to have learned "random-looking" rather than "carries a sequence number".
 - Ablation only: adding `longest_label` (a capture artifact) to the selected Logistic Regression gives 1.000 on every test with FPR 0.0009 on UFU. This repeats the length shortcut (every CIC and UFU tunnel name fills the 41 visible characters); it is not a usable model.
 
+### 5.12 Blind test on new tools: Korving-F (iodine, dns2tcp)
+Protocol: `docs/blind_test_protocol.md`, fixed before the download. The models are the frozen ones of section 5.11 (same configurations, seeds and threshold). The scoring script was committed first (1281136), the CIC gate reproduced all 45 reference rows exactly, all 272 downloaded files matched the pinned commit, scoring ran once, and the raw tables were committed before any interpretation (cd9e153). Data: 136 scenarios, 728,287 distinct tunnel names (`docs/dataset_korving.md`).
+
+Recall at threshold 0.5, names cut to 41 characters, mean over five seeds (`results/tables/blind_korving_summary.csv`):
+
+| Tool | Cell | Names | Current LogReg / RF / XGBoost | Selected LogReg / RF / XGBoost |
+|---|---|---|---|---|
+| iodine (blind) | base32 | 159,402 | 0.196 / 0.195 / 0.195 | 0.197 / 0.197 / 0.198 |
+| iodine (blind) | base64 | 147,683 | 0.210 / 0.208 / 0.208 | 0.210 / 0.211 / 0.212 |
+| iodine (blind) | base128 | 140,196 | 0.222 / 0.221 / 0.221 | 0.223 / 0.224 / 0.224 |
+| iodine (blind) | raw | 152,903 | 0.204 / 0.203 / 0.203 | 0.204 / 0.205 / 0.206 |
+| dns2tcp (blind) | all | 118,495 | 0.009 / 0.008 / 0.008 | 0.010 / 0.029 / 0.011 |
+| dnscat2 (**not blind**) | all | 9,608 | 1.000 / 0.846 / 0.783 | 1.000 / 1.000 / 0.999 |
+
+Against the expectations written before the test:
+- *base32: high recall for all models.* **Not met**: 0.195 to 0.198 for iodine. The expectation was also badly posed: the iodine setting is the client option `-O`, which sets the encoding of the answers (downstream), not of the query names we score. Every cell holds the same kinds of names, including bytes outside ASCII in the base32 cell, so the four cells are not a comparison of query-name encodings. No dns2tcp scenario is base32.
+- *base64 and base128: unknown.* Recall 0.21 and 0.22, with the same caveat.
+- *The current trees may depend on the base domain.* Seen for dnscat2 only: without `example.attack`, current Random Forest falls from 0.846 to 0.031 and XGBoost from 0.783 to 0.136, while the selected trees stay at 1.000. On iodine and dns2tcp removing the domain changes the current models by less than 0.001.
+
+Why it fails (post hoc, from the saved counts; nothing was rescored):
+- 78.9% of distinct iodine names are 8 characters long before the domain, all starting with `p`; 98.9% of dns2tcp names are 10 characters long. These look like polling messages sent while data flows in the answers. The models were trained on CIC attack names that all fill the 41 visible characters.
+- Over the 96 iodine scenarios, recall equals the share of names with 30 or more characters before the domain to within 0.017 for every model (correlation at least 0.9999). The detectors therefore appear to catch the long, data-carrying names and to miss nearly all short ones. Per-name scores were not saved, so this is an inference.
+- Removing the domain raises the best monotone XGBoost on dns2tcp from 0.044 to 0.226, but with a standard deviation of 0.109 over seeds. It is not a reason to prefer that model.
+
+Abstention does not rescue this: with the current models, policy B still misses 78 to 80% of iodine names and 94 to 99% of dns2tcp names silently, and policy C 77 to 80% and 85 to 99% (`blind_korving_policies.csv`, ranges over models and cells, 41-character view).
+
+Limits: recall only, as the dataset has no benign traffic. Recall counts distinct names, so it is not the chance of noticing a tunnel: every iodine and dns2tcp scenario also contains some detected names for the selected Random Forest. One dns2tcp scenario (7,421 names) has no name the log check can cover. The session analysis was dropped before the download.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -285,7 +314,8 @@ Results, mean over five seeds (`results/tables/robust_final_summary.csv`):
 | H5 Acceptable cost | Supported | Except SHAP |
 
 ## 7. Limitations
-- Two tools in total (DNSExfiltrator and dnscat2) and laboratory traffic only.
+- Four tools in total (DNSExfiltrator, dnscat2, iodine, dns2tcp) and laboratory traffic only.
+- Short polling names are a blind spot: on iodine and dns2tcp most names are 8 to 10 characters before the domain and are missed (section 5.12).
 - The UFU tunnel traffic is idle polling without data, and 3.4 million names are near copies of each other. Its recall figures describe one traffic pattern, not a population of attacks.
 - CIC captures are cut at 96 bytes, so the visible name stops at 41 characters and the models are trained on that view.
 - CIC labels come from our own packet rule. UFU labels are the authors' capture scenarios.
@@ -307,7 +337,7 @@ Results, mean over five seeds (`results/tables/robust_final_summary.csv`):
 - Use the REVIEW rate as a drift alarm and measure how fast it reacts.
 - Conformal variants meant for shift (weighted or adaptive conformal prediction); plain split conformal (policy C) loses its guarantee on UFU.
 - Session features that do not depend on the traffic volume of one lab. A host's own history does not work when the tunnel runs from the start (section 5.10); peer comparison needs captures with many clients. Per-domain aggregation on data where the registered domain is visible.
-- Test the encoding-robust detectors on a tool whose encoding was not used in training (leave-one-tool-out), and add word-based names to training without making them a new shortcut. Complete the systematic literature review.
+- Detect tunnels that send short polling names, for example from many distinct names under one domain. Korving-F has now been scored, so any such change needs a new unseen dataset for a blind test. Add word-based names to training without making them a new shortcut. Complete the systematic literature review.
 - Test the alert layer on captures with several clients and a shared resolver, train the detector on captures that are kept out of the evaluation, and handle internationalised domain names (punycode) explicitly.
 
 ### Deviations from specification v2.0

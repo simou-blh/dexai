@@ -29,5 +29,7 @@ F. Korving and R. Vaarandi, "DACA: Automated Attack Scenarios and Dataset Genera
 | file transfer | dnscat2 | 4 | one per server |
 | command and control | dnscat2 | 4 | one per server |
 
+- **The iodine "encoding" is the downstream one.** It is the client option `-O`, which sets the encoding of the answers. It does not describe the query names (noticed after the blind test).
+- Distinct tunnel names after parsing: iodine 600,184, dns2tcp 118,495, dnscat2 9,608 (`results/tables/blind_korving_counts.csv`).
 - No benign traffic is described. Background queries in the captures, if any, are counted and dropped.
 - Local copy: `data/raw/korving_f/<group>/<id>/` (git-ignored), with file sizes and SHA-256 in `results/tables/blind_korving_files.csv`.
