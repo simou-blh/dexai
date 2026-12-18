@@ -1,6 +1,6 @@
 # Blind-test protocol: Bubnov v2 (dnscapy, tuns)
 
-Status: **written before any download.** Only the public metadata (file names, sizes, hashes, descriptions, licence) has been read. Changes must be committed, with the reason, before the first score.
+Status: amended once (section 8) after the download and before any score. **Sections 1 to 6 were written before any download.** Only the public metadata (file names, sizes, hashes, descriptions, licence) has been read. Changes must be committed, with the reason, before the first score.
 
 ## 1. Data and licence
 - Y. Bubnov, "DNS Tunneling Queries for Binary Classification", Mendeley Data, version 2, 2021-10-04, doi:10.17632/mzn9hvdcxg.2. Licence **CC BY 4.0** (Mendeley public API, read 2026-12-18).
@@ -55,7 +55,14 @@ Added 2026-12-18, after the outer test (raw results fd2c7ec) and before any down
 | `src/reliability/selective_classification.py` | `6dd6bb8c48911734262336a0721d41ebb64af6ab` |
 | `src/evaluation/selective_metrics.py` | `b75924f696a35394bafc7dd1ccd242e607d385f4` |
 | `src/experiments/two_layer_outer.py` | `ca1e7f6877230304bb45bc769777520261c10223` |
-| `src/experiments/blind_bubnov.py` | `6b19af06585c52f86152d4131820ec5a0a0fb9bd` |
+| `src/experiments/blind_bubnov.py` | `5d1aa72a28c5bb7a22d8efd8b762efaf7e232af2` |
 | `src/data/download_bubnov.py` | `c021601e19f72817b2b40b75031bd6fbbe0073b4` |
 | `results/tables/two_layer_selection.json` | `42a263cbd27f25a5db1a46ad90abefe09f416909` |
 | `results/tables/two_layer_final_reference.csv` | `3ea72e988ff368229fe7fbeee2a7517a9df43e67` |
+
+## 8. Amendment B1 (2026-12-18, after the download, before any score)
+All three files matched their published SHA-256. The scoring script then stopped by itself, before fitting or scoring anything, because the layout differs from section 4. Only the file structure, counts per class and about six sample rows per file were looked at.
+- **Layout:** 20 comma-separated columns with a header, not two. Only `label` and `qname` are read; the other columns (counts, lengths, entropies, answer fields) are never loaded into a feature.
+- **Trailing dot:** every name ends with the root dot. It is removed, because no training name has one.
+- **iodine names are damaged at the source:** 98.9% of the rows contain non-ASCII text, where the publisher replaced undecodable bytes by U+FFFD. The original bytes cannot be recovered. Names are scored as published, so the iodine result (a seen tool, not blind) says little about real iodine names. dnscapy, tuns, dns2tcp and regular names are plain ASCII.
+- The expectations of section 5 are unchanged. Only the blob id of `src/experiments/blind_bubnov.py` changes in section 7.

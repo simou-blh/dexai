@@ -44,18 +44,22 @@ def frozen_ids(text):
     return ids
 
 
-def read_classes(frames):
-    """(name, class) from raw string tables: one text column, one integer column, optional header."""
+def read_classes(blobs):
+    """(name, class) from the raw bytes of the files (protocol amendment B1).
+
+    Only the columns `label` and `qname` are kept. The trailing root dot is
+    removed, because no training name has one.
+    """
     out = []
-    for d in frames:
-        is_int = d.apply(lambda c: c.str.fullmatch(r"\d+"))
-        if not is_int.iloc[0].any():                       # header row
-            d, is_int = d.iloc[1:], is_int.iloc[1:]
-        ints = [c for c in d.columns if is_int[c].all()]
-        if d.shape[1] != 2 or len(ints) != 1 or not d[ints[0]].astype(int).isin(CLASSES).all():
+    for blob in blobs:
+        lines = blob.decode("utf-8").split("\n")
+        rows = [x.split(",") for x in lines[1:] if x]
+        header = lines[0].split(",")
+        if header[:2] != ["label", "qname"] or any(len(r) != len(header) for r in rows) \
+                or not all(r[0] in {str(c) for c in CLASSES} for r in rows):
             raise SystemExit("file layout differs from the protocol: stop, amend and commit before scoring")
-        text = next(c for c in d.columns if c != ints[0])
-        out.append(pd.DataFrame({"name": d[text].str.lower(), "cls": d[ints[0]].astype(int)}))
+        out.append(pd.DataFrame({"name": [r[1].lower().removesuffix(".") for r in rows],
+                                 "cls": [int(r[0]) for r in rows]}))
     return pd.concat(out, ignore_index=True)
 
 
@@ -124,7 +128,7 @@ def main(check_only):
             raise SystemExit("already scored; the blind test is run once")
         for f in FILES:
             verify(f, (DEST / f).read_bytes())
-        t = read_classes([pd.read_csv(DEST / f, header=None, dtype=str, keep_default_na=False) for f in FILES])
+        t = read_classes([(DEST / f).read_bytes() for f in FILES])
         known = known_names(proc)
         t, counts = clean(t, known)
         del known

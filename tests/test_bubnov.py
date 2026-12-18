@@ -12,17 +12,18 @@ def test_changed_file_stops_the_test():
         verify("dtqbc-m-val.csv", b"tampered")
 
 
-def test_layout_with_and_without_header():
-    a = pd.DataFrame([["0", "Google.com"], ["4", "x1.t.example.com"]])
-    b = pd.DataFrame([["domain", "label"], ["a.b.com", "2"]])
+def test_only_label_and_name_are_read():
+    a = b"label,qname,qdcount\n0,Google.com.,1\n4,x1.t.example.com.,1\n"
+    b = "label,qname,qdcount\n3,0a\ufffdb.c.com.,7\n".encode()
     t = read_classes([a, b])
-    assert t["name"].tolist() == ["google.com", "x1.t.example.com", "a.b.com"] and t["cls"].tolist() == [0, 4, 2]
+    assert t["name"].tolist() == ["google.com", "x1.t.example.com", "0a\ufffdb.c.com"]
+    assert t["cls"].tolist() == [0, 4, 3] and t.shape[1] == 2
 
 
-@pytest.mark.parametrize("rows", [[["0", "a.com", "x"]], [["9", "a.com"]], [["zero", "a.com"], ["one", "b.com"]]])
-def test_unexpected_layout_stops(rows):
+@pytest.mark.parametrize("blob", [b"qname,label\na.com,0\n", b"label,qname\n9,a.com.\n", b"label,qname\n0,a,b\n"])
+def test_unexpected_layout_stops(blob):
     with pytest.raises(SystemExit):
-        read_classes([pd.DataFrame(rows)])
+        read_classes([blob])
 
 
 def test_cleaning_counts_every_dropped_name():
