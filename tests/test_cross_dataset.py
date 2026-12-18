@@ -30,3 +30,27 @@ def test_label_from_name():
     assert label_from_name("Do53_Benign_001.pcap") == 0
     with pytest.raises(ValueError):
         label_from_name("capture.pcap")
+
+
+def test_load_ufu_lowmem_matches_load_ufu(tmp_path, monkeypatch):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from src.experiments import cross_dataset as cd
+
+    rng = np.random.default_rng(0)
+    pos = [f"dnscat.{rng.integers(0, 60):x}abc" for _ in range(300)]
+    neg = [f"host{rng.integers(0, 40)}.example.com" for _ in range(200)]
+    noise = ["ubuntu.com", "Ubuntu.com"] * 5
+    df = pd.DataFrame({"qname": pos + neg + noise,
+                       "n_queries": 1, "source_file": "f",
+                       "label": [1] * 300 + [0] * 200 + [1] * 10})
+    df = df.sample(frac=1, random_state=1).reset_index(drop=True)
+    path = tmp_path / "u.parquet"
+    pq.write_table(pa.Table.from_pandas(df, preserve_index=False), path, row_group_size=97)
+    monkeypatch.setattr(cd, "MAX_EXFIL", 25)
+    for seed in (42, 43):
+        a, na = cd.load_ufu(path, seed)
+        b, nb = cd.load_ufu_lowmem(path, seed)
+        assert na == nb
+        pd.testing.assert_frame_equal(a.astype({"qname": str}), b, check_dtype=False)

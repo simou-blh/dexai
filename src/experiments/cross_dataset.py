@@ -63,6 +63,40 @@ def load_ufu(path, seed):
     return pd.concat([neg, pos], ignore_index=True), int(noise.sum())
 
 
+def load_ufu_lowmem(path, seed):
+    """Same result as load_ufu, row for row, with far less memory.
+
+    Reads only qname and label with pyarrow, deduplicates in Arrow (first
+    occurrence kept, as drop_duplicates does), and draws the seeded attack sample
+    by position, so only the kept rows ever become pandas objects. load_ufu ran
+    out of memory (access violation in drop_duplicates) on the 4.5M-row table.
+    """
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+
+    t = pq.read_table(path, columns=["qname", "label"])
+    t = t.append_column("_i", pa.array(np.arange(t.num_rows, dtype=np.int64)))
+    first = t.group_by(["qname", "label"], use_threads=False).aggregate([("_i", "min")])
+    del t
+    first = first.sort_by("_i_min").drop_columns(["_i_min"])
+    label = first.column("label")
+    tunnel = pc.starts_with(pc.utf8_lower(first.column("qname")), PREFIX)
+    is_pos = pc.equal(label, 1)
+    noise = int(pc.sum(pc.and_(is_pos, pc.invert(tunnel))).as_py() or 0)
+    neg = first.filter(pc.equal(label, 0))
+    pos = first.filter(pc.and_(is_pos, tunnel))
+    del first, label, tunnel, is_pos
+    # DataFrame.sample depends only on the length, so sampling a frame of
+    # positions picks the same rows as sampling the full frame.
+    k = min(MAX_EXFIL, pos.num_rows)
+    idx = pd.DataFrame({"i": np.arange(pos.num_rows)}).sample(k, random_state=seed)["i"].to_numpy()
+    pos = pos.take(pa.array(idx))
+    out = pd.concat([neg.to_pandas(), pos.to_pandas()], ignore_index=True)
+    out["qname"] = out["qname"].astype(str)
+    return out, noise
+
+
 def visible_view(df, n=VISIBLE):
     """Cut names to n characters, then keep one row per visible name.
 

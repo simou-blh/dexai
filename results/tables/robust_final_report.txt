@@ -1,0 +1,65 @@
+Final test of the choices locked in robust_selection.json (created 2026-12-18T04:42:12+00:00).
+Seeds [42, 43, 44, 45, 46]; threshold 0.5; nothing tuned here. SYNTHETIC rows are generated names.
+Ablation rows (longest_label = art_longest_label) are never chosen models.
+
+=== cic_test ===
+                        model                                                                          config data  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  roc_auc_std
+               current|logreg                                          logreg(C=1.0, aug=False, bigram=False) real          1.0         0.0    0.0004   0.0001           1.0          0.0
+        current|random_forest                          random_forest(max_depth=None, aug=False, bigram=False) real          1.0         0.0    0.0004   0.0001           1.0          0.0
+              current|xgboost xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False) real          1.0         0.0    0.0002   0.0001           1.0          0.0
+              selected|logreg                                           logreg(C=0.1, aug=True, bigram=False) real          1.0         0.0    0.0007   0.0001           1.0          0.0
+       selected|random_forest                              random_forest(max_depth=10, aug=True, bigram=True) real          1.0         0.0    0.0004   0.0002           1.0          0.0
+             selected|xgboost   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) real          1.0         0.0    0.0002   0.0001           1.0          0.0
+        xgboost_monotone_best    xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True) real          1.0         0.0    0.0002   0.0001           1.0          0.0
+   xgboost_unconstrained_best   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) real          1.0         0.0    0.0002   0.0001           1.0          0.0
+ablation|logreg+longest_label                       logreg(C=0.1, aug=True, bigram=False, longest_label=True) real          1.0         0.0    0.0004   0.0001           1.0          0.0
+
+=== ufu_matched ===
+                        model                                                                          config data  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  roc_auc_std
+               current|logreg                                          logreg(C=1.0, aug=False, bigram=False) real       0.9995      0.0003    0.0166   0.0044        0.9996       0.0001
+        current|random_forest                          random_forest(max_depth=None, aug=False, bigram=False) real       0.7080      0.0309    0.0273   0.0014        0.9805       0.0011
+              current|xgboost xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False) real       0.7146      0.1001    0.0391   0.0103        0.9525       0.0161
+              selected|logreg                                           logreg(C=0.1, aug=True, bigram=False) real       1.0000      0.0000    0.0373   0.0028        0.9999       0.0000
+       selected|random_forest                              random_forest(max_depth=10, aug=True, bigram=True) real       1.0000      0.0000    0.0011   0.0001        1.0000       0.0000
+             selected|xgboost   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) real       0.9998      0.0003    0.0009   0.0002        1.0000       0.0000
+        xgboost_monotone_best    xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True) real       0.9998      0.0001    0.0009   0.0001        1.0000       0.0000
+   xgboost_unconstrained_best   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) real       0.9998      0.0003    0.0009   0.0002        1.0000       0.0000
+ablation|logreg+longest_label                       logreg(C=0.1, aug=True, bigram=False, longest_label=True) real       1.0000      0.0000    0.0009   0.0000        1.0000       0.0000
+
+=== ufu_no_prefix ===
+                        model                                                                          config data  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  roc_auc_std
+               current|logreg                                          logreg(C=1.0, aug=False, bigram=False) real       0.9818      0.0092    0.0166   0.0044        0.9977       0.0007
+        current|random_forest                          random_forest(max_depth=None, aug=False, bigram=False) real       0.0295      0.0134    0.0273   0.0014        0.9463       0.0079
+              current|xgboost xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False) real       0.1140      0.0517    0.0391   0.0103        0.8275       0.0624
+              selected|logreg                                           logreg(C=0.1, aug=True, bigram=False) real       0.9999      0.0000    0.0373   0.0028        0.9998       0.0000
+       selected|random_forest                              random_forest(max_depth=10, aug=True, bigram=True) real       1.0000      0.0000    0.0011   0.0001        1.0000       0.0000
+             selected|xgboost   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) real       1.0000      0.0000    0.0009   0.0002        1.0000       0.0000
+        xgboost_monotone_best    xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True) real       0.9999      0.0000    0.0009   0.0001        1.0000       0.0000
+   xgboost_unconstrained_best   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) real       1.0000      0.0000    0.0009   0.0002        1.0000       0.0000
+ablation|logreg+longest_label                       logreg(C=0.1, aug=True, bigram=False, longest_label=True) real       1.0000      0.0000    0.0009   0.0000        1.0000       0.0000
+
+=== synthetic_words_plain ===
+                        model                                                                          config      data  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  roc_auc_std
+               current|logreg                                          logreg(C=1.0, aug=False, bigram=False) SYNTHETIC       0.0279      0.0121       NaN      NaN           NaN          NaN
+        current|random_forest                          random_forest(max_depth=None, aug=False, bigram=False) SYNTHETIC       0.0000      0.0000       NaN      NaN           NaN          NaN
+              current|xgboost xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False) SYNTHETIC       0.0003      0.0002       NaN      NaN           NaN          NaN
+              selected|logreg                                           logreg(C=0.1, aug=True, bigram=False) SYNTHETIC       0.5806      0.0211       NaN      NaN           NaN          NaN
+       selected|random_forest                              random_forest(max_depth=10, aug=True, bigram=True) SYNTHETIC       0.0000      0.0000       NaN      NaN           NaN          NaN
+             selected|xgboost   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) SYNTHETIC       0.0003      0.0002       NaN      NaN           NaN          NaN
+        xgboost_monotone_best    xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True) SYNTHETIC       0.0003      0.0001       NaN      NaN           NaN          NaN
+   xgboost_unconstrained_best   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) SYNTHETIC       0.0003      0.0002       NaN      NaN           NaN          NaN
+ablation|logreg+longest_label                       logreg(C=0.1, aug=True, bigram=False, longest_label=True) SYNTHETIC       1.0000      0.0000       NaN      NaN           NaN          NaN
+
+=== synthetic_words_numbered ===
+                        model                                                                          config      data  recall_mean  recall_std  fpr_mean  fpr_std  roc_auc_mean  roc_auc_std
+               current|logreg                                          logreg(C=1.0, aug=False, bigram=False) SYNTHETIC       0.9991      0.0003       NaN      NaN           NaN          NaN
+        current|random_forest                          random_forest(max_depth=None, aug=False, bigram=False) SYNTHETIC       0.9446      0.0101       NaN      NaN           NaN          NaN
+              current|xgboost xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False) SYNTHETIC       0.9902      0.0036       NaN      NaN           NaN          NaN
+              selected|logreg                                           logreg(C=0.1, aug=True, bigram=False) SYNTHETIC       0.9999      0.0001       NaN      NaN           NaN          NaN
+       selected|random_forest                              random_forest(max_depth=10, aug=True, bigram=True) SYNTHETIC       0.0208      0.0340       NaN      NaN           NaN          NaN
+             selected|xgboost   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) SYNTHETIC       0.0392      0.0328       NaN      NaN           NaN          NaN
+        xgboost_monotone_best    xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True) SYNTHETIC       0.0364      0.0297       NaN      NaN           NaN          NaN
+   xgboost_unconstrained_best   xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True) SYNTHETIC       0.0392      0.0328       NaN      NaN           NaN          NaN
+ablation|logreg+longest_label                       logreg(C=0.1, aug=True, bigram=False, longest_label=True) SYNTHETIC       1.0000      0.0000       NaN      NaN           NaN          NaN
+
+Caveat: hex was chosen as a synthetic encoding while it was already known that hex names (dnscat2) break the tree models.

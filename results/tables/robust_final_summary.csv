@@ -1,0 +1,46 @@
+test,model,config,data,recall_mean,recall_std,fpr_mean,fpr_std,roc_auc_mean,roc_auc_std
+cic_test,current|logreg,"logreg(C=1.0, aug=False, bigram=False)",real,1.0,0.0,0.0004061009585871464,0.0001087110018720436,0.9999725392837879,1.2282149644222161e-05
+ufu_matched,current|logreg,"logreg(C=1.0, aug=False, bigram=False)",real,0.9995432,0.00028926665898437905,0.016639264766570752,0.004434403128777657,0.9996385039306697,5.1377752563365655e-05
+ufu_no_prefix,current|logreg,"logreg(C=1.0, aug=False, bigram=False)",real,0.9818156,0.009189360304177854,0.016639264766570752,0.004434403128777657,0.9977281428481041,0.0006681286632233555
+synthetic_words_plain,current|logreg,"logreg(C=1.0, aug=False, bigram=False)",SYNTHETIC,0.02788,0.012112524509779123,,,,
+synthetic_words_numbered,current|logreg,"logreg(C=1.0, aug=False, bigram=False)",SYNTHETIC,0.99914,0.0002987473849257505,,,,
+cic_test,current|random_forest,"random_forest(max_depth=None, aug=False, bigram=False)",real,0.9999920497684496,1.088630289401579e-05,0.00037776833356943857,0.00014166312508853948,0.9999904339684498,1.2985890709346591e-05
+ufu_matched,current|random_forest,"random_forest(max_depth=None, aug=False, bigram=False)",real,0.7080156,0.030940064686422318,0.027307779841707992,0.0014039927356056241,0.9804742125285075,0.0010680364842398872
+ufu_no_prefix,current|random_forest,"random_forest(max_depth=None, aug=False, bigram=False)",real,0.0295296,0.013395407526462193,0.027307779841707992,0.0014039927356056241,0.9462687207204639,0.007853912070204267
+synthetic_words_plain,current|random_forest,"random_forest(max_depth=None, aug=False, bigram=False)",SYNTHETIC,0.0,0.0,,,,
+synthetic_words_numbered,current|random_forest,"random_forest(max_depth=None, aug=False, bigram=False)",SYNTHETIC,0.9446199999999999,0.010062467391251526,,,,
+cic_test,current|xgboost,"xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False)",real,0.9999920497684496,1.77772581837488e-05,0.00018888416678471928,8.834247973683575e-05,0.9999879807042659,1.4236730056362554e-05
+ufu_matched,current|xgboost,"xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False)",real,0.7145512,0.1001123431111269,0.03912330288432936,0.010253392215194359,0.9525410230971104,0.016133864445397935
+ufu_no_prefix,current|xgboost,"xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False)",real,0.11401839999999999,0.051652570747253226,0.03912330288432936,0.010253392215194359,0.8274877571992079,0.062449390937806284
+synthetic_words_plain,current|xgboost,"xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False)",SYNTHETIC,0.00026,0.0001981161275615895,,,,
+synthetic_words_numbered,current|xgboost,"xgboost(max_depth=6, n_estimators=200, monotone=False, aug=False, bigram=False)",SYNTHETIC,0.99023,0.003586885835930636,,,,
+cic_test,selected|logreg,"logreg(C=0.1, aug=True, bigram=False)",real,1.0,0.0,0.0006516503754072815,0.00011757944560597564,0.9999618665193383,2.344687595999115e-05
+ufu_matched,selected|logreg,"logreg(C=0.1, aug=True, bigram=False)",real,0.999998,0.0,0.037264254732848,0.002773996271388351,0.9999426574567323,8.234968457951631e-07
+ufu_no_prefix,selected|logreg,"logreg(C=0.1, aug=True, bigram=False)",real,0.9999,1.5684387141384574e-05,0.037264254732848,0.002773996271388351,0.9998204690988726,2.4609526660317263e-06
+synthetic_words_plain,selected|logreg,"logreg(C=0.1, aug=True, bigram=False)",SYNTHETIC,0.58063,0.021056519180529365,,,,
+synthetic_words_numbered,selected|logreg,"logreg(C=0.1, aug=True, bigram=False)",SYNTHETIC,0.9998900000000001,6.519202405199589e-05,,,,
+cic_test,selected|random_forest,"random_forest(max_depth=10, aug=True, bigram=True)",real,0.9999960248842248,8.888629091914743e-06,0.0004061009585871464,0.00015154938410427552,0.9999969121851772,3.3870700747061555e-06
+ufu_matched,selected|random_forest,"random_forest(max_depth=10, aug=True, bigram=True)",real,0.9999663999999999,2.303909720452944e-05,0.0011181108459585108,8.028089125128176e-05,0.9999827692712164,2.977564373816377e-06
+ufu_no_prefix,selected|random_forest,"random_forest(max_depth=10, aug=True, bigram=True)",real,0.9999971999999999,4.381780460060491e-06,0.0011181108459585108,8.028089125128176e-05,0.9999803441873818,5.155908401156886e-06
+synthetic_words_plain,selected|random_forest,"random_forest(max_depth=10, aug=True, bigram=True)",SYNTHETIC,1e-05,2.2360679774997898e-05,,,,
+synthetic_words_numbered,selected|random_forest,"random_forest(max_depth=10, aug=True, bigram=True)",SYNTHETIC,0.0208,0.03395504380795289,,,,
+cic_test,selected|xgboost,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",real,1.0,0.0,0.00022666100014166312,7.75920891776691e-05,0.9999902844581456,7.002560797494895e-06
+ufu_matched,selected|xgboost,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",real,0.9997976,0.00025855908415680685,0.0008601143230565978,0.00016761008777341766,0.9999781848055912,3.1034145247643955e-06
+ufu_no_prefix,selected|xgboost,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",real,0.9999880000000001,1.618641405630799e-05,0.0008601143230565978,0.00016761008777341766,0.9999851872099074,1.6892352956539383e-06
+synthetic_words_plain,selected|xgboost,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",SYNTHETIC,0.00033,0.00016431676725154983,,,,
+synthetic_words_numbered,selected|xgboost,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",SYNTHETIC,0.039180000000000006,0.032849402582086636,,,,
+cic_test,xgboost_monotone_best,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",real,1.0,0.0,0.00018888416678471926,5.7833728639164616e-05,0.9999898947740377,1.393912015129829e-05
+ufu_matched,xgboost_monotone_best,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",real,0.9998228000000001,0.00010413068711961629,0.0009279186801003656,5.509133223481761e-05,0.9999694920966371,7.3885463812243325e-06
+ufu_no_prefix,xgboost_monotone_best,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",real,0.9999155999999999,2.7107194616937068e-05,0.0009279186801003656,5.509133223481761e-05,0.9999797922695478,2.8465531417137855e-06
+synthetic_words_plain,xgboost_monotone_best,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",SYNTHETIC,0.00027,0.0001396424004376894,,,,
+synthetic_words_numbered,xgboost_monotone_best,"xgboost(max_depth=6, n_estimators=300, monotone=True, aug=True, bigram=True)",SYNTHETIC,0.03636,0.02971810054495408,,,,
+cic_test,xgboost_unconstrained_best,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",real,1.0,0.0,0.00022666100014166312,7.75920891776691e-05,0.9999902844581456,7.002560797494895e-06
+ufu_matched,xgboost_unconstrained_best,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",real,0.9997976,0.00025855908415680685,0.0008601143230565978,0.00016761008777341766,0.9999781848055912,3.1034145247643955e-06
+ufu_no_prefix,xgboost_unconstrained_best,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",real,0.9999880000000001,1.618641405630799e-05,0.0008601143230565978,0.00016761008777341766,0.9999851872099074,1.6892352956539383e-06
+synthetic_words_plain,xgboost_unconstrained_best,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",SYNTHETIC,0.00033,0.00016431676725154983,,,,
+synthetic_words_numbered,xgboost_unconstrained_best,"xgboost(max_depth=3, n_estimators=100, monotone=False, aug=True, bigram=True)",SYNTHETIC,0.039180000000000006,0.032849402582086636,,,,
+cic_test,ablation|logreg+longest_label,"logreg(C=0.1, aug=True, bigram=False, longest_label=True)",real,0.9999920497684496,1.0886302894003121e-05,0.0003872125419086745,0.00012222863583647152,0.9999513923511246,2.8713480291202694e-05
+ufu_matched,ablation|logreg+longest_label,"logreg(C=0.1, aug=True, bigram=False, longest_label=True)",real,1.0,0.0,0.0009286741604016888,3.435281369731513e-05,0.9999739641619032,4.851568095419988e-07
+ufu_no_prefix,ablation|logreg+longest_label,"logreg(C=0.1, aug=True, bigram=False, longest_label=True)",real,0.9999976,8.944271910256357e-07,0.0009286741604016888,3.435281369731513e-05,0.9999621237340748,3.424000151036795e-07
+synthetic_words_plain,ablation|logreg+longest_label,"logreg(C=0.1, aug=True, bigram=False, longest_label=True)",SYNTHETIC,0.99997,4.472135955000561e-05,,,,
+synthetic_words_numbered,ablation|logreg+longest_label,"logreg(C=0.1, aug=True, bigram=False, longest_label=True)",SYNTHETIC,1.0,0.0,,,,

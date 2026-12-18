@@ -18,6 +18,7 @@ to the selected Logistic Regression; the ablation is never a chosen model.
 
 Run from the project root:  python -m src.experiments.robust_final
 """
+import gc
 import json
 import warnings
 
@@ -26,7 +27,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from src.data.inspect_quality import OUT_DIR, ROOT, load_config
-from src.experiments.cross_dataset import PREFIX, VISIBLE, load_ufu, visible_view
+from src.experiments.cross_dataset import PREFIX, VISIBLE, load_ufu_lowmem, visible_view
 from src.experiments.encoding_robustness import generate
 from src.experiments.robust_validation import SELECTION_FILE
 from src.experiments.seed_stability import N_SEEDS, split
@@ -48,9 +49,13 @@ def models_to_run(sel):
 
 
 def ufu_name_views(cfg, cic_names):
-    """UFU names per view (41 characters, CIC names removed), as in cross_dataset_seeds."""
+    """UFU names per view (41 characters, CIC names removed), as in cross_dataset_seeds.
+
+    load_ufu_lowmem gives the same rows as load_ufu with much less memory.
+    """
     proc = ROOT / cfg["paths"]["processed_dir"]
-    raw, _ = load_ufu(proc / "ufu_queries.parquet", cfg["random_seed"])
+    raw, _ = load_ufu_lowmem(proc / "ufu_queries.parquet", cfg["random_seed"])
+    raw["label"] = raw["label"].astype(np.int8)
     bare = raw.copy()
     t = bare["label"] == 1
     bare.loc[t, "qname"] = bare.loc[t, "qname"].str.slice(len(PREFIX))
@@ -59,7 +64,10 @@ def ufu_name_views(cfg, cic_names):
     for view, d in (("ufu_matched", raw), ("ufu_no_prefix", bare)):
         u = visible_view(d, VISIBLE)[0]
         u = u[~u["qname"].str.lower().isin(known)]
-        views[view] = (u["qname"].tolist(), u["label"].to_numpy())
+        views[view] = (u["qname"].tolist(), u["label"].to_numpy().astype(int))
+        del u
+    del raw, bare, known, d
+    gc.collect()
     return views
 
 
@@ -80,6 +88,7 @@ def main():
     seeds = sel["seeds"]
     cic = pd.read_parquet(proc / "dns_features.parquet", columns=["qname", "label"])
     names, y = cic["qname"].tolist(), cic["label"].to_numpy()
+    del cic
     base_cic = name_table(names)[CI_COLUMNS].reset_index(drop=True)
     views = ufu_name_views(cfg, names)
     base_views = {v: name_table(n)[CI_COLUMNS].reset_index(drop=True) for v, (n, _) in views.items()}
@@ -111,6 +120,10 @@ def main():
                 rows.append({"seed": seed, "model": key, "config": name(c), "test": test,
                              "data": "SYNTHETIC" if test.startswith("synthetic") else "real",
                              **metrics(yt, p)})
+            del m, Xtr, ytr
+            gc.collect()
+        del tests, X, X_syn, lm
+        gc.collect()
 
     res = pd.DataFrame(rows)
     res.to_csv(OUT_DIR / "robust_final_runs.csv", index=False)
