@@ -17,18 +17,22 @@ def test_names_are_read_once_across_block_borders():
         assert r.names == ["a.example.com", "B.org"]
 
 
-def test_stream_resumes_at_the_missing_byte(monkeypatch):
+def test_parts_resume_at_the_missing_byte(monkeypatch, tmp_path):
     raw, calls = bytes(range(256)) * 10, []
     monkeypatch.setattr(sd.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sd, "PART", 1500)
 
     class Reply(io.BytesIO):
         status = 206
 
     def opener(req, timeout):
-        start = int(req.get_header("Range")[6:-1])
-        calls.append(start)
-        return Reply(raw[start:start + 1000])                 # the connection drops early each time
-    assert b"".join(sd.blocks("http://x", len(raw), opener)) == raw and calls == [0, 1000, 2000]
+        a, b = map(int, req.get_header("Range")[6:].split("-"))
+        calls.append(a)
+        return Reply(raw[a:min(a + 1000, b + 1)])             # the connection drops early each time
+    for i in (0, 1):
+        assert sd.fetch_part("http://x", len(raw), i, tmp_path, float("inf"), opener)
+    assert b"".join(sd.read_parts(tmp_path, 2)) == raw and calls == [0, 1000, 1500, 2500]
+    assert sd.fetch_part("http://x", len(raw), 0, tmp_path, 0, opener) and len(calls) == 4   # kept, not fetched again
 
 
 def test_fast_character_model_equals_the_existing_one():

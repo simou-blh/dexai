@@ -1,17 +1,22 @@
 """Names of the benign DomainRadar files (docs/dataset_domainradar.md), read as a stream.
 
-Keeps only the top-level domain_name of each record. The raw bytes are hashed and
-dropped, never stored. A lost connection is resumed at the same byte. Stops if the
-size, the MD5 or the number of names differs from the published values.
-Output: data/processed/v3/domainradar_<source>.parquet (git-ignored).
+Keeps only the top-level domain_name of each record. The file is fetched in parts
+(data/raw/domainradar/<source>/, git-ignored) over four connections, so a stopped run
+continues where it ended. The parts are then read in order, hashed, and deleted after
+the names are saved. Stops if the size, the MD5 or the number of names differs from
+the expected values. Output: data/processed/v3/domainradar_<source>.parquet.
 
-    python -I scripts/run_isolated.py src.data.stream_domainradar cesnet|umbrella
+    python -I scripts/run_isolated.py src.data.stream_domainradar cesnet|umbrella [seconds]
+
+Exit code 3: the time limit was reached before all parts were there; run it again.
 """
 import hashlib
 import re
+import shutil
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
@@ -19,10 +24,13 @@ from src.data.download_korving import UA
 from src.data.inspect_quality import ROOT, load_config
 
 URL = "https://zenodo.org/api/records/13330074/files/benign_{}.json/content"
-FILES = {"cesnet": (6437047412, "cea8cbe33ec308f76c5ecf3ef6a6219e", 461338),
+# number of records: the description says 461,338 for cesnet; the file (MD5 ok) holds 461,388
+FILES = {"cesnet": (6437047412, "cea8cbe33ec308f76c5ecf3ef6a6219e", 461388),
          "umbrella": (6075400719, "41e340c0714d7455494c0f893193cb5e", 368956)}
 NAME = re.compile(rb'\n\t"domain_name": "([^"\n]*)"')
 TAIL = 4096
+PART = 32 << 20
+CONNECTIONS = 4
 
 
 class NameReader:
@@ -39,47 +47,67 @@ class NameReader:
         self.rest = data[max(end, len(data) - TAIL):]
 
 
-def blocks(url, size, opener=urllib.request.urlopen, retries=20):
-    """Yield the file in order; after an error, continue at the first missing byte."""
-    pos = failures = 0
-    while pos < size:
+def fetch_part(url, size, i, folder, deadline, opener=urllib.request.urlopen, retries=8):
+    """Save part i. Returns True if it is complete. A part is renamed only when it has its full length."""
+    start, end = i * PART, min((i + 1) * PART, size) - 1
+    done, tmp = folder / f"{i:05d}", folder / f"{i:05d}.tmp"
+    if done.exists():
+        return True
+    for attempt in range(retries):
+        have = tmp.stat().st_size if tmp.exists() else 0
         try:
-            req = urllib.request.Request(url, headers={**UA, "Range": f"bytes={pos}-"})
-            with opener(req, timeout=120) as r:
-                if r.status != 206 and pos:
-                    raise SystemExit("the server ignored the resume position; stop")
-                while block := r.read(1 << 20):
-                    pos += len(block)
-                    failures = 0
-                    yield block
+            if have < end - start + 1:
+                req = urllib.request.Request(url, headers={**UA, "Range": f"bytes={start + have}-{end}"})
+                with opener(req, timeout=60) as r, open(tmp, "ab") as f:
+                    if r.status != 206:
+                        raise SystemExit("the server ignored the requested range; stop")
+                    while block := r.read(1 << 18):
+                        f.write(block)
+                        if time.monotonic() > deadline:
+                            return False
+            if tmp.stat().st_size == end - start + 1:
+                tmp.rename(done)
+                return True
         except OSError as e:
-            print(f"retry at {pos:,}: {e}", flush=True)
-        if pos < size:
-            failures += 1
-            if failures > retries:
-                raise SystemExit("too many failures without progress; stop")
-            time.sleep(min(5 * failures, 60))
+            print(f"part {i}: {e}", flush=True)
+        if time.monotonic() > deadline:
+            return False
+        time.sleep(2 * (attempt + 1))
+    return False
 
 
-def main(source):
+def read_parts(folder, n):
+    for i in range(n):
+        yield (folder / f"{i:05d}").read_bytes()
+
+
+def main(source, seconds=1e9):
     size, md5, count = FILES[source]
-    out = ROOT / load_config()["paths"]["processed_dir"] / "v3" / f"domainradar_{source}.parquet"
+    paths = load_config()["paths"]
+    out = ROOT / paths["processed_dir"] / "v3" / f"domainradar_{source}.parquet"
+    raw = ROOT / "data" / "raw" / "domainradar" / source
     out.parent.mkdir(parents=True, exist_ok=True)
+    raw.mkdir(parents=True, exist_ok=True)
+    n, deadline = -(-size // PART), time.monotonic() + seconds
+    with ThreadPoolExecutor(CONNECTIONS) as ex:
+        ok = sum(ex.map(lambda i: fetch_part(URL.format(source), size, i, raw, deadline), range(n)))
+    print(f"{source}: {ok} of {n} parts", flush=True)
+    if ok < n:
+        raise SystemExit(3)
     h, reader, seen = hashlib.md5(), NameReader(), 0
-    for b in blocks(URL.format(source), size):
+    for b in read_parts(raw, n):
         h.update(b)
         reader.feed(b)
-        if (seen + len(b)) // 2**29 > seen // 2**29:
-            print(f"{source}: {(seen + len(b)) / 1e9:.1f} GB, {len(reader.names):,} names", flush=True)
         seen += len(b)
     if seen != size or h.hexdigest() != md5:
         raise SystemExit(f"{source}: size or MD5 differs from the published value; nothing saved")
     if len(reader.names) != count:
-        raise SystemExit(f"{source}: {len(reader.names):,} names, published {count:,}; nothing saved")
+        raise SystemExit(f"{source}: {len(reader.names):,} names, expected {count:,}; nothing saved")
     names = pd.Series(reader.names).str.lower().str.rstrip(".").drop_duplicates()
     names.to_frame("name").to_parquet(out, index=False)
     print(f"{source}: MD5 ok, {count:,} records, {len(names):,} distinct names saved", flush=True)
+    shutil.rmtree(raw)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], *map(float, sys.argv[2:3]))
