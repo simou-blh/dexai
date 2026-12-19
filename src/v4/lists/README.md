@@ -1,0 +1,2 @@
+- `public_suffix_list.dat`: Public Suffix List, https://publicsuffix.org, version 2026-12-17_07-21-38_UTC, Mozilla Public License 2.0. Unchanged.
+- `eff_large_wordlist.txt`: EFF large word list for passphrases, Electronic Frontier Foundation, https://www.eff.org/dice, CC BY 4.0. Unchanged.
