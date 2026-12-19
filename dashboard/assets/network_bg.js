@@ -275,6 +275,7 @@ function create() {
   }
 
   function tick(now) {
+    if (reduced.matches) return run()                          // the change event can be missed
     frame = requestAnimationFrame(tick)
     if (now - last < FRAME_MS - 2) return
     const dt = Math.min(0.1, (now - last) / 1000)

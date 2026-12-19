@@ -78,3 +78,36 @@ def test_the_state_follows_the_chosen_live_log(shown, monkeypatch, tmp_path):
 def test_the_layer_cannot_take_clicks_or_run_text_from_outside():
     assert JS.count("pointer-events:none") >= 2 and "prefers-reduced-motion" in JS and "document.hidden" in JS
     assert not [x for x in ("innerHTML", "eval(", "fetch(", "XMLHttpRequest", "import(", "WebSocket") if x in JS]
+
+
+def stale(monkeypatch):
+    """A server that was started before latest() existed keeps the old module in memory."""
+    monkeypatch.delattr(monitor, "latest")
+
+
+def broken(monkeypatch):
+    def fail():
+        raise ValueError("half a file")
+    monkeypatch.setattr(monitor, "latest", fail)
+
+
+def empty(monkeypatch):
+    monkeypatch.setattr(monitor, "latest", lambda: (None, "live log"))
+
+
+@pytest.mark.parametrize("lookup", [stale, broken, empty])
+@pytest.mark.parametrize("name", ["Off", *background.DEMO])
+def test_the_sidebar_never_shows_an_error_when_the_lookup_fails(shown, monkeypatch, lookup, name):
+    lookup(monkeypatch)
+    at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=120).run()
+    at.sidebar.segmented_control[0].set_value(name).run()
+    assert not at.exception and at.sidebar.radio[0].options
+    assert shown[-1]["state"] == background.DEMO.get(name, "NONE")
+    assert ("NO DECISIONS YET" in shown[-1]["title"]) == (name == "Off")
+
+
+@pytest.mark.parametrize("name", ["Off", *background.DEMO])
+def test_the_real_component_is_mounted_without_an_error(name):
+    at = app()
+    at.sidebar.segmented_control[0].set_value(name).run()
+    assert not at.exception

@@ -140,3 +140,4 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 
 ## Animated dashboard background (2026-12-19)
 - DNS scene with three states behind every page, and a labelled DEMO switch. No model, protocol or capture file changed.
+- Fix: an error while reading the background state never reaches the page; regression test added.

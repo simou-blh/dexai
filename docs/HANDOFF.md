@@ -265,3 +265,4 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - REVIEW never shows data on the link to the attacker. No state shows a block. Coded names in the scene are made up (`.test`).
 - The requested reference file `dashboard/assets/network_bg_reference.html` was not found, so the scene was made from the written description.
 - Checked in headless Edge: seven pages in three states, gradual change, 30 frames a second, no frame in a hidden tab, one still picture with reduced motion. After a change to the script, restart the dashboard.
+- Bug fixed the same day: a dashboard started before this change kept the old `dashboard.monitor` in memory and showed `AttributeError: ... has no attribute 'latest'`. The lookup now falls back to NO DECISIONS YET and writes the reason to the console. After a code change, restart the dashboard.

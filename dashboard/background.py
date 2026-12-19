@@ -4,6 +4,7 @@ The scene follows the decisions of the traffic chosen on Live Monitor or Alerts 
 any MALICIOUS gives UNDER ATTACK, otherwise any REVIEW gives REVIEW NEEDED, otherwise SAFE.
 Without a single decision the badge says so: no data is not the same as safe.
 """
+import logging
 from pathlib import Path
 
 import streamlit as st
@@ -28,6 +29,17 @@ def state_of(counts):
     return "SAFE" if sum(counts.values()) else "NONE"
 
 
+def current():
+    """(counts, name) of the traffic shown. The scene is decoration: if the lookup fails, it shows NO DECISIONS YET and the reason goes to the console only."""
+    try:
+        counts, where = monitor.latest()
+        state_of(counts)
+        return counts, where
+    except Exception:
+        logging.getLogger(__name__).warning("The background state could not be read. If the code has changed, restart the dashboard.", exc_info=True)
+        return None, "state not available"
+
+
 def message(demo, counts, where):
     """What the scene and its badge show. A DEMO view always says that it is one."""
     if demo in DEMO:
@@ -49,6 +61,6 @@ def mount(slot):
     """Called after the page, so that a new choice of traffic is seen in the same run. A live log is read again every 20 seconds."""
     @st.fragment(run_every="20s" if st.session_state.get("source") == monitor.LIVE else None)
     def scene():
-        _scene(data={**message(st.session_state.get("demo_state"), *monitor.latest()), "colours": COLOURS}, key="network-background", height=1)
+        _scene(data={**message(st.session_state.get("demo_state"), *current()), "colours": COLOURS}, key="network-background", height=1)
     with slot:
         scene()
