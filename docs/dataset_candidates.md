@@ -111,4 +111,4 @@ Nothing was downloaded or saved. GitHub metadata came from the public API; Mende
 | Cisco Umbrella list, direct | none stated on its page | not used |
 | CrUX | CC BY 4.0 | reserve; websites only |
 | n0kovo_subdomains | GPL-3.0 | not used; a guessing wordlist |
-| **DNSTunnel2026** (doi:10.5281/zenodo.23326431) | CC BY 4.0 | **reserved as the final blind test ([protocol](blind_test_protocol_dnstunnel2026.md)). Downloaded 2026-12-19 and not usable: the published names are masked, so nothing was scored.** DNS logs of 25 enterprises with timestamps and a company identifier; synthetic tunnels |
+| **DNSTunnel2026** (doi:10.5281/zenodo.23326431) | CC BY 4.0 | **reserved as the final blind test ([protocol](blind_test_protocol_dnstunnel2026.md)). Downloaded 2026-12-19 and not usable: the published names are masked, so nothing was scored. Raw file deleted the same day.** DNS logs of 25 enterprises with timestamps and a company identifier; synthetic tunnels |

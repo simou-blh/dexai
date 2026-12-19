@@ -73,3 +73,4 @@ Size and MD5 match. The reader then stopped by the rule of section 4: the column
 - **Consequence:** the name layer reads the characters of a name and has no input here. AND, OR and name only cannot be scored, so the target of section 4 can be neither met nor missed. The expectations of section 5 stay untested.
 - The volume layer and the count rule need only the number of distinct names, queries and times, which the ids do give. Scoring them would be a different, smaller test. It needs an amendment and the user's decision, and has not been done.
 - The other two files of the record were not downloaded or opened.
+- **Closed by the user on 2026-12-19:** no amendment and no smaller test. The raw file was deleted from `data/raw/` the same day; it can be fetched again from Zenodo and checked with the MD5 of section 1.
