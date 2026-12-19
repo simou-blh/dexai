@@ -235,3 +235,10 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - GraphTunnel is now seen. Still unseen: Domainator (attacks only). A fair next test needs benign traffic of real users.
 - The false-positive unit of v5 is one source, domain and hour; that of v3 is a 60-second window.
 - Pipeline: `build_v5_tables` (2 min) -> `v5_select [seconds]` (8 min, resumable) -> commit -> `v5_outer` (1 min) -> commit -> `v5_summary` -> `src.v5.final` -> `download_graphtunnel` -> `build_graphtunnel_events` -> `blind_graphtunnel v5`, then `v3` -> commit -> `blind_graphtunnel_summary`. Scoring scripts refuse to run twice.
+
+## 28. Final false-positive test on the owner's own traffic (prepared 2026-12-19)
+- **v3 and v5 are frozen by the user: no changes after GraphTunnel, and none after this test.**
+- Protocol `docs/blind_test_protocol_own.md`, committed before any capture. Targets: v3 under 2% of windows, v5 under 1% of units. Every alert is a false positive and is never relabelled.
+- The owner records with `scripts/own_capture.ps1` (administrator window; `start`, `stop`, `status`, `test`). Log: `data/raw/own_capture/queries.csv`, time and name only, git-ignored, never redistributed. **Do not open it, print names from it, or publish a domain.**
+- When `status` says there is enough: `python -I scripts/run_isolated.py src.experiments.blind_own` (once), commit `blind_own_{v3,v5,counts}.csv`, then `python -m src.experiments.blind_own_summary`, then report section 5.22.
+- The pktmon part needs administrator rights and was not run by the agent. The script checks itself with one test query before it logs anything.

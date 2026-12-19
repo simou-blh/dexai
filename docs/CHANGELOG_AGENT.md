@@ -127,3 +127,6 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - v5: outer test 7 of 8 tools and 5 of 6 word-tunnel cells; blind target missed (1.11% false positives). v3: blind target met.
 - No heavy step failed. Errors found by the tests before any score: test fixtures, and a v3 scorer that stopped when a group had no window.
 - Docs: report 5.20 and 5.21, FINDINGS 16 and 17, README 15 and 16, HANDOFF 27, `dataset_graphtunnel.md`, dashboard page "Final results", `final_blind_tests.csv`.
+
+## Own-traffic false-positive test, prepared (2026-12-19)
+- Protocol and expectations, capture script, reader (time and name only), scorer that runs once on the first 48 recorded hours, verdict script, tests on made-up packets. No capture exists yet; v3 and v5 unchanged.
