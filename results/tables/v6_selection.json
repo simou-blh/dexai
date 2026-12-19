@@ -1,0 +1,144 @@
+{
+  "margin": 0.005,
+  "final": {
+    "rule": 51,
+    "label": "rare_5, m=1, 4 of 6 h",
+    "worst_fpr": 0.00492,
+    "adversarial_worst_net": 0.54667,
+    "tools_worst_net": 0.96495,
+    "passed": true
+  },
+  "outer": {
+    "CIC": {
+      "rule": 51,
+      "label": "rare_5, m=1, 4 of 6 h",
+      "worst_fpr": 0.00492,
+      "adversarial_worst_net": 0.54667,
+      "tools_worst_net": 0.96495,
+      "passed": true
+    },
+    "UFU": {
+      "rule": 117,
+      "label": "rare_3 or info, m=1, 6 of 12 h",
+      "worst_fpr": 0.00379,
+      "adversarial_worst_net": 0.85333,
+      "tools_worst_net": 0.96032,
+      "passed": true
+    },
+    "Tu": {
+      "rule": 53,
+      "label": "rare_5, m=1, 6 of 12 h",
+      "worst_fpr": 0.00211,
+      "adversarial_worst_net": 0.69667,
+      "tools_worst_net": 0.96032,
+      "passed": true
+    },
+    "GraphTunnel": {
+      "rule": 50,
+      "label": "rare_5, m=1, 3 of 6 h",
+      "worst_fpr": 0.00327,
+      "adversarial_worst_net": 0.55333,
+      "tools_worst_net": 0.98032,
+      "passed": true
+    }
+  },
+  "dropped": {
+    "final": [
+      "info"
+    ],
+    "CIC": [
+      "info"
+    ],
+    "UFU": [],
+    "Tu": [
+      "info"
+    ],
+    "GraphTunnel": [
+      "info"
+    ]
+  },
+  "rho": {
+    "CIC": {
+      "rare_1": 0.077,
+      "rare_2": 0.077,
+      "rare_3": 0.077,
+      "rare_5": 0.077,
+      "info": 0.072,
+      "n_24": 0.077
+    },
+    "GraphTunnel": {
+      "rare_1": 0.436,
+      "rare_2": 0.441,
+      "rare_3": 0.44,
+      "rare_5": 0.439,
+      "info": 0.427,
+      "n_24": 0.436
+    },
+    "Tu ALEXA": {
+      "rare_1": 0.079,
+      "rare_2": 0.074,
+      "rare_3": 0.074,
+      "rare_5": 0.074,
+      "info": 0.074,
+      "n_24": 0.079
+    },
+    "Tu daily": {
+      "rare_1": 0.039,
+      "rare_2": 0.046,
+      "rare_3": 0.043,
+      "rare_5": 0.042,
+      "info": 0.026,
+      "n_24": 0.039
+    },
+    "UFU": {
+      "rare_1": 0.508,
+      "rare_2": 0.509,
+      "rare_3": 0.509,
+      "rare_5": 0.513,
+      "info": 0.705,
+      "n_24": 0.508
+    }
+  },
+  "limits": {
+    "CIC": {
+      "rare_1": 37.64,
+      "rare_2": 38.64,
+      "rare_3": 38.64,
+      "rare_5": 38.64,
+      "info": 1075.264,
+      "n_24": 37.64
+    },
+    "GraphTunnel": {
+      "rare_1": 21.79,
+      "rare_2": 29.79,
+      "rare_3": 31.0,
+      "rare_5": 32.58,
+      "info": 1353.701,
+      "n_24": 21.79
+    },
+    "Tu ALEXA": {
+      "rare_1": 59.29,
+      "rare_2": 59.29,
+      "rare_3": 59.29,
+      "rare_5": 59.29,
+      "info": 1532.624,
+      "n_24": 59.29
+    },
+    "Tu daily": {
+      "rare_1": 21.135,
+      "rare_2": 26.0,
+      "rare_3": 33.0,
+      "rare_5": 40.135,
+      "info": 6645.152,
+      "n_24": 21.135
+    },
+    "UFU": {
+      "rare_1": 20.0,
+      "rare_2": 20.0,
+      "rare_3": 20.0,
+      "rare_5": 20.0,
+      "info": 516.993,
+      "n_24": 20.0
+    }
+  }
+}
