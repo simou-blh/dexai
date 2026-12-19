@@ -3,72 +3,67 @@ import html
 
 import streamlit as st
 
-SURFACE, INK, MUTED, GRID = "#131a2c", "#eef2fb", "#a3aec6", "rgba(163,174,198,0.16)"
-BLUE, ORANGE, AQUA = "#338ced", "#e76624", "#00a888"         # series colours, checked for colour-blind readers on SURFACE
+BASE, SURFACE, INK, MUTED, GRID = "#07090e", "#0d1117", "#e9edf3", "#9aa4b5", "rgba(154,164,181,0.13)"
+CYAN, ORANGE, VIOLET = "#1a9fba", "#e76624", "#7f6ae0"       # series colours, checked for colour-blind readers on SURFACE
 STATUS = {"MALICIOUS": "#dc3c3d", "REVIEW": "#fbb315", "BENIGN": "#0aac23"}
 MARK = {"MALICIOUS": "▲", "REVIEW": "◆", "BENIGN": "●"}       # a decision is never shown by colour alone
 
 CSS = """
 <style>
-[data-testid="stAppViewContainer"], #dexai-net-bg {
-  background:
-    radial-gradient(900px 600px at 12% -8%, rgba(51,140,237,.30), transparent 62%),
-    radial-gradient(800px 620px at 96% 6%, rgba(152,135,239,.24), transparent 60%),
-    radial-gradient(900px 700px at 60% 108%, rgba(0,168,136,.18), transparent 60%),
-    #0b1020;
-  background-attachment: fixed;
-}
-/* With the animated scene mounted, the app is transparent and the scene carries the same gradients. */
+/* Neutral and nearly black. Colour comes from the scene, from the state (--dx-accent) and from the data only. */
+:root { --dx-accent: #1a9fba; --dx-line: rgba(255,255,255,.085); --dx-card: rgba(11,14,20,.80); --dx-radius: 14px; --dx-gap: 14px; }
+html[data-dx-state="ATTACK"] { --dx-accent: #dc3c3d; }
+html[data-dx-state="REVIEW"] { --dx-accent: #fbb315; }
+[data-testid="stAppViewContainer"], #dexai-net-bg { background: linear-gradient(180deg, #0a0d14, #05070b); }
+/* With the animated scene mounted, the app is transparent and the scene carries the same background. */
 html.dx-net .stApp, html.dx-net [data-testid="stAppViewContainer"], html.dx-net [data-testid="stMain"] { background: transparent; }
-#dexai-net-badge { position: fixed; top: 9px; transform: translateX(-50%); z-index: 999980; pointer-events: none; display: flex; gap: .55rem; align-items: baseline;
-  max-width: 56vw; padding: .2rem .85rem; border-radius: 999px; font: 400 .78rem/1.5 system-ui, "Segoe UI", sans-serif; white-space: nowrap; color: #eef2fb;
-  background: #131a2c; border: 1px solid var(--dx, #a3aec6); transition: border-color .9s, box-shadow .9s; }
-#dexai-net-badge strong { font-weight: 700; letter-spacing: .02em; }
-#dexai-net-badge span { color: #a3aec6; overflow: hidden; text-overflow: ellipsis; }
-#dexai-net-badge[data-state="SAFE"] { --dx: #0aac23; }
-#dexai-net-badge[data-state="REVIEW"] { --dx: #fbb315; background: #2b2619; }
-#dexai-net-badge[data-state="ATTACK"] { --dx: #dc3c3d; background: #3a1a26; animation: dx-pulse 1.8s ease-in-out infinite; }
-@keyframes dx-pulse { 50% { box-shadow: 0 0 0 5px rgba(220,60,61,.28), 0 0 22px rgba(220,60,61,.55); } }
-@media (prefers-reduced-motion: reduce) { #dexai-net-badge { animation: none !important; transition: none; } }
-@media (max-width: 900px) { #dexai-net-badge span { display: none; } }
 [data-testid="stHeader"] { background: transparent; }
-[data-testid="stSidebar"] {
-  background: rgba(16,23,42,.72);
-  backdrop-filter: blur(12px) saturate(140%);
-  border-right: 1px solid rgba(255,255,255,.08);
-}
-.block-container { padding-top: 2.6rem; max-width: 1360px; }
+[data-testid="stSidebar"] { background: rgba(7,9,14,.90); border-right: 1px solid var(--dx-line); }
+.block-container { padding-top: 3.4rem; max-width: 1360px; }
 h1, h2, h3 { letter-spacing: -.01em; }
-[class*="st-key-glass"], .dx-card {
-  background: linear-gradient(140deg, rgba(255,255,255,.085), rgba(255,255,255,.03)), rgba(14,20,38,.62);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 18px;
-  backdrop-filter: blur(2.5px) saturate(140%);
-  box-shadow: 0 10px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
-}
-[class*="st-key-glass"] { padding: 1.1rem 1.25rem 1.2rem; }
-.dx-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 14px; margin: .2rem 0 1rem; }
-.dx-card { padding: 1rem 1.15rem; }
-.dx-label { color: #a3aec6; font-size: .82rem; }
-.dx-value { color: #eef2fb; font-size: 1.6rem; font-weight: 650; line-height: 1.25; }
-.dx-note { color: #a3aec6; font-size: .8rem; line-height: 1.4; }
-.dx-hero h1 { margin: 0; padding: 0; font-size: 2.1rem; }
-.dx-hero p { color: #a3aec6; margin: .2rem 0 1rem; max-width: 75ch; }
-.dx-badge { display: inline-block; padding: .12rem .6rem; border-radius: 999px; font-size: .78rem; color: #eef2fb;
-  border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); margin-right: .35rem; }
+
+[class*="st-key-glass"], .dx-card, [data-testid="stExpander"] details {
+  background: var(--dx-card); border: 1px solid var(--dx-line); border-radius: var(--dx-radius); backdrop-filter: blur(6px); }
+[class*="st-key-glass"], .dx-card { box-shadow: 0 8px 26px rgba(0,0,0,.34); }
+[class*="st-key-glass"] { padding: 1.1rem 1.2rem 1.2rem; }
+.dx-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--dx-gap); margin: 0 0 1rem; }   /* Streamlit pulls the next element up by 1rem */
+.dx-card { padding: 1rem 1.2rem; }
+.dx-label { color: #9aa4b5; font-size: .82rem; }
+.dx-value { color: #e9edf3; font-size: 1.55rem; font-weight: 650; line-height: 1.3; }
+.dx-note { color: #9aa4b5; font-size: .8rem; line-height: 1.4; }
+.dx-hero h1 { margin: 0; padding: 0; font-size: 2rem; }
+.dx-hero p { color: #9aa4b5; margin: .2rem 0 1.1rem; max-width: 75ch; }
+.dx-badge { display: inline-block; padding: .12rem .6rem; border-radius: 999px; font-size: .78rem; color: #e9edf3;
+  border: 1px solid var(--dx-line); background: rgba(11,14,20,.80); margin-right: .35rem; }
+[data-testid="stAlertContainer"] { background: var(--dx-card); border: 1px solid var(--dx-line); border-radius: var(--dx-radius); }
+[data-testid="stImage"] img { border-radius: 10px; filter: brightness(.86); }
+[data-testid="stBaseButton-primary"] { color: #05070b; }
+
+/* The state: a part of the page, above the title. */
+.st-key-state-bar { min-height: 2rem; gap: 0; }
+.dx-state { display: inline-flex; flex-wrap: wrap; gap: 0 .6rem; align-items: baseline; padding: .22rem .85rem; border-radius: 999px; font-size: .8rem;
+  color: #e9edf3; background: rgba(11,14,20,.88); border: 1px solid var(--dx-mark, #9aa4b5); }
+.dx-state strong { letter-spacing: .02em; }
+.dx-state span { color: #9aa4b5; }
+.dx-state[data-state="SAFE"] { --dx-mark: #0aac23; }
+.dx-state[data-state="REVIEW"] { --dx-mark: #fbb315; }
+.dx-state[data-state="ATTACK"] { --dx-mark: #dc3c3d; animation: dx-pulse 1.8s ease-in-out infinite; }
+@keyframes dx-pulse { 50% { box-shadow: 0 0 0 4px rgba(220,60,61,.24), 0 0 18px rgba(220,60,61,.45); } }
+@media (prefers-reduced-motion: reduce) { .dx-state { animation: none !important; } }
+.dx-legend { color: #9aa4b5; font-size: .84rem; margin: 0 0 1rem; }
+.dx-legend b { font-weight: 400; margin-right: .3rem; }
+
+/* Navigation: neutral, with a thin bar in the colour of the state. */
 .st-key-page, .st-key-page [data-testid="stRadio"] { width: 100% !important; }
-.st-key-page [role="radiogroup"] { gap: 4px; width: 100%; }
+.st-key-page [role="radiogroup"] { gap: 2px; width: 100%; }
 .st-key-page [role="radiogroup"] > * { width: 100%; }
-.st-key-page [role="radiogroup"] label { width: 100%; padding: .5rem .8rem; border-radius: 12px; border: 1px solid transparent; }
+.st-key-page [role="radiogroup"] label { width: 100%; padding: .48rem .85rem; border-radius: 8px; box-shadow: inset 0 0 0 0 var(--dx-accent); transition: box-shadow .25s, background .25s; }
 .st-key-page [role="radiogroup"] label :not(:has(p)):not(p):not(p *):not(input) { display: none; }
-.st-key-page [role="radiogroup"] label:hover { background: rgba(255,255,255,.06); }
-.st-key-page [role="radiogroup"] label:focus-within { outline: 2px solid #338ced; }
-.st-key-page [role="radiogroup"] label:has(input:checked) {
-  background: linear-gradient(90deg, rgba(51,140,237,.34), rgba(152,135,239,.20)); border-color: rgba(255,255,255,.16); }
-[data-testid="stExpander"] details { border-radius: 14px; background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+.st-key-page [role="radiogroup"] label:hover { background: rgba(255,255,255,.04); }
+.st-key-page [role="radiogroup"] label:focus-within { outline: 2px solid #9aa4b5; outline-offset: -2px; }
+.st-key-page [role="radiogroup"] label:has(input:checked) { background: rgba(255,255,255,.065); box-shadow: inset 3px 0 0 0 var(--dx-accent); }
 </style>
 """
-
 
 def style():
     st.markdown(CSS, unsafe_allow_html=True)
@@ -94,13 +89,23 @@ def badges(*texts):
     st.markdown("".join(f'<span class="dx-badge">{esc(t)}</span>' for t in texts), unsafe_allow_html=True)
 
 
+def state_badge(state, title, note):
+    """The state of the background, as a part of the page."""
+    st.markdown(f'<div class="dx-state" role="status" data-state="{esc(state)}"><strong>{esc(title)}</strong><span>{esc(note)}</span></div>', unsafe_allow_html=True)
+
+
+def legend():
+    marks = "".join(f'<b style="color:{STATUS[d]}">{MARK[d]}</b>' for d in MARK)
+    st.markdown(f'<p class="dx-legend">{marks} Background follows the latest detector decisions: MALICIOUS &gt; REVIEW &gt; SAFE</p>', unsafe_allow_html=True)
+
+
 def glass(key):
     return st.container(key=f"glass-{key}")
 
 
 def chart(fig, key, height=340, x=None, y=None, percent=False):
     """One look for every chart."""
-    fig.update_layout(height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font={"color": INK, "size": 13},
+    fig.update_layout(height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(5,7,11,.55)", font={"color": INK, "size": 13},
                       margin={"l": 10, "r": 10, "t": 30, "b": 10}, bargap=.3, bargroupgap=.06, barcornerradius=4,
                       legend={"orientation": "h", "y": 1.12, "x": 0, "title": None}, hoverlabel={"bgcolor": SURFACE, "font_color": INK})
     fig.update_xaxes(automargin=True, gridcolor=GRID, zeroline=False, tickfont_color=MUTED, title_font_color=MUTED)

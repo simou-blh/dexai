@@ -38,7 +38,7 @@ def percent(d, columns, digits=1):
 
 def shap_bar(values, key):
     v = pd.Series(values).sort_values()
-    fig = go.Figure(go.Bar(x=v.values, y=[words(f) for f in v.index], orientation="h", marker_color=[ui.ORANGE if x > 0 else ui.BLUE for x in v],
+    fig = go.Figure(go.Bar(x=v.values, y=[words(f) for f in v.index], orientation="h", marker_color=[ui.ORANGE if x > 0 else ui.CYAN for x in v],
                            text=[f"{x:+.2f}" for x in v], textposition="auto", hovertemplate="%{y}: %{x:+.3f}<extra></extra>"))
     ui.chart(fig, key, height=90 + 30 * len(v), x="SHAP value", y="")
 
@@ -78,7 +78,7 @@ def page_explainability():
                 st.caption("The first models of the project judge single names. They are kept for comparison.")
                 f = [k for k in imp if k.startswith("ci_")]
                 g = imp[(imp["group"] == "test_time") & (imp["condition"] == "clean")].set_index("model")[f]
-                fig = go.Figure([go.Bar(name=m, x=[words(k) for k in f], y=g.loc[m], marker_color=col) for m, col in zip(g.index, (ui.BLUE, ui.ORANGE, ui.AQUA))])
+                fig = go.Figure([go.Bar(name=m, x=[words(k) for k in f], y=g.loc[m], marker_color=col) for m, col in zip(g.index, (ui.CYAN, ui.ORANGE, ui.VIOLET))])
                 ui.chart(fig, "importance", y="share of mean |SHAP|", percent=True)
                 st.dataframe(g.rename(columns=words).round(3))
         with ui.glass("local"):
@@ -103,7 +103,7 @@ def page_reliability():
             d["level"] = [0.0 if s == "clean" else float(s.split("_")[1]) for s in d["scenario"]]
             model = x.selectbox("Model", sorted(d["model"].unique()))
             d = d[d["model"] == model].sort_values("level")
-            fig = px.line(d, x="level", y=metric, color="calibration", markers=True, color_discrete_sequence=[ui.BLUE, ui.ORANGE, ui.AQUA])
+            fig = px.line(d, x="level", y=metric, color="calibration", markers=True, color_discrete_sequence=[ui.CYAN, ui.ORANGE, ui.VIOLET])
             ui.chart(fig, "calibration", x="strength of the stress", y=metric)
             image("reliability_diagrams.png", "Reliability diagrams (noise 1.0 and mimicry 0.2)")
     with b, ui.glass("selective"):
@@ -114,7 +114,7 @@ def page_reliability():
             scenario = x.selectbox("Scenario", sorted(curves["scenario"].unique()))
             model = y.selectbox("Model ", sorted(curves["model"].unique()))
             d = curves[(curves["scenario"] == scenario) & (curves["model"] == model)].sort_values("coverage")
-            fig = px.line(d, x="coverage", y="selective_risk", color="calibration", color_discrete_sequence=[ui.BLUE, ui.ORANGE, ui.AQUA])
+            fig = px.line(d, x="coverage", y="selective_risk", color="calibration", color_discrete_sequence=[ui.CYAN, ui.ORANGE, ui.VIOLET])
             ui.chart(fig, "risk", x="share of queries answered", y="error among them")
             k = ["policy", "calibration", "tau", "coverage", "selective_risk", "review_pct", "accepted_fn", "accepted_fp"]
             st.dataframe(sel[(sel["scenario"] == scenario) & (sel["model"] == model)][k].round(4), hide_index=True)
@@ -162,7 +162,7 @@ def both_detectors():
                 with col:
                     st.markdown(f"**{title}**")
                     fig = go.Figure([go.Bar(name=m, x=s["net"], y=s[f"{what}_{m}"], marker_color=c, text=[f"{v:.2%}" if what == "fpr" else f"{v:.0%}" for v in s[f"{what}_{m}"]],
-                                            textposition="outside", cliponaxis=False) for m, c in (("v6", ui.BLUE), ("v5", ui.ORANGE))])
+                                            textposition="outside", cliponaxis=False) for m, c in (("v6", ui.CYAN), ("v5", ui.ORANGE))])
                     fig.add_hline(y=.8 if what == "tunnels" else .01, line_dash="dot", line_color=ui.MUTED)
                     ui.chart(fig, key, percent=True if what == "tunnels" else "y")
             st.dataframe(percent(s, [c for c in s if c.startswith(("tunnels_", "fpr_", "recorded_"))], 2), hide_index=True)
@@ -189,7 +189,7 @@ def capacity():
     with ui.glass("capacity"):
         st.subheader("Most bytes a day without an alert, steady tunnel")
         fig = go.Figure([go.Bar(name=m, x=x.index, y=x.values, marker_color=k, text=[f"{v:.0f} KB" for v in x], textposition="outside", cliponaxis=False)
-                         for m, x, k in (("v6", six, ui.BLUE), ("v5", five, ui.ORANGE))])
+                         for m, x, k in (("v6", six, ui.CYAN), ("v5", five, ui.ORANGE))])
         ui.chart(fig, "capacity", y="KB a day, one domain")
         t = c.loc[c.groupby(["method", "site", "strategy"])["bytes_long_names"].idxmax()]
         kinds = {"new": "new names, each repeated", "set": "fixed set of names, the order carries the data", "burst": "burst in few hours"}

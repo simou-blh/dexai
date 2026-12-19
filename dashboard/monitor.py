@@ -227,7 +227,7 @@ def host_chart(v):
     t = t[t["decision"] == at.ALERT].groupby(["host", "detector", "hour"], as_index=False)["rows"].sum()
     order = at.rank_hosts(v["incidents"])["host"].tolist()[:20][::-1]
     fig = go.Figure()
-    for d, c, s in (("v3", ui.BLUE, "circle"), ("v6", ui.ORANGE, "diamond")):
+    for d, c, s in (("v3", ui.CYAN, "circle"), ("v6", ui.ORANGE, "diamond")):
         g = t[(t["detector"] == d) & t["host"].isin(order)]
         fig.add_scatter(x=g["hour"], y=g["host"], mode="markers", name=f"{d} alert", customdata=g["rows"],
                         marker={"color": c, "symbol": s, "size": 11, "line": {"color": ui.SURFACE, "width": 2}}, hovertemplate="%{y}, hour %{x}: %{customdata} alerts<extra>" + d + "</extra>")

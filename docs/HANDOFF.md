@@ -266,3 +266,9 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - The requested reference file `dashboard/assets/network_bg_reference.html` was not found, so the scene was made from the written description.
 - Checked in headless Edge: seven pages in three states, gradual change, 30 frames a second, no frame in a hidden tab, one still picture with reduced motion. After a change to the script, restart the dashboard.
 - Bug fixed the same day: a dashboard started before this change kept the old `dashboard.monitor` in memory and showed `AttributeError: ... has no attribute 'latest'`. The lookup now falls back to NO DECISIONS YET and writes the reason to the console. After a code change, restart the dashboard.
+
+## 32. Dashboard polish (2026-12-19)
+- Look: nearly black and neutral (`BASE` to `#0a0d14`). Colour comes from the scene, the state (`--dx-accent`: cyan, red, amber) and the data. Chart colours: cyan, orange, violet, checked for colour-blind readers.
+- Scene: every node and label stands in the two margins beside the page column; only wires and small dots cross it, under a vignette. With margins under 64 px no node or label is drawn. The script keeps the place of its labels (`labels`, `column()`), so a browser check can compare them with the text of the page.
+- The state badge is a part of the page, above the title (`background.place`, `ui.state_badge`).
+- With DEMO Off the state was checked through the real upload control and the real frozen detectors: recorded demonstration UNDER ATTACK, ordinary CSV SAFE, REVIEW-only CSV REVIEW. Both CSV files are SYNTHETIC and made by `tests/test_background.py`. These tests are skipped where the frozen detectors are not stored.

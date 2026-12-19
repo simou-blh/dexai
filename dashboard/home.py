@@ -9,6 +9,7 @@ from dashboard.study import table
 def page_overview():
     ui.hero("DEXAI", "Detects data leaving a network through DNS, explains each alert, and says when it is unsure. Research prototype, defensive use only.")
     ui.badges("v3: fast tunnels", "v6: slow tunnels", "models frozen", "dry-run only")
+    ui.legend()
     b, s = table("final_blind_tests"), table("v6_summary")
     if b is None or s is None:
         return
@@ -23,7 +24,7 @@ def page_overview():
         st.subheader("False positives in the blind tests with whole tunnels")
         d = b[(b["unit"] == "tunnels") & b["fpr"].notna() & ~b["detector"].str.startswith(("count", "v2, volume"))]
         x = [f"{r.detector.split(',')[0]} on {r.dataset}" for r in d.itertuples()]
-        fig = go.Figure(go.Bar(x=d["fpr"], y=x, orientation="h", marker_color=ui.BLUE, text=[f"{v:.2%}" for v in d["fpr"]], textposition="outside", cliponaxis=False,
+        fig = go.Figure(go.Bar(x=d["fpr"], y=x, orientation="h", marker_color=ui.CYAN, text=[f"{v:.2%}" for v in d["fpr"]], textposition="outside", cliponaxis=False,
                                hovertemplate="%{y}: %{x:.2%}<extra></extra>"))
         fig.update_xaxes(range=[0, 1.18 * d["fpr"].max()])
         ui.chart(fig, "overview", height=230, x="", y="", percent="x")

@@ -27,8 +27,9 @@ def main():
         st.caption("DNS exfiltration detection, research prototype")
         choice = st.radio("Page", list(PAGES), label_visibility="collapsed", key="page")
         st.divider()
-        slot = background.switch()
+        background.switch()
         st.caption("Dry-run only. Nothing is blocked. Models v3, v5 and v6 are frozen.")
+    slot = background.place()
     PAGES[choice]()
     background.mount(slot)
 

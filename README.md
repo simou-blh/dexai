@@ -450,7 +450,7 @@ python -m streamlit run dashboard/app.py
 
 The Live Monitor scores DNS names and times with the frozen detectors v3 and v6: a recorded demonstration, an uploaded CSV or PCAP, or a live log of a PC or server you own (`scripts/live_capture.ps1` and `python -m src.live.watch <label>`). It never blocks anything, and its recommendations are text. The dashboard listens on this computer only.
 
-Behind every page, an animated DNS scene shows the worst decision of the traffic chosen on Live Monitor or Alerts & Hosts: SAFE, REVIEW NEEDED or UNDER ATTACK. It is decoration: nothing is measured or blocked by it. The sidebar switch "DEMO background" forces a state for presentations, and the badge then says DEMO. Pictures: `docs/figures/dashboard_safe.png`, `dashboard_attack.png`, `dashboard_review.png`.
+Behind every page, an animated DNS scene shows the worst decision of the traffic chosen on Live Monitor or Alerts & Hosts: SAFE, REVIEW NEEDED or UNDER ATTACK. It is decoration: nothing is measured or blocked by it. The sidebar switch "DEMO background" forces a state for presentations, and the badge then says DEMO. Pictures: `docs/figures/dashboard_safe.png`, `dashboard_attack.png`, `dashboard_review.png`, and all pages in `dashboard_pages_1920.jpg` and `dashboard_pages_1366.jpg`.
 
 On a fresh clone without the data, the dashboard still starts: the versioned tables and figures are shown, and pages that need the processed data or the fitted models say which command to run.
 

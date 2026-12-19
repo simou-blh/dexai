@@ -13,7 +13,7 @@ from dashboard import monitor, ui
 
 TITLES = {"ATTACK": "▲ UNDER ATTACK", "REVIEW": "◆ REVIEW NEEDED", "SAFE": "● SAFE", "NONE": "○ NO DECISIONS YET"}
 DEMO = {"Safe": "SAFE", "Attack": "ATTACK", "Review": "REVIEW"}
-COLOURS = {"blue": ui.BLUE, "aqua": ui.AQUA, "red": ui.STATUS["MALICIOUS"], "amber": ui.STATUS["REVIEW"], "ink": ui.INK, "muted": ui.MUTED, "surface": ui.SURFACE}
+COLOURS = {"cyan": ui.CYAN, "red": ui.STATUS["MALICIOUS"], "amber": ui.STATUS["REVIEW"], "ink": ui.INK, "muted": ui.MUTED, "surface": ui.SURFACE, "base": ui.BASE}
 
 _scene = st.components.v2.component("dexai_network_background", html="<span hidden></span>",
                                     js=(Path(__file__).parent / "assets" / "network_bg.js").read_text(encoding="utf-8"))
@@ -49,18 +49,24 @@ def message(demo, counts, where):
 
 
 def switch():
-    """The sidebar control. Returns the place where the scene is mounted once the page has run."""
-    pick = st.segmented_control("DEMO background", ["Off", *DEMO], default="Off", key="demo_state", width="stretch",
-                         help="For presentations. It changes only the background and its badge, never a decision or a number on a page.")
+    """The sidebar control."""
+    pick = st.segmented_control("DEMO background", ["Off", *DEMO], default="Off", required=True, key="demo_state", width="stretch",
+                                help="For presentations. It changes only the background and its badge, never a decision or a number on a page.")
     if pick in DEMO:
         st.caption("DEMO is on: the background does not show real decisions.")
-    return st.container()
+
+
+def place():
+    """The line above the title. It is filled by mount() once the page has run."""
+    return st.container(key="state-bar")
 
 
 def mount(slot):
     """Called after the page, so that a new choice of traffic is seen in the same run. A live log is read again every 20 seconds."""
     @st.fragment(run_every="20s" if st.session_state.get("source") == monitor.LIVE else None)
     def scene():
-        _scene(data={**message(st.session_state.get("demo_state"), *current()), "colours": COLOURS}, key="network-background", height=1)
+        m = message(st.session_state.get("demo_state"), *current())
+        ui.state_badge(m["state"], m["title"], m["note"])
+        _scene(data={"state": m["state"], "colours": COLOURS}, key="network-background", height=1)
     with slot:
         scene()
