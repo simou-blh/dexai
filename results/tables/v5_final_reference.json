@@ -1,0 +1,47 @@
+{
+  "config": "24 h, m=1",
+  "whitelisted_domains": 127,
+  "whitelist_sha256": "a9ab2b5ca6a630df634420411d8c08d74bebf2f82f2594287269bc29f48449d0",
+  "raw_threshold": 58.00000000000001,
+  "count_rule_threshold": 83.00000000000001,
+  "reference_levels": {
+    "CIC": [
+      20.0,
+      20.0,
+      37.639999999999986
+    ],
+    "Tu ALEXA": [
+      50.0,
+      59.28999999999985,
+      59.28999999999985
+    ],
+    "Tu daily": [
+      20.0,
+      20.0,
+      21.13500000000022
+    ],
+    "UFU": [
+      20.0,
+      20.0,
+      20.0
+    ]
+  },
+  "development_units_and_alerts_without_whitelist": {
+    "CIC": [
+      2771,
+      3
+    ],
+    "UFU": [
+      209797,
+      381
+    ],
+    "Tu daily": [
+      14604,
+      77
+    ],
+    "Tu ALEXA": [
+      979,
+      57
+    ]
+  }
+}
