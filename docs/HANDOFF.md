@@ -269,6 +269,6 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 
 ## 32. Dashboard polish (2026-12-19)
 - Look: nearly black and neutral (`BASE` to `#0a0d14`). Colour comes from the scene, the state (`--dx-accent`: cyan, red, amber) and the data. Chart colours: cyan, orange, violet, checked for colour-blind readers.
-- Scene: every node and label stands in the two margins beside the page column; only wires and small dots cross it, under a vignette. With margins under 64 px no node or label is drawn. The script keeps the place of its labels (`labels`, `column()`), so a browser check can compare them with the text of the page.
+- Scene: at the owner's request the layout of commit 19b11ec was restored the same day (the version with all nodes in the margins is in 35403e0). Only its colours are new. The smoked cards (80% dark, 6 px blur) dim the scene more than the cards of 19b11ec did. Moving names and wires can pass behind text that has no card.
 - The state badge is a part of the page, above the title (`background.place`, `ui.state_badge`).
 - With DEMO Off the state was checked through the real upload control and the real frozen detectors: recorded demonstration UNDER ATTACK, ordinary CSV SAFE, REVIEW-only CSV REVIEW. Both CSV files are SYNTHETIC and made by `tests/test_background.py`. These tests are skipped where the frozen detectors are not stored.

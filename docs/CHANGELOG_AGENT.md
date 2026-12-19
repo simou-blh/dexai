@@ -144,3 +144,4 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 
 ## Dashboard polish (2026-12-19)
 - Neutral dark look, scene moved to the page margins, state badge in the page, legend on the Overview, tests that the state follows real decisions. No model, protocol or capture file changed.
+- Scene layout of 19b11ec restored; the neutral look, the badge and the state logic stay.
