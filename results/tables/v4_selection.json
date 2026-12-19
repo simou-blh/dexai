@@ -1,0 +1,154 @@
+{
+  "inner_seeds": [
+    42,
+    43,
+    44
+  ],
+  "configs": [
+    "logreg(C=1.0)",
+    "xgboost(n=100, depth=3, fixed_directions=True)"
+  ],
+  "outer": {
+    "iodine": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.634
+      }
+    },
+    "dns2tcp": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.737
+      }
+    },
+    "dnscat2": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.598
+      }
+    },
+    "DNSExfiltrator": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.524
+      }
+    },
+    "cobaltstrike": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.734
+      }
+    },
+    "dnsshell": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.606
+      }
+    },
+    "ozymandns": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.647
+      }
+    },
+    "det": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 0.5,
+        "mean": 0.683
+      }
+    }
+  },
+  "final": {
+    "config": 1,
+    "worst_tool": 0.841,
+    "mean": 0.882
+  }
+}
