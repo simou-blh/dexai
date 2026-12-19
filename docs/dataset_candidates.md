@@ -112,3 +112,14 @@ Nothing was downloaded or saved. GitHub metadata came from the public API; Mende
 | CrUX | CC BY 4.0 | reserve; websites only |
 | n0kovo_subdomains | GPL-3.0 | not used; a guessing wordlist |
 | **DNSTunnel2026** (doi:10.5281/zenodo.23326431) | CC BY 4.0 | **reserved as the final blind test ([protocol](blind_test_protocol_dnstunnel2026.md)). Downloaded 2026-12-19 and not usable: the published names are masked, so nothing was scored. Raw file deleted the same day.** DNS logs of 25 enterprises with timestamps and a company identifier; synthetic tunnels |
+
+## Blind-test candidates for slow tunnels (2026-12-19, public pages only, nothing downloaded)
+| Dataset | Licence | Use |
+|---|---|---|
+| Petrov et al., Domainator (github.com/dreamingdust/domainator-dataset, ARES 2025) | none found; request drafted, not sent | attack traffic: Saitama, RogueRobin, Symbiote, pcaps; no benign traffic |
+| TI-2016 (doi:10.21227/9ync-vv09) | not visible, IEEE login needed | benign campus traffic, 4,000 hosts, 10 days, about 85 GB |
+| Žiža et al. v4 (doi:10.17632/c4n7fckkz3.4) | CC BY 4.0 | ISP traffic, tunnel with random waits; readable names not confirmed |
+| GraphTunnel | none found | a few more tools |
+| Kaggle, Daumel | to confirm | built from other pcaps, may overlap training data |
+
+No public set with word-based tunnels was found. A fair test needs both an attack set and long benign traffic.

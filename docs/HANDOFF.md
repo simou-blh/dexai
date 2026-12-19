@@ -215,3 +215,13 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - The raw file was deleted on 2026-12-19 at the user's request. The other two files of the record were not downloaded.
 - Decided by the user: the project stays frozen, with no volume-only test on the masked ids.
 - Final tables: `src/experiments/final_summary.py` -> `final_blind_tests.csv`, `final_v3_tools.csv`; shown in README, FINDINGS, report section 5.18 and the dashboard page "Final results".
+
+## 26. Detector v4, long-window layer (2026-12-19)
+- The user unfroze the project for v4 only. **v3 files and models are unchanged, and v3 remains the final detector.**
+- Plan `docs/v4_plan.md` (a88f8cf), code 3cddda1, locked selection 3ad09a3, single outer run d11142a, interpretation in report section 5.19. The outer script refuses to run again while its output files exist.
+- Pipeline: `build_v4_tables units` (4 min) -> `names` -> `v4_select` (4 min) -> commit -> `v4_outer` (17 min, one checkpoint per seed; give a time limit in seconds to stop between seeds, exit code 3) -> commit -> `v4_summary`.
+- **Result: both targets missed, v4 not adopted.** Slow word tunnels (SYNTHETIC, 24 h): UFU 49% and Tu 10% at 1 per minute, 0% at 1 per 10 minutes. False positives 9 to 48% in the folds without CIC.
+- The count of distinct subdomains in 24 h beats v4 on slow tunnels but has 10.6% false positives on Tu. Do not add it to v3 on the strength of this test: the result has been seen. That needs a new plan and unseen data.
+- Lesson: the inner selection scored only tunnels alerted, so it could not show that thresholds do not transfer. A future selection should also measure false positives on a third network.
+- False positives are counted per source, domain and active hour; never compare them with the window rates of v3.
+- Nothing was downloaded for a blind test. Candidates are in `docs/dataset_candidates.md`. A licence request to the Domainator authors is drafted and was given to the user; it has not been sent.

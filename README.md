@@ -56,6 +56,7 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 11. **The first blind test of the full detector failed on false alarms.** On captures it had never seen, the frozen detector alerts 10 of 11 tunnels of four new tools, but also 11.4% of benign campus windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A plain count of new names did better on this test, though it failed on others.
 12. **Asking both layers to agree removes most of those false alarms, but the target is still missed.** Detector v3 was tested with one of eight tools and one of three networks held out together. False positives stay under 2% in 23 of 24 folds (campus average 0.69%). Five of eight tools reach 80% of tunnels alerted in every fold; dns2tcp, dnsshell and ozymandns do not, always when the CIC network is the missing one. This is not a blind test.
 13. **The final blind test could not be run.** DNSTunnel2026 was reserved for detector v3, but its published file contains masked numbers instead of names. Nothing was scored, so v3 has no blind result.
+14. **Looking back 24 hours did not solve slow tunnels.** Detector v4 adds a long-window layer. On synthetic tunnels that send one ordinary word per minute, it alerts 49% (UFU) and 10% (Tu), and none at one per 10 minutes. It also raises false alarms on 20% of benign CIC traffic units. A plain count of distinct subdomains does better, but gives 10.6% false alarms on the campus network. v4 is not adopted; v3 stays the final detector.
 
 ### Final results (models frozen 2026-12-19)
 
@@ -84,6 +85,17 @@ Detector v3, one tool and one network held out together (**not blind**; target: 
 | dns2tcp (36) | 57.2% | 100% | 100% | 1.01% | **missed** |
 | dnsshell (2) | 50% | 100% | 100% | 2.73% | **missed** |
 | ozymandns (2) | 50% | 100% | 100% | 0.77% | **missed** |
+
+Detector v4, SYNTHETIC word-based tunnels of 24 hours (**not blind**; target: 80% alerted, false positives under 1% per source, domain and hour; **missed, v4 is not adopted**):
+
+| Missing network | Rate | v4 | Count rule | v3 | False positives: v4 / count rule / v3 |
+|---|---|---|---|---|---|
+| UFU | 1 per minute | 48.7% | 100% | 0% | 0.12 / 0.22 / 0.00% |
+| UFU | 1 per 10 minutes | 0% | 100% | 0% | same |
+| Tu | 1 per minute | 10.1% | 100% | 0% | 0.23 / 10.6 / 0.44% |
+| Tu | 1 per 10 minutes | 0% | 100% | 0% | same |
+| CIC | 1 per minute | 84.2% | 100% | 0% | 19.9 / 0.00 / 0.00% |
+| CIC | 1 per 10 minutes | 95.6% | 100% | 0% | same |
 
 - **Detector v3 has never passed, or failed, a blind test.** Its only results come from data that shaped its design. The test prepared for it could not be run.
 - No blind test of a full detector met its target. The one that was run (v2, Tu et al.) failed on false alarms.
@@ -402,6 +414,10 @@ python -m src.experiments.v3_select            # commit the selection before the
 python -m src.experiments.v3_outer             # runs once
 python -m src.experiments.v3_summary
 python -m src.experiments.v3_final
+python -m src.data.build_v4_tables units       # then: names
+python -m src.experiments.v4_select            # commit the selection before the next line
+python -m src.experiments.v4_outer             # runs once
+python -m src.experiments.v4_summary
 python -m src.experiments.final_summary        # tables of all blind tests and of v3
 python -m src.response.aggregation
 python -m src.response.planner

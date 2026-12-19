@@ -58,6 +58,10 @@ Tested with one of eight tools and one of three networks held out together, dete
 DNSTunnel2026 was reserved unseen, with protocol and expectations committed first. Its published file holds masked numbers instead of names in all 77.7 million records, although its description promises the names. The name layer has nothing to read, so the test stopped before any score.
 *Source:* `docs/blind_test_protocol_dnstunnel2026.md`, section 8; report section 5.17. *Limit:* volume and counts could still be tested on the masked ids; this was not done.
 
+**15. A long-window layer did not solve slow tunnels, and a simple count did better.**
+Detector v4 adds a layer that follows each source and domain for up to 24 hours. On SYNTHETIC word-based tunnels of 24 hours it alerts 49% (UFU held out) and 10% (Tu held out) at 1 query per minute, and 0% at 1 per 10 minutes; target 80%. It alerts every recorded tunnel of all eight tools, but also 9 to 48% of benign units in the folds without CIC. Counting distinct subdomains over 24 hours alerts 100% of the slow tunnels, with 0.22% false positives on UFU but 10.6% on Tu. v4 is not adopted; v3 stays the final detector.
+*Source:* `results/tables/v4_summary_adversary.csv`, `v4_summary_tools.csv`, `v4_summary_cells.csv`; report section 5.19. *Limit:* not blind; slow tunnels are SYNTHETIC; false positives are counted per source, domain and hour, not per 60-second window.
+
 ## Final summary (models frozen 2026-12-19)
 Three values: Logistic Regression / Random Forest / XGBoost.
 
@@ -84,6 +88,17 @@ Detector v3, one tool and one network held out together (**not blind**):
 | dns2tcp (36) | 57.2% | 100% | 100% | 1.01% | **missed** |
 | dnsshell (2) | 50% | 100% | 100% | 2.73% | **missed** |
 | ozymandns (2) | 50% | 100% | 100% | 0.77% | **missed** |
+
+Detector v4, SYNTHETIC word-based tunnels of 24 hours (**not blind**; target: 80% alerted, false positives under 1% per source, domain and hour; **missed, v4 is not adopted**):
+
+| Missing network | Rate | v4 | Count rule | v3 | False positives: v4 / count rule / v3 |
+|---|---|---|---|---|---|
+| UFU | 1 per minute | 48.7% | 100% | 0% | 0.12 / 0.22 / 0.00% |
+| UFU | 1 per 10 minutes | 0% | 100% | 0% | same |
+| Tu | 1 per minute | 10.1% | 100% | 0% | 0.23 / 10.6 / 0.44% |
+| Tu | 1 per 10 minutes | 0% | 100% | 0% | same |
+| CIC | 1 per minute | 84.2% | 100% | 0% | 19.9 / 0.00 / 0.00% |
+| CIC | 1 per 10 minutes | 95.6% | 100% | 0% | same |
 
 - **Detector v3 has never passed, or failed, a blind test.** Its only results come from data that shaped its design. The test prepared for it could not be run.
 - No blind test of a full detector met its target. The one that was run (v2, Tu et al.) failed on false alarms.

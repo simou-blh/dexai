@@ -275,6 +275,18 @@ def page_final():
         st.caption("Target: 80% of tunnels alerted whichever network is missing, and a false-positive rate under 2%. "
                    "alerted_without_X = network X held out. Three tools have one or two tunnels. "
                    "Laboratory tunnels, nearly all fast; slow ones are often missed (SYNTHETIC test).")
+    st.subheader("Detector v4: slow tunnels made of ordinary words (SYNTHETIC)")
+    st.warning("Target missed, v4 is not adopted. The plain count of distinct subdomains does better than v4, "
+               "but it raises too many false alarms on the Tu campus network.")
+    a = table("v4_summary_adversary")
+    if a is not None:
+        a = a[a["method"].isin(["v4", "count_rule", "v3"])].copy()
+        for c in ("alerted", "worst_fold", "mean_fpr", "worst_fpr"):
+            a[c] = [f"{x:.2%}" if "fpr" in c else f"{x:.1%}" for x in a[c]]
+        st.dataframe(a.rename(columns={"net": "network_held_out"}), hide_index=True)
+        st.caption("Target: 24-hour tunnels, 80% alerted and under 1% false positives in every fold, for UFU and Tu. "
+                   "False positives are counted per source, domain and active hour, so they cannot be compared with the "
+                   "60-second windows above. Not a blind test.")
 
 
 def page_robust():

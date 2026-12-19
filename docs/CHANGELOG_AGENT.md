@@ -116,3 +116,8 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 ## DNSTunnel2026 and project freeze (2026-12-19)
 - 5fcbe2d: download checked (MD5), reader stopped because the published names are masked; nothing scored.
 - Final summary: script, two tables, dashboard page "Final results", report 5.17 and 5.18, FINDINGS 14, README 13, HANDOFF 25. Models frozen.
+
+## Detector v4, long-window layer (2026-12-19)
+- a88f8cf: plan and expectations. 3cddda1: code, SYNTHETIC generator, tests; one change before any score (plan section 9). 3ad09a3: locked selection. d11142a: raw results of the single outer test.
+- The first run of the table builder stopped (too few shared domains in UFU); fixed, second run complete. Nothing else failed.
+- Targets A and B missed; v4 not adopted; nothing changed after the result. Docs: report 5.19, FINDINGS 15, README 14, HANDOFF 26, dashboard page "Final results", blind-test candidates.
