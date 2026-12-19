@@ -17,8 +17,10 @@ We built a packet-level detector of DNS exfiltration on CIC-Bell-DNS-EXF-2021 an
 - **The name layer half-passed a second blind test.** On Bubnov v2 it flags 97.8% of dnscapy names but 56.7% of tuns names, where we expected at least 90%, at an FPR of 3.1%. These data could not test the tunnel layer (section 5.14).
 - **The first blind test of the full detector failed on false alarms.** On the Tu et al. captures it alerts 10 of 11 tunnels of four new tools, but also 11.4% of campus benign windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A simple count of new names alerts all 11 tunnels without a false alarm there, though it failed in the earlier test (section 5.15).
 - **Asking both layers to agree fixes most false alarms, but not on every network.** Detector v3, tested with one of eight tools and one of three networks held out together, keeps the FPR under 2% in 23 of 24 folds (the campus network: 0.69% on average, against 11.4% for the previous detector). Five of eight tools reach 80% of tunnels in every fold; dns2tcp, dnsshell and ozymandns fall to 50 or 57% when CIC is the missing network. The target is therefore missed, and this is not a blind test (section 5.16).
-- **The final blind test could not be run.** DNSTunnel2026 was reserved for v3, but its published file contains masked numbers instead of names, so nothing was scored (section 5.17). v3 has no blind result. All independent tests are in one table in section 5.18.
+- **The final blind test could not be run.** DNSTunnel2026 was reserved for v3, but its published file contains masked numbers instead of names, so nothing was scored (section 5.17). All independent tests are in one table in section 5.18.
 - **A long-window layer did not solve slow tunnels (SYNTHETIC test).** Detector v4 looks at 1 to 24 hours per source and domain. On word-based tunnels sent once a minute it alerts 49% (UFU) and 10% (Tu), and none at one per 10 minutes; it also alerts on 20% of benign CIC units. A plain count of distinct subdomains does better but raises 10.6% false positives on Tu. v4 is not adopted (section 5.19).
+- **Counting never-repeated names works better, but its blind target was missed by a little.** Detector v5 compares this count with the network's own first hours. On the blind GraphTunnel captures it alerts all 24 tunnels and all SYNTHETIC 24-hour word tunnels, with 1.11% false positives against a limit of 1% (sections 5.20 and 5.21).
+- **Detector v3 passed its first blind test.** On GraphTunnel it alerts 23 of 24 tunnels of ten tools with 0.38% false positives (limit 2%). The tunnels are fast and the benign traffic comes from a script (section 5.21).
 - **Rates relative to a host's own past do not help here.** Tunnel sessions look normal against their own history because the tunnel runs from the first window. A peer comparison could not be tested: UFU never has four sources active in the same minute.
 - **On synthetic names, one encoding defeats every model (SYNTHETIC, no traffic).** Base32 names are found like the training ones and hexadecimal names repeat the dnscat2 result. Names made of dictionary words without a number are found at 2.5% by Logistic Regression and 0% by the tree models.
 - Calibration and REVIEW cost almost nothing to compute. SHAP is the only expensive part.
@@ -503,6 +505,8 @@ The models are frozen since 2026-12-19. All tests on independent data, in the or
 | Bubnov v2 | yes | v2, name layer only | tuns | 56.7% of names | 3.1% of names | **expectation (90%) missed** |
 | Tu et al. | yes | v2, both layers | cobaltstrike, det, dnsshell, ozymandns | 10 of 11 tunnels | 11.4% of campus windows | **target missed** |
 | DNSTunnel2026 | **not scored** | v3, both layers | SmoothFlow | none | none | names are masked in the published file |
+| GraphTunnel | yes | **v3, both layers (AND)** | 10 tools, 3 of them new | 23 of 24 tunnels | 0.38% of windows | **target met** |
+| GraphTunnel | yes | v5, 24-hour count | same | 24 of 24 tunnels | 1.11% of source-domain-hours | **target missed (limit 1%)** |
 
 Baselines on Tu et al.: volume only 11 of 11 tunnels at 2.0%, count of distinct names 11 of 11 at 0%. The count rule fails elsewhere: 61.6% false positives on UFU when its threshold comes from the other two networks (section 5.16).
 
@@ -520,8 +524,8 @@ Detector v3, AND rule, one tool and one network held out together (**not blind**
 | ozymandns (2) | 50% | 100% | 100% | 0.77% | **missed** |
 
 How to read these tables:
-- **Detector v3 has never passed, or failed, a blind test.** Its only results come from data that shaped its design. The test prepared for it could not be run.
-- No blind test of a full detector met its target. The one that was run (v2, Tu et al.) failed on false alarms.
+- **Detector v3 has passed one blind test** (GraphTunnel: 23 of 24 fast laboratory tunnels, 0.38% false positives). The benign traffic there is a script that queries popular domains, not people. In the development test above, v3 missed its target for three of eight tools.
+- v2 failed its blind test on false alarms (Tu et al.), and v5 missed its target by a little (GraphTunnel: 1.11% false positives, limit 1%).
 - "Names" and "tunnels" are different units: a detector can miss most names of a tunnel and still notice it. Rows with different units must not be compared.
 - All tunnels come from laboratories. Three tools have one or two tunnels, so one tunnel is 50 or 100 points.
 - v3 depends on the networks that set its thresholds, and it often misses slow tunnels (SYNTHETIC test).
@@ -578,6 +582,61 @@ v4 misses the target for both networks and both rates. v3 sees none of these tun
 **Decision.** The long layer is not worth its complexity and is not adopted. Nothing was changed after the result, and no final v4 model was fitted. v3 remains the final detector, and slow word-based tunnels remain a blind spot.
 Source: `results/tables/v4_tunnels.csv`, `v4_benign.csv`, `v4_adversary.csv` (raw) and `v4_summary_*.csv`.
 
+### 5.20 Detector v5: never-repeated names against the network's own baseline (development test)
+Plan and expectations: `docs/v5_plan.md`, committed before the code. The v4 results and benign counts of all three networks were known, so this test is development and section 5.21 is the judgement.
+
+**Method.** v5 counts, per source and registered domain, the names that were queried only once in the network in the last 24 hours (repeats within a minute count once). Each network gets a baseline from its first recorded hours, without labels; these hours are not scored. Domains that often exceed 20 such names in the training networks are whitelisted. Repeat ratio, name length and byte counts are not used, and every training replay is mixed with ordinary repeated lookups. Selection now measures both the tunnels alerted and the false positives on a network that was not used for training.
+
+**Selected:** the simplest candidate, with no learned model. v5 alerts when the 24-hour count reaches the 99.5th percentile of the baseline, or 20 if that is higher (m = 1). Logistic Regression and XGBoost were no better. False positives in selection were 0.83% on Tu, close to the limit. Inside the folds, m = 2 or 3 was chosen when Tu was held out.
+
+| Network held out | Word tunnels, 24 h, 1 per minute | 1 per 10 minutes | False positives: v5 | Count rule of v4 |
+|---|---|---|---|---|
+| CIC | 100% | 100% | 0.09% | 0% |
+| UFU | 100% | 100% | 0.12% | 0.28% |
+| Tu | 100% | 87.5% | 0.15% | 16.8% |
+
+- **Target B (95% alerted, under 1% false positives) is met in five of six cells.** It is missed on Tu at 1 per 10 minutes: in the fold without dns2tcp, the selection chose m = 3, which needs about 180 names.
+- **Target A is met by 7 of 8 tools.** dns2tcp reaches 66.7% in that same fold.
+- Ordinary lookups to the same domain no longer hide a tunnel: with one or three lookups per name, the main set gives the same shares. This was the failure of v4.
+- The whitelist changes little: 0.06 points on UFU and nothing elsewhere, because networks share almost no high-churn domain.
+- The per-network baseline matters here: the same count with a fixed limit gives 4.0% false positives on Tu.
+- **Ways to escape (SYNTHETIC):** sending every name twice at 1 per 10 minutes (0% alerted everywhere), 64 fixed names (0% on CIC and Tu, about 60% on UFU), and tunnels of 6 hours at 1 per 10 minutes (36 names; 0% on CIC and Tu).
+- A baseline that already holds one slow tunnel costs little: on CIC, 1 per 10 minutes falls from 100% to 88%.
+
+Wrong expectations: m = 2 was not selected; both targets were not fully met; false positives on Tu and ALEXA were lower than written; and sending every name twice does not defeat v5 at 1 per minute on CIC and UFU (92 and 100% alerted at 24 h).
+Source: `results/tables/v5_tunnels.csv`, `v5_words.csv`, `v5_benign.csv` (raw), `v5_summary_*.csv`.
+
+### 5.21 Blind test on GraphTunnel: v5 narrowly misses, v3 passes
+Protocol, expectations and code were committed before the download (`docs/blind_test_protocol_graphtunnel.md`, 9d416b4), both detectors were reproduced exactly, each was scored once, and the raw tables were committed before this text (4054979). Data: `docs/dataset_graphtunnel.md`. 24 recorded tunnels of ten tools; dnspot, tcp-over-dns and AndIodine are new to the project, and tuns was seen as names only.
+
+| | v5 | Limit | v3 (AND) | Limit |
+|---|---|---|---|---|
+| Recorded tunnels alerted | 24 of 24 | 80% | 23 of 24 (all seeds) | 80% |
+| Word tunnels, 24 h (SYNTHETIC), both rates | 100% | 95% | cannot see them | - |
+| False positives on `normal` | **1.11%** (29 of 2,612 units; 95% interval 0.77 to 1.59%) | 1% | 0.38% of 3,815 windows | 2% |
+| **Target** | **missed** | | **met** | |
+
+- **v5 missed its target by three units.** The 29 alerts come from 6 source-domain pairs, so the interval is too narrow if anything. The result is close to the limit, but the limit was fixed before and it is a miss.
+- **v3 passed its first blind test.** It misses only DNS-shell. The name layer alone finds 75% of the tunnels; the volume layer alone raises 20.9% false positives and OR 17.7%. Asking both to agree is what works here.
+- **Fixed limits did better than the baseline of v5 here.** Never-repeated names with a limit of 58: 0.23%; distinct names with a limit of 83 (count rule): 0.11%; both alert every recorded tunnel and every 24-hour word tunnel. They were comparisons and not candidates, and both fail when Tu is held out (4.0 and 16.8%). Choosing one of them now would mean choosing on the blind test.
+- The low baseline explains the difference: the first seven hours gave a limit of 22 names, and a crawler keeps meeting new names after that.
+- On `wildcard` traffic (guessed subdomains, reported apart), v5 alerts on 97% of units and v3 on 5.8% of windows. v5 cannot tell subdomain guessing from a tunnel.
+- Replays of the blind tunnels with ordinary lookups (SYNTHETIC): v5 alerts 100% at 1 per minute and 22 of 24 at 1 per 10 minutes.
+
+| Expectation written before the download | Result |
+|---|---|
+| v5 misses its target, 1 to 10% false positives | right, at the low end (1.11%) |
+| v5, recorded tunnels at least 95%; word tunnels of 24 h 100% | right |
+| Reference level between 20 and 100 names | right (21.8) |
+| v5, 6 h at 1 per 10 minutes: 0 to 10% | wrong: 100%, because the level was low |
+| v5 on `wildcard`: over 20% | right (97%) |
+| Whitelist under 0.5 points | right (0.15) |
+| Count rule: more false positives than v5 | wrong (0.11%) |
+| v3: 75 to 95% of tunnels, under 2% false positives | slightly better (95.8%, 0.38%) |
+
+**What this means.** v3 is the only full detector with a passed blind test, for fast tunnels in laboratory traffic. v5 is the only one with a per-network baseline that sees slow word tunnels, but it did not pass. Nothing was changed after the result. Running both together was not tested. No blind test so far has real users as benign traffic and low false alarms at the same time.
+Source: `results/tables/blind_graphtunnel_*.csv`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|
@@ -589,7 +648,8 @@ Source: `results/tables/v4_tunnels.csv`, `v4_benign.csv`, `v4_adversary.csv` (ra
 
 ## 7. Limitations
 - **The false-positive rate does not carry over to a new network** (section 5.15): 11.4% of campus windows against under 1% on the two networks used for training. The name layer has seen too few machine-generated benign host names.
-- The v3 detector (section 5.16) depends on which networks set its thresholds: without CIC it misses 42 of 213 tunnels, with CIC none. It also notices few slowed-down tunnels (SYNTHETIC), and a tunnel that sends fewer than 5 queries a minute is never judged. The long-window layer meant to close this gap failed (section 5.19).
+- The v3 detector (section 5.16) depends on which networks set its thresholds: without CIC it misses 42 of 213 tunnels, with CIC none. It also notices few slowed-down tunnels (SYNTHETIC), and a tunnel that sends fewer than 5 queries a minute is never judged. The long-window layer of v4 failed to close this gap (section 5.19); v5 closes it on SYNTHETIC tunnels but missed its blind false-positive limit (section 5.21).
+- v5 needs some hours of assumed clean traffic from each new network. It alerts on subdomain guessing, and a sender that repeats its names or uses a small fixed set can escape.
 - Slow and word-based tunnels exist only as SYNTHETIC data here; every recorded tunnel is short (median 1 to 3 minutes). Only one benign source, Tu, shows real users for more than a day.
 - Ten tools in total: eight are used in training v3, and dnscapy and tuns were seen as names only. Attack traffic comes from laboratories only.
 - Short polling names are a blind spot of the models in sections 5.1 to 5.12: on iodine and dns2tcp most names are 8 to 10 characters before the domain and are missed (section 5.12). The two-layer detector (section 5.13) notices these tunnels from whole windows, and 10 of 11 blind tunnels (section 5.15), but with far too many false alarms on a new network. On the blind names of section 5.14, Layer A alone still misses most short numbered names (72% for tuns).
@@ -611,8 +671,8 @@ Source: `results/tables/v4_tunnels.csv`, `v4_benign.csv`, `v4_adversary.csv` (ra
 
 ## 8. Future work
 The models are frozen; these are ideas for later work, not open tasks.
-- A blind test of v3 on real benign traffic with readable names, times and clients, and several tools. The authors of DNSTunnel2026 could be asked for such a version.
-- A detector for slow tunnels. Counting distinct subdomains over 24 hours is the baseline to beat, but its threshold must be set on traffic like the target network. Any combination with v3 needs a new plan and unseen data, because the v4 results are now known.
+- A blind test on traffic of real users, with readable names, times and clients.
+- A detector for slow tunnels that passes a blind test. v5 with a longer baseline or a higher floor, and v5 together with v3, are the next ideas. Both need a new plan and unseen data, because the GraphTunnel results are now known. The Domainator captures are still unseen, but hold attacks only.
 - Train on several tools and test on one left out, with data-carrying tunnels (the public DNS-Tunnel-Datasets of Gao et al. cover about ten tools).
 - Use the REVIEW rate as a drift alarm and measure how fast it reacts.
 - Conformal variants meant for shift (weighted or adaptive conformal prediction); plain split conformal (policy C) loses its guarantee on UFU.

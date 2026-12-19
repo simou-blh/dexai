@@ -225,3 +225,13 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - Lesson: the inner selection scored only tunnels alerted, so it could not show that thresholds do not transfer. A future selection should also measure false positives on a third network.
 - False positives are counted per source, domain and active hour; never compare them with the window rates of v3.
 - Nothing was downloaded for a blind test. Candidates are in `docs/dataset_candidates.md`. A licence request to the Domainator authors is drafted and was given to the user; it has not been sent.
+
+## 27. Detector v5 and the GraphTunnel blind test (2026-12-19)
+- User rule since 2026-12-19: **no emails, ever, not even drafts.** Public data are downloaded directly, cited and never redistributed. This replaces the licence request mentioned in section 26.
+- v5 plan `docs/v5_plan.md` (7ccc6c8), code 138345a, locked selection f66fb90, raw outer test 7be9c04. Blind protocol and code 9d416b4, raw blind results 4054979. Interpretation: report sections 5.20 and 5.21.
+- **v5 is one rule, not a model:** names queried only once in 24 h per source and registered domain, alert at max(20, 99.5th percentile of the first hours of the network).
+- **Blind result: v5 missed (1.11% false positives, limit 1%; all tunnels alerted). v3 passed (23 of 24 tunnels, 0.38%, limit 2%).** Do not round v5 to a pass, and do not tune its floor, percentile or baseline on GraphTunnel.
+- On that test two fixed limits did better than v5. They were comparisons; adopting one now would be a choice made on the blind test.
+- GraphTunnel is now seen. Still unseen: Domainator (attacks only). A fair next test needs benign traffic of real users.
+- The false-positive unit of v5 is one source, domain and hour; that of v3 is a 60-second window.
+- Pipeline: `build_v5_tables` (2 min) -> `v5_select [seconds]` (8 min, resumable) -> commit -> `v5_outer` (1 min) -> commit -> `v5_summary` -> `src.v5.final` -> `download_graphtunnel` -> `build_graphtunnel_events` -> `blind_graphtunnel v5`, then `v3` -> commit -> `blind_graphtunnel_summary`. Scoring scripts refuse to run twice.

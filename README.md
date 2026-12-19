@@ -55,8 +55,10 @@ Instead of forcing every DNS observation into *benign* or *malicious*, DEXAI add
 10. **A second blind test, on names only, was half passed.** The frozen name layer flags 97.8% of dnscapy names but only 56.7% of tuns names (we expected at least 90%), with 3.1% false positives. It still misses most short numbered polling names.
 11. **The first blind test of the full detector failed on false alarms.** On captures it had never seen, the frozen detector alerts 10 of 11 tunnels of four new tools, but also 11.4% of benign campus windows (target: under 1%). The name layer mistakes long machine-generated host names for tunnels. A plain count of new names did better on this test, though it failed on others.
 12. **Asking both layers to agree removes most of those false alarms, but the target is still missed.** Detector v3 was tested with one of eight tools and one of three networks held out together. False positives stay under 2% in 23 of 24 folds (campus average 0.69%). Five of eight tools reach 80% of tunnels alerted in every fold; dns2tcp, dnsshell and ozymandns do not, always when the CIC network is the missing one. This is not a blind test.
-13. **The final blind test could not be run.** DNSTunnel2026 was reserved for detector v3, but its published file contains masked numbers instead of names. Nothing was scored, so v3 has no blind result.
-14. **Looking back 24 hours did not solve slow tunnels.** Detector v4 adds a long-window layer. On synthetic tunnels that send one ordinary word per minute, it alerts 49% (UFU) and 10% (Tu), and none at one per 10 minutes. It also raises false alarms on 20% of benign CIC traffic units. A plain count of distinct subdomains does better, but gives 10.6% false alarms on the campus network. v4 is not adopted; v3 stays the final detector.
+13. **The final blind test could not be run.** DNSTunnel2026 was reserved for detector v3, but its published file contains masked numbers instead of names. Nothing was scored. v3 got its blind test later (finding 16).
+14. **Looking back 24 hours did not solve slow tunnels.** Detector v4 adds a long-window layer. On synthetic tunnels that send one ordinary word per minute, it alerts 49% (UFU) and 10% (Tu), and none at one per 10 minutes. It also raises false alarms on 20% of benign CIC traffic units. A plain count of distinct subdomains does better, but gives 10.6% false alarms on the campus network. v4 is not adopted.
+15. **Counting names that are never repeated finds slow tunnels with few false alarms, but the blind target was missed by a little.** Detector v5 compares this count with the network's own first hours. On GraphTunnel, data it had never seen, it alerts all 24 tunnels and all synthetic 24-hour word tunnels, but also 1.11% of benign units (limit: 1%). Two plain fixed limits did better there, although they fail on the campus network when it is left out.
+16. **Detector v3 passed its first blind test.** On the same data it alerts 23 of 24 tunnels of ten tools with 0.38% false positives (limit: 2%). These tunnels are fast, and the benign traffic comes from a script. v3 still cannot see slow tunnels.
 
 ### Final results (models frozen 2026-12-19)
 
@@ -72,6 +74,8 @@ Tests on independent data. Three values: Logistic Regression / Random Forest / X
 | Bubnov v2 | yes | v2, name layer only | tuns | 56.7% of names | 3.1% of names | **expectation (90%) missed** |
 | Tu et al. | yes | v2, both layers | cobaltstrike, det, dnsshell, ozymandns | 10 of 11 tunnels | 11.4% of campus windows | **target missed** |
 | DNSTunnel2026 | **not scored** | v3, both layers | SmoothFlow | none | none | names are masked in the published file |
+| GraphTunnel | yes | **v3, both layers (AND)** | 10 tools, 3 of them new | 23 of 24 tunnels | 0.38% of windows | **target met** |
+| GraphTunnel | yes | v5, 24-hour count | same | 24 of 24 tunnels | 1.11% of source-domain-hours | **target missed (limit 1%)** |
 
 Detector v3, one tool and one network held out together (**not blind**; target: 80% of tunnels alerted everywhere, false positives under 2%):
 
@@ -97,8 +101,17 @@ Detector v4, SYNTHETIC word-based tunnels of 24 hours (**not blind**; target: 80
 | CIC | 1 per minute | 84.2% | 100% | 0% | 19.9 / 0.00 / 0.00% |
 | CIC | 1 per 10 minutes | 95.6% | 100% | 0% | same |
 
-- **Detector v3 has never passed, or failed, a blind test.** Its only results come from data that shaped its design. The test prepared for it could not be run.
-- No blind test of a full detector met its target. The one that was run (v2, Tu et al.) failed on false alarms.
+Detector v5, SYNTHETIC word-based tunnels of 24 hours (target: 95% alerted, false positives under 1% per source, domain and hour):
+
+| Network | Blind? | 1 per minute | 1 per 10 minutes | False positives |
+|---|---|---|---|---|
+| CIC held out | no | 100% | 100% | 0.09% |
+| UFU held out | no | 100% | 100% | 0.12% |
+| Tu held out | no | 100% | 87.5% | 0.15% |
+| GraphTunnel | **yes** | 100% | 100% | **1.11%** |
+
+- **Detector v3 has passed one blind test** (GraphTunnel: 23 of 24 fast laboratory tunnels, 0.38% false positives). The benign traffic there is a script that queries popular domains, not people. In the development test above, v3 missed its target for three of eight tools.
+- v2 failed its blind test on false alarms (Tu et al.), and v5 missed its target by a little (GraphTunnel: 1.11% false positives, limit 1%).
 - "Names" and "tunnels" are different units: a detector can miss most names of a tunnel and still notice it. Rows with different units must not be compared.
 - All tunnels come from laboratories. Three tools have one or two tunnels, so one tunnel is 50 or 100 points.
 - v3 depends on the networks that set its thresholds, and it often misses slow tunnels (SYNTHETIC test).
@@ -418,6 +431,15 @@ python -m src.data.build_v4_tables units       # then: names
 python -m src.experiments.v4_select            # commit the selection before the next line
 python -m src.experiments.v4_outer             # runs once
 python -m src.experiments.v4_summary
+python -m src.data.build_v5_tables
+python -m src.experiments.v5_select            # commit the selection before the next line
+python -m src.experiments.v5_outer             # runs once
+python -m src.experiments.v5_summary
+python -m src.v5.final                         # reference of the final v5
+python -m src.data.download_graphtunnel        # no licence: evaluation only, never redistribute
+python -I scripts/run_isolated.py src.data.build_graphtunnel_events
+python -I scripts/run_isolated.py src.experiments.blind_graphtunnel v5   # runs once, then: v3
+python -m src.experiments.blind_graphtunnel_summary
 python -m src.experiments.final_summary        # tables of all blind tests and of v3
 python -m src.response.aggregation
 python -m src.response.planner

@@ -121,3 +121,9 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 - a88f8cf: plan and expectations. 3cddda1: code, SYNTHETIC generator, tests; one change before any score (plan section 9). 3ad09a3: locked selection. d11142a: raw results of the single outer test.
 - The first run of the table builder stopped (too few shared domains in UFU); fixed, second run complete. Nothing else failed.
 - Targets A and B missed; v4 not adopted; nothing changed after the result. Docs: report 5.19, FINDINGS 15, README 14, HANDOFF 26, dashboard page "Final results", blind-test candidates.
+
+## Detector v5 and GraphTunnel blind test (2026-12-19)
+- 7ccc6c8 plan; 138345a code and tests; f66fb90 locked selection; 7be9c04 raw outer test; 9d416b4 blind protocol and code before the download; 4054979 raw blind results.
+- v5: outer test 7 of 8 tools and 5 of 6 word-tunnel cells; blind target missed (1.11% false positives). v3: blind target met.
+- No heavy step failed. Errors found by the tests before any score: test fixtures, and a v3 scorer that stopped when a group had no window.
+- Docs: report 5.20 and 5.21, FINDINGS 16 and 17, README 15 and 16, HANDOFF 27, `dataset_graphtunnel.md`, dashboard page "Final results", `final_blind_tests.csv`.

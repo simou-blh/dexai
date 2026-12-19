@@ -17,3 +17,5 @@ Tu et al.,yes,"v2, both layers (main)","cobaltstrike, det, dnsshell, ozymandns",
 Tu et al.,yes,"v2, volume only","cobaltstrike, det, dnsshell, ozymandns",tunnels,1.0,0.0203,FPR over the 1% target
 Tu et al.,yes,count of distinct names,"cobaltstrike, det, dnsshell, ozymandns",tunnels,1.0,0.0,"best here, failed in other tests"
 DNSTunnel2026,not scored,"v3, both layers (AND)",SmoothFlow,tunnels,,,not testable: published names are masked
+GraphTunnel,yes,"v3, both layers (AND)","10 tools, 3 of them new",tunnels,0.9583,0.0038,target met
+GraphTunnel,yes,"v5, 24-hour count of never-repeated names","10 tools, 3 of them new",tunnels,1.0,0.0111,target missed (FPR limit 1%)

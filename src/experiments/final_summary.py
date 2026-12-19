@@ -67,6 +67,14 @@ def dnstunnel():
              "not testable: published names are masked"]]
 
 
+def graphtunnel():
+    a, b = read("blind_graphtunnel_summary_v3").set_index("rule"), read("blind_graphtunnel_summary_v5").set_index("method")
+    tools = "10 tools, 3 of them new"
+    return [["GraphTunnel", "yes", "v3, both layers (AND)", tools, "tunnels", a.loc["and", "tunnels_mean"], a.loc["and", "fpr_normal"], "target met"],
+            ["GraphTunnel", "yes", "v5, 24-hour count of never-repeated names", tools, "tunnels", b.loc["v5", "recorded"], b.loc["v5", "fpr_normal"],
+             "target missed (FPR limit 1%)"]]
+
+
 def v3_tools():
     s = read("v3_summary")
     s = s[(s["key"] == "suffix") & (s["method"] == "and")]
@@ -78,7 +86,7 @@ def v3_tools():
 
 
 def main():
-    b = pd.DataFrame(ufu() + korving() + bubnov() + tu() + dnstunnel(), columns=COLUMNS)
+    b = pd.DataFrame(ufu() + korving() + bubnov() + tu() + dnstunnel() + graphtunnel(), columns=COLUMNS)
     b.round(4).to_csv(OUT_DIR / "final_blind_tests.csv", index=False)
     v = v3_tools()
     v.round(4).to_csv(OUT_DIR / "final_v3_tools.csv", index=False)

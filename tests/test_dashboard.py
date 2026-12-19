@@ -31,7 +31,7 @@ def test_alert_page_shows_dry_run_banner():
 
 
 @pytest.mark.parametrize("page,text", [("Robust detectors", "Not a blind test"),
-                                       ("Final results", "v3 has no blind result"),
+                                       ("Final results", "missed its blind target by a little"),
                                        ("Final results", "Not a blind test"),
                                        ("Final results", "v4 is not adopted"),
                                        ("Conformal (policy C)", "exchangeable"),

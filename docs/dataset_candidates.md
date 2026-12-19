@@ -123,3 +123,5 @@ Nothing was downloaded or saved. GitHub metadata came from the public API; Mende
 | Kaggle, Daumel | to confirm | built from other pcaps, may overlap training data |
 
 No public set with word-based tunnels was found. A fair test needs both an attack set and long benign traffic.
+
+**Update 2026-12-19:** GraphTunnel was downloaded and used as the blind test of v5 and v3 ([protocol](blind_test_protocol_graphtunnel.md), [dataset](dataset_graphtunnel.md)); it is now seen. No licence requests are sent. Domainator remains unseen.

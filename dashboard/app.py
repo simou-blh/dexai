@@ -254,8 +254,9 @@ TEST_NAMES = {"cic_test": "CIC test", "ufu_matched": "UFU (41 characters)",
 
 def page_final():
     st.header("Final results (models frozen)")
-    st.warning("Detector v3 has no blind result: the published DNSTunnel2026 file contains masked numbers "
-               "instead of names, so nothing was scored. No blind test of a full detector met its target.")
+    st.warning("Detector v3 passed its first blind test (GraphTunnel: 23 of 24 fast laboratory tunnels, 0.38% false "
+               "positives). Detector v5, made for slow tunnels, missed its blind target by a little (1.11%, limit 1%). "
+               "The benign traffic of that test comes from a script, not from people.")
     st.subheader("Tests on independent data")
     b = table("final_blind_tests")
     if b is not None:
@@ -275,6 +276,20 @@ def page_final():
         st.caption("Target: 80% of tunnels alerted whichever network is missing, and a false-positive rate under 2%. "
                    "alerted_without_X = network X held out. Three tools have one or two tunnels. "
                    "Laboratory tunnels, nearly all fast; slow ones are often missed (SYNTHETIC test).")
+    st.subheader("Detector v5: slow tunnels made of ordinary words (SYNTHETIC)")
+    w = table("v5_summary_words")
+    if w is not None:
+        w = w[w["method"].isin(["v5", "count_rule"])].copy()
+        for c in ("alerted", "worst", "mean_fpr", "worst_fpr"):
+            w[c] = [f"{x:.2%}" if "fpr" in c else f"{x:.1%}" for x in w[c]]
+        st.dataframe(w.rename(columns={"net": "network_held_out"}), hide_index=True)
+        st.caption("Development test, not blind. Target: 24-hour tunnels, 95% alerted and under 1% false positives per source, "
+                   "domain and active hour.")
+    g = table("blind_graphtunnel_summary_v5")
+    if g is not None:
+        st.caption("Blind test on GraphTunnel. Only v5 was the candidate; the other rows are comparisons.")
+        st.dataframe(g[["method", "recorded", "words_1_per_min_24h", "words_1_per_10min_24h", "fpr_normal", "fpr_low", "fpr_high",
+                        "target_met"]].round(4), hide_index=True)
     st.subheader("Detector v4: slow tunnels made of ordinary words (SYNTHETIC)")
     st.warning("Target missed, v4 is not adopted. The plain count of distinct subdomains does better than v4, "
                "but it raises too many false alarms on the Tu campus network.")
