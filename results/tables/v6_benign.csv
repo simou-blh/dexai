@@ -1,0 +1,21 @@
+site,units,false_alarms,pairs_alerted,net,method
+CIC,2771,1,1,CIC,v6
+CIC,2771,3,2,CIC,v6_no_persistence
+CIC,2771,1,1,CIC,v6_no_whitelist
+CIC,2771,3,2,CIC,v5
+UFU,209797,356,10,UFU,v6
+UFU,209797,396,10,UFU,v6_no_persistence
+UFU,209797,628,17,UFU,v6_no_whitelist
+UFU,209797,254,10,UFU,v5
+Tu ALEXA,979,0,0,Tu,v6
+Tu daily,14604,6,1,Tu,v6
+Tu ALEXA,979,54,19,Tu,v6_no_persistence
+Tu daily,14604,36,11,Tu,v6_no_persistence
+Tu ALEXA,979,2,1,Tu,v6_no_whitelist
+Tu daily,14604,16,2,Tu,v6_no_whitelist
+Tu ALEXA,979,52,18,Tu,v5
+Tu daily,14604,41,18,Tu,v5
+GraphTunnel,2847,19,5,GraphTunnel,v6
+GraphTunnel,2847,257,232,GraphTunnel,v6_no_persistence
+GraphTunnel,2847,21,6,GraphTunnel,v6_no_whitelist
+GraphTunnel,2847,257,233,GraphTunnel,v5
