@@ -62,3 +62,7 @@ Not a blind test. Slow and word-based tunnels are SYNTHETIC. UFU benign traffic 
 | Kaggle, Daumel | to confirm | built from other pcaps, may overlap training data |
 
 Not suitable: DNSTunnel2026 (masked), LANL (anonymised names), User DNS Fingerprint (features only), DNS Threats (no times). No public set with word-based tunnels was found.
+
+## 9. Changes after approval
+- **Change 1 (2026-12-19, before any model was trained or any score seen).** The `shared_domain` cells of the hard set need 25 (client, domain) pairs whose domain is used by at least three clients in 24 h. UFU has only 6 such pairs, so the table builder stopped. The pairs are now reused with new start hours when there are fewer than 25. The UFU cells of `shared_domain` therefore rest on 6 pairs and say little; Tu has 2,825. The hard set is not part of Target B.
+- Precision of wording: an adversarial tunnel inside a real client's traffic counts as alerted only in an hour that does not alert without the tunnel.
