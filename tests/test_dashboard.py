@@ -70,5 +70,5 @@ def test_names_from_traffic_are_escaped(monkeypatch):
 def test_the_dashboard_stays_on_this_computer():
     config = (APP.parents[1] / ".streamlit" / "config.toml").read_text(encoding="utf-8")
     assert "gatherUsageStats = false" in config and 'address = "localhost"' in config
-    code = "".join(p.read_text(encoding="utf-8") for p in APP.parent.glob("*.py"))
+    code = "".join(p.read_text(encoding="utf-8") for p in [*APP.parent.glob("*.py"), *APP.parent.glob("assets/*")])
     assert "http://" not in code and "https://" not in code and "@import" not in code

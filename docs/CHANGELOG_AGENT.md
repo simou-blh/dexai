@@ -137,3 +137,6 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 
 ## Dashboard redesign, Live Monitor, host attribution (2026-12-19)
 - Seven-page dashboard, offline and local only. Live Monitor for recorded, uploaded or logged DNS names, scored by the frozen v3 and v6. Host attribution with text-only recommendations. Live capture script written but not run. No model file changed.
+
+## Animated dashboard background (2026-12-19)
+- DNS scene with three states behind every page, and a labelled DEMO switch. No model, protocol or capture file changed.

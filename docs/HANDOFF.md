@@ -257,3 +257,11 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - `src/live/watch.py` scores a log in the background. The first 24 recorded hours are the baseline of v6.
 - Host attribution: `src/response/attribution.py`, demonstration `python -m src.experiments.attribution_demo`. On development data, 5 of 6 placed tunnels were traced to the right host (the sixth, 16 fixed names, is a known miss), and 5 hosts without a placed tunnel were named too. This is a demonstration, not a test.
 - The own-traffic protocol advises against project work during the capture. The owner asked for this work. It ran offline, except for the push; the browser used to check the pages could not look up names. Any DNS names it caused stay in the capture and count as ordinary traffic.
+
+## 31. Animated background of the dashboard (2026-12-19)
+- `dashboard/background.py` chooses the state, `dashboard/assets/network_bg.js` draws it. The script is mounted with Streamlit components v2, because `components.html` is deprecated. One canvas, fixed behind the app, takes no clicks.
+- State: any MALICIOUS gives UNDER ATTACK, otherwise any REVIEW gives REVIEW NEEDED, otherwise SAFE. Without any decision the badge says NO DECISIONS YET, because no data is not the same as safe. The state covers all decisions of the chosen traffic; for a live log these are the last 72 hours.
+- The default traffic is the recorded demonstration, which contains tunnels, so the dashboard opens with UNDER ATTACK and the note "recorded traffic, not live".
+- REVIEW never shows data on the link to the attacker. No state shows a block. Coded names in the scene are made up (`.test`).
+- The requested reference file `dashboard/assets/network_bg_reference.html` was not found, so the scene was made from the written description.
+- Checked in headless Edge: seven pages in three states, gradual change, 30 frames a second, no frame in a hidden tab, one still picture with reduced motion. After a change to the script, restart the dashboard.

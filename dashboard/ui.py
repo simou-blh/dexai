@@ -10,7 +10,7 @@ MARK = {"MALICIOUS": "▲", "REVIEW": "◆", "BENIGN": "●"}       # a decision
 
 CSS = """
 <style>
-[data-testid="stAppViewContainer"] {
+[data-testid="stAppViewContainer"], #dexai-net-bg {
   background:
     radial-gradient(900px 600px at 12% -8%, rgba(51,140,237,.30), transparent 62%),
     radial-gradient(800px 620px at 96% 6%, rgba(152,135,239,.24), transparent 60%),
@@ -18,19 +18,32 @@ CSS = """
     #0b1020;
   background-attachment: fixed;
 }
+/* With the animated scene mounted, the app is transparent and the scene carries the same gradients. */
+html.dx-net .stApp, html.dx-net [data-testid="stAppViewContainer"], html.dx-net [data-testid="stMain"] { background: transparent; }
+#dexai-net-badge { position: fixed; top: 9px; transform: translateX(-50%); z-index: 999980; pointer-events: none; display: flex; gap: .55rem; align-items: baseline;
+  max-width: 56vw; padding: .2rem .85rem; border-radius: 999px; font: 400 .78rem/1.5 system-ui, "Segoe UI", sans-serif; white-space: nowrap; color: #eef2fb;
+  background: #131a2c; border: 1px solid var(--dx, #a3aec6); transition: border-color .9s, box-shadow .9s; }
+#dexai-net-badge strong { font-weight: 700; letter-spacing: .02em; }
+#dexai-net-badge span { color: #a3aec6; overflow: hidden; text-overflow: ellipsis; }
+#dexai-net-badge[data-state="SAFE"] { --dx: #0aac23; }
+#dexai-net-badge[data-state="REVIEW"] { --dx: #fbb315; background: #2b2619; }
+#dexai-net-badge[data-state="ATTACK"] { --dx: #dc3c3d; background: #3a1a26; animation: dx-pulse 1.8s ease-in-out infinite; }
+@keyframes dx-pulse { 50% { box-shadow: 0 0 0 5px rgba(220,60,61,.28), 0 0 22px rgba(220,60,61,.55); } }
+@media (prefers-reduced-motion: reduce) { #dexai-net-badge { animation: none !important; transition: none; } }
+@media (max-width: 900px) { #dexai-net-badge span { display: none; } }
 [data-testid="stHeader"] { background: transparent; }
 [data-testid="stSidebar"] {
-  background: rgba(16,23,42,.55);
-  backdrop-filter: blur(22px) saturate(140%);
+  background: rgba(16,23,42,.72);
+  backdrop-filter: blur(12px) saturate(140%);
   border-right: 1px solid rgba(255,255,255,.08);
 }
 .block-container { padding-top: 2.6rem; max-width: 1360px; }
 h1, h2, h3 { letter-spacing: -.01em; }
 [class*="st-key-glass"], .dx-card {
-  background: linear-gradient(140deg, rgba(255,255,255,.085), rgba(255,255,255,.03));
+  background: linear-gradient(140deg, rgba(255,255,255,.085), rgba(255,255,255,.03)), rgba(14,20,38,.62);
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 18px;
-  backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(2.5px) saturate(140%);
   box-shadow: 0 10px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
 }
 [class*="st-key-glass"] { padding: 1.1rem 1.25rem 1.2rem; }
@@ -43,14 +56,14 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .dx-hero p { color: #a3aec6; margin: .2rem 0 1rem; max-width: 75ch; }
 .dx-badge { display: inline-block; padding: .12rem .6rem; border-radius: 999px; font-size: .78rem; color: #eef2fb;
   border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); margin-right: .35rem; }
-[data-testid="stSidebar"] [data-testid="stRadio"], [data-testid="stSidebar"] [data-testid="stElementContainer"]:has([role="radiogroup"]) { width: 100% !important; }
-[data-testid="stSidebar"] [role="radiogroup"] { gap: 4px; width: 100%; }
-[data-testid="stSidebar"] [role="radiogroup"] > * { width: 100%; }
-[data-testid="stSidebar"] [role="radiogroup"] label { width: 100%; padding: .5rem .8rem; border-radius: 12px; border: 1px solid transparent; }
-[data-testid="stSidebar"] [role="radiogroup"] label :not(:has(p)):not(p):not(p *):not(input) { display: none; }
-[data-testid="stSidebar"] [role="radiogroup"] label:hover { background: rgba(255,255,255,.06); }
-[data-testid="stSidebar"] [role="radiogroup"] label:focus-within { outline: 2px solid #338ced; }
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+.st-key-page, .st-key-page [data-testid="stRadio"] { width: 100% !important; }
+.st-key-page [role="radiogroup"] { gap: 4px; width: 100%; }
+.st-key-page [role="radiogroup"] > * { width: 100%; }
+.st-key-page [role="radiogroup"] label { width: 100%; padding: .5rem .8rem; border-radius: 12px; border: 1px solid transparent; }
+.st-key-page [role="radiogroup"] label :not(:has(p)):not(p):not(p *):not(input) { display: none; }
+.st-key-page [role="radiogroup"] label:hover { background: rgba(255,255,255,.06); }
+.st-key-page [role="radiogroup"] label:focus-within { outline: 2px solid #338ced; }
+.st-key-page [role="radiogroup"] label:has(input:checked) {
   background: linear-gradient(90deg, rgba(51,140,237,.34), rgba(152,135,239,.20)); border-color: rgba(255,255,255,.16); }
 [data-testid="stExpander"] details { border-radius: 14px; background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
 </style>

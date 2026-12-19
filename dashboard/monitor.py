@@ -127,13 +127,28 @@ def source(page):
         if not labels:
             st.info("There is no live log. Do not start one while the 48-hour capture runs: both use the same Windows tool.")
             return pick, None
-        status, v = live(st.selectbox("Source", labels, key=f"label_{page}"))
+        kept = st.session_state.get("label")
+        label = st.selectbox("Source", labels, key=f"label_{page}", index=labels.index(kept) if kept in labels else 0)
+        st.session_state["label"] = label
+        status, v = live(label)
         if status is None:
             st.info("This log has not been scored yet. Start the scorer: `python -m src.live.watch <label>`.")
         else:
             last = datetime.fromtimestamp(status["last_query"], timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if status.get("last_query") else "none"
             st.caption(f"Last query {last}. Scored {status['scored_at']}. Baseline of v6: {status['baseline_hours']} of {status['baseline_needed']} hours.")
         return pick, v
+
+
+def latest():
+    """({decision: number}, name) of the traffic chosen on the two pages, for the scene behind the dashboard. Draws nothing."""
+    pick = st.session_state.get("source", DEMO)
+    if pick == LIVE:
+        labels = log.labels()
+        label = st.session_state.get("label") or (labels[0] if labels else None)
+        f = log.folder(label) / "status.json" if label else None
+        return (json.loads(f.read_text(encoding="utf-8"))["decisions"], f"live log {label}") if f and f.exists() else (None, "live log")
+    v = st.session_state.get("upload") if pick == UPLOAD else demo()
+    return {d: total(v, d) for d in ui.MARK} if v else None, "uploaded file" if pick == UPLOAD else "recorded traffic, not live"
 
 
 def total(v, decision):

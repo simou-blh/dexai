@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st
 
-from dashboard import home, monitor, study, ui
+from dashboard import background, home, monitor, study, ui
 
 PAGES = {"Overview": home.page_overview, "Live Monitor": monitor.page_live, "Alerts & Hosts": monitor.page_alerts, "Explainability": study.page_explainability,
          "Reliability": study.page_reliability, "Results": study.page_results, "About": home.page_about}
@@ -25,10 +25,12 @@ def main():
     with st.sidebar:
         st.markdown("## DEXAI")
         st.caption("DNS exfiltration detection, research prototype")
-        choice = st.radio("Page", list(PAGES), label_visibility="collapsed")
+        choice = st.radio("Page", list(PAGES), label_visibility="collapsed", key="page")
         st.divider()
+        slot = background.switch()
         st.caption("Dry-run only. Nothing is blocked. Models v3, v5 and v6 are frozen.")
     PAGES[choice]()
+    background.mount(slot)
 
 
 main()
