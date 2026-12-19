@@ -1,0 +1,210 @@
+{
+  "inner_seeds": [
+    42,
+    43,
+    44
+  ],
+  "configs": [
+    "24 h, m=1",
+    "24 h, m=2",
+    "24 h, m=3",
+    "any h, m=1",
+    "any h, m=2",
+    "any h, m=3",
+    "logreg",
+    "xgboost"
+  ],
+  "outer": {
+    "iodine": {
+      "CIC": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00828,
+        "passed": true
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.0086,
+        "passed": true
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00178,
+        "passed": true
+      }
+    },
+    "dns2tcp": {
+      "CIC": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.0016,
+        "passed": true
+      },
+      "UFU": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.0016,
+        "passed": true
+      },
+      "Tu": {
+        "config": 2,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00176,
+        "passed": true
+      }
+    },
+    "dnscat2": {
+      "CIC": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00828,
+        "passed": true
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.0086,
+        "passed": true
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00178,
+        "passed": true
+      }
+    },
+    "DNSExfiltrator": {
+      "CIC": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00828,
+        "passed": true
+      },
+      "UFU": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.0086,
+        "passed": true
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00178,
+        "passed": true
+      }
+    },
+    "cobaltstrike": {
+      "CIC": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00828,
+        "passed": true
+      },
+      "UFU": {
+        "config": 7,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00859,
+        "passed": true
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00178,
+        "passed": true
+      }
+    },
+    "dnsshell": {
+      "CIC": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00828,
+        "passed": true
+      },
+      "UFU": {
+        "config": 7,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00859,
+        "passed": true
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00178,
+        "passed": true
+      }
+    },
+    "ozymandns": {
+      "CIC": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00828,
+        "passed": true
+      },
+      "UFU": {
+        "config": 7,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00859,
+        "passed": true
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00178,
+        "passed": true
+      }
+    },
+    "det": {
+      "CIC": {
+        "config": 0,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00828,
+        "passed": true
+      },
+      "UFU": {
+        "config": 7,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00857,
+        "passed": true
+      },
+      "Tu": {
+        "config": 1,
+        "worst_tool": 1.0,
+        "mean": 1.0,
+        "worst_fpr": 0.00178,
+        "passed": true
+      }
+    }
+  },
+  "final": {
+    "config": 0,
+    "worst_tool": 1.0,
+    "mean": 1.0,
+    "worst_fpr": 0.00828,
+    "passed": true
+  }
+}
