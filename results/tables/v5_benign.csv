@@ -1,0 +1,641 @@
+seed,held_out,net,method,site,units,false_alarms,pairs_alerted,days
+42,iodine,CIC,v5,CIC,2771,3,2,0.71
+42,iodine,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+42,iodine,CIC,raw,CIC,2771,0,0,0.71
+42,iodine,CIC,count_rule,CIC,2771,0,0,0.71
+42,iodine,UFU,v5,UFU,209797,254,10,8.25
+42,iodine,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+42,iodine,UFU,raw,UFU,209797,369,13,8.25
+42,iodine,UFU,count_rule,UFU,209797,594,15,8.25
+42,iodine,Tu,v5,Tu daily,14604,20,6,1.17
+42,iodine,Tu,v5,Tu ALEXA,979,5,3,0.21
+42,iodine,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+42,iodine,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+42,iodine,Tu,raw,Tu daily,14604,116,34,1.17
+42,iodine,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,iodine,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,iodine,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+42,dns2tcp,CIC,v5,CIC,2771,0,0,0.71
+42,dns2tcp,CIC,v5_no_whitelist,CIC,2771,0,0,0.71
+42,dns2tcp,CIC,raw,CIC,2771,0,0,0.71
+42,dns2tcp,CIC,count_rule,CIC,2771,0,0,0.71
+42,dns2tcp,UFU,v5,UFU,209797,246,8,8.25
+42,dns2tcp,UFU,v5_no_whitelist,UFU,209797,373,13,8.25
+42,dns2tcp,UFU,raw,UFU,209797,369,13,8.25
+42,dns2tcp,UFU,count_rule,UFU,209797,594,15,8.25
+42,dns2tcp,Tu,v5,Tu daily,14604,15,3,1.17
+42,dns2tcp,Tu,v5,Tu ALEXA,979,0,0,0.21
+42,dns2tcp,Tu,v5_no_whitelist,Tu daily,14604,15,3,1.17
+42,dns2tcp,Tu,v5_no_whitelist,Tu ALEXA,979,0,0,0.21
+42,dns2tcp,Tu,raw,Tu daily,14604,116,34,1.17
+42,dns2tcp,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,dns2tcp,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,dns2tcp,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+42,dnscat2,CIC,v5,CIC,2771,3,2,0.71
+42,dnscat2,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+42,dnscat2,CIC,raw,CIC,2771,0,0,0.71
+42,dnscat2,CIC,count_rule,CIC,2771,0,0,0.71
+42,dnscat2,UFU,v5,UFU,209797,254,10,8.25
+42,dnscat2,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+42,dnscat2,UFU,raw,UFU,209797,369,13,8.25
+42,dnscat2,UFU,count_rule,UFU,209797,594,15,8.25
+42,dnscat2,Tu,v5,Tu daily,14604,20,6,1.17
+42,dnscat2,Tu,v5,Tu ALEXA,979,5,3,0.21
+42,dnscat2,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+42,dnscat2,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+42,dnscat2,Tu,raw,Tu daily,14604,116,34,1.17
+42,dnscat2,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,dnscat2,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,dnscat2,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+42,DNSExfiltrator,CIC,v5,CIC,2771,3,2,0.71
+42,DNSExfiltrator,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+42,DNSExfiltrator,CIC,raw,CIC,2771,0,0,0.71
+42,DNSExfiltrator,CIC,count_rule,CIC,2771,0,0,0.71
+42,DNSExfiltrator,UFU,v5,UFU,209797,254,10,8.25
+42,DNSExfiltrator,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+42,DNSExfiltrator,UFU,raw,UFU,209797,369,13,8.25
+42,DNSExfiltrator,UFU,count_rule,UFU,209797,594,15,8.25
+42,DNSExfiltrator,Tu,v5,Tu daily,14604,20,6,1.17
+42,DNSExfiltrator,Tu,v5,Tu ALEXA,979,5,3,0.21
+42,DNSExfiltrator,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+42,DNSExfiltrator,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+42,DNSExfiltrator,Tu,raw,Tu daily,14604,116,34,1.17
+42,DNSExfiltrator,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,DNSExfiltrator,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,DNSExfiltrator,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+42,cobaltstrike,CIC,v5,CIC,2771,3,2,0.71
+42,cobaltstrike,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+42,cobaltstrike,CIC,raw,CIC,2771,0,0,0.71
+42,cobaltstrike,CIC,count_rule,CIC,2771,0,0,0.71
+42,cobaltstrike,UFU,v5,UFU,209797,248,10,8.25
+42,cobaltstrike,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+42,cobaltstrike,UFU,raw,UFU,209797,369,13,8.25
+42,cobaltstrike,UFU,count_rule,UFU,209797,594,15,8.25
+42,cobaltstrike,Tu,v5,Tu daily,14604,20,6,1.17
+42,cobaltstrike,Tu,v5,Tu ALEXA,979,5,3,0.21
+42,cobaltstrike,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+42,cobaltstrike,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+42,cobaltstrike,Tu,raw,Tu daily,14604,116,34,1.17
+42,cobaltstrike,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,cobaltstrike,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,cobaltstrike,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+42,dnsshell,CIC,v5,CIC,2771,3,2,0.71
+42,dnsshell,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+42,dnsshell,CIC,raw,CIC,2771,0,0,0.71
+42,dnsshell,CIC,count_rule,CIC,2771,0,0,0.71
+42,dnsshell,UFU,v5,UFU,209797,248,10,8.25
+42,dnsshell,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+42,dnsshell,UFU,raw,UFU,209797,369,13,8.25
+42,dnsshell,UFU,count_rule,UFU,209797,594,15,8.25
+42,dnsshell,Tu,v5,Tu daily,14604,20,6,1.17
+42,dnsshell,Tu,v5,Tu ALEXA,979,5,3,0.21
+42,dnsshell,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+42,dnsshell,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+42,dnsshell,Tu,raw,Tu daily,14604,116,34,1.17
+42,dnsshell,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,dnsshell,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,dnsshell,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+42,ozymandns,CIC,v5,CIC,2771,3,2,0.71
+42,ozymandns,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+42,ozymandns,CIC,raw,CIC,2771,0,0,0.71
+42,ozymandns,CIC,count_rule,CIC,2771,0,0,0.71
+42,ozymandns,UFU,v5,UFU,209797,248,10,8.25
+42,ozymandns,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+42,ozymandns,UFU,raw,UFU,209797,369,13,8.25
+42,ozymandns,UFU,count_rule,UFU,209797,594,15,8.25
+42,ozymandns,Tu,v5,Tu daily,14604,20,6,1.17
+42,ozymandns,Tu,v5,Tu ALEXA,979,5,3,0.21
+42,ozymandns,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+42,ozymandns,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+42,ozymandns,Tu,raw,Tu daily,14604,116,34,1.17
+42,ozymandns,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,ozymandns,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,ozymandns,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+42,det,CIC,v5,CIC,2771,3,2,0.71
+42,det,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+42,det,CIC,raw,CIC,2771,0,0,0.71
+42,det,CIC,count_rule,CIC,2771,0,0,0.71
+42,det,UFU,v5,UFU,209797,248,10,8.25
+42,det,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+42,det,UFU,raw,UFU,209797,369,13,8.25
+42,det,UFU,count_rule,UFU,209797,594,15,8.25
+42,det,Tu,v5,Tu daily,14604,20,6,1.17
+42,det,Tu,v5,Tu ALEXA,979,5,3,0.21
+42,det,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+42,det,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+42,det,Tu,raw,Tu daily,14604,116,34,1.17
+42,det,Tu,raw,Tu ALEXA,979,514,128,0.21
+42,det,Tu,count_rule,Tu daily,14604,2052,301,1.17
+42,det,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,iodine,CIC,v5,CIC,2771,3,2,0.71
+43,iodine,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+43,iodine,CIC,raw,CIC,2771,0,0,0.71
+43,iodine,CIC,count_rule,CIC,2771,0,0,0.71
+43,iodine,UFU,v5,UFU,209797,254,10,8.25
+43,iodine,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+43,iodine,UFU,raw,UFU,209797,369,13,8.25
+43,iodine,UFU,count_rule,UFU,209797,594,15,8.25
+43,iodine,Tu,v5,Tu daily,14604,20,6,1.17
+43,iodine,Tu,v5,Tu ALEXA,979,5,3,0.21
+43,iodine,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+43,iodine,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+43,iodine,Tu,raw,Tu daily,14604,116,34,1.17
+43,iodine,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,iodine,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,iodine,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,dns2tcp,CIC,v5,CIC,2771,0,0,0.71
+43,dns2tcp,CIC,v5_no_whitelist,CIC,2771,0,0,0.71
+43,dns2tcp,CIC,raw,CIC,2771,0,0,0.71
+43,dns2tcp,CIC,count_rule,CIC,2771,0,0,0.71
+43,dns2tcp,UFU,v5,UFU,209797,246,8,8.25
+43,dns2tcp,UFU,v5_no_whitelist,UFU,209797,373,13,8.25
+43,dns2tcp,UFU,raw,UFU,209797,369,13,8.25
+43,dns2tcp,UFU,count_rule,UFU,209797,594,15,8.25
+43,dns2tcp,Tu,v5,Tu daily,14604,15,3,1.17
+43,dns2tcp,Tu,v5,Tu ALEXA,979,0,0,0.21
+43,dns2tcp,Tu,v5_no_whitelist,Tu daily,14604,15,3,1.17
+43,dns2tcp,Tu,v5_no_whitelist,Tu ALEXA,979,0,0,0.21
+43,dns2tcp,Tu,raw,Tu daily,14604,116,34,1.17
+43,dns2tcp,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,dns2tcp,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,dns2tcp,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,dnscat2,CIC,v5,CIC,2771,3,2,0.71
+43,dnscat2,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+43,dnscat2,CIC,raw,CIC,2771,0,0,0.71
+43,dnscat2,CIC,count_rule,CIC,2771,0,0,0.71
+43,dnscat2,UFU,v5,UFU,209797,254,10,8.25
+43,dnscat2,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+43,dnscat2,UFU,raw,UFU,209797,369,13,8.25
+43,dnscat2,UFU,count_rule,UFU,209797,594,15,8.25
+43,dnscat2,Tu,v5,Tu daily,14604,20,6,1.17
+43,dnscat2,Tu,v5,Tu ALEXA,979,5,3,0.21
+43,dnscat2,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+43,dnscat2,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+43,dnscat2,Tu,raw,Tu daily,14604,116,34,1.17
+43,dnscat2,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,dnscat2,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,dnscat2,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,DNSExfiltrator,CIC,v5,CIC,2771,3,2,0.71
+43,DNSExfiltrator,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+43,DNSExfiltrator,CIC,raw,CIC,2771,0,0,0.71
+43,DNSExfiltrator,CIC,count_rule,CIC,2771,0,0,0.71
+43,DNSExfiltrator,UFU,v5,UFU,209797,254,10,8.25
+43,DNSExfiltrator,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+43,DNSExfiltrator,UFU,raw,UFU,209797,369,13,8.25
+43,DNSExfiltrator,UFU,count_rule,UFU,209797,594,15,8.25
+43,DNSExfiltrator,Tu,v5,Tu daily,14604,20,6,1.17
+43,DNSExfiltrator,Tu,v5,Tu ALEXA,979,5,3,0.21
+43,DNSExfiltrator,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+43,DNSExfiltrator,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+43,DNSExfiltrator,Tu,raw,Tu daily,14604,116,34,1.17
+43,DNSExfiltrator,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,DNSExfiltrator,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,DNSExfiltrator,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,cobaltstrike,CIC,v5,CIC,2771,3,2,0.71
+43,cobaltstrike,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+43,cobaltstrike,CIC,raw,CIC,2771,0,0,0.71
+43,cobaltstrike,CIC,count_rule,CIC,2771,0,0,0.71
+43,cobaltstrike,UFU,v5,UFU,209797,250,10,8.25
+43,cobaltstrike,UFU,v5_no_whitelist,UFU,209797,377,15,8.25
+43,cobaltstrike,UFU,raw,UFU,209797,369,13,8.25
+43,cobaltstrike,UFU,count_rule,UFU,209797,594,15,8.25
+43,cobaltstrike,Tu,v5,Tu daily,14604,20,6,1.17
+43,cobaltstrike,Tu,v5,Tu ALEXA,979,5,3,0.21
+43,cobaltstrike,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+43,cobaltstrike,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+43,cobaltstrike,Tu,raw,Tu daily,14604,116,34,1.17
+43,cobaltstrike,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,cobaltstrike,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,cobaltstrike,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,dnsshell,CIC,v5,CIC,2771,3,2,0.71
+43,dnsshell,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+43,dnsshell,CIC,raw,CIC,2771,0,0,0.71
+43,dnsshell,CIC,count_rule,CIC,2771,0,0,0.71
+43,dnsshell,UFU,v5,UFU,209797,248,10,8.25
+43,dnsshell,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+43,dnsshell,UFU,raw,UFU,209797,369,13,8.25
+43,dnsshell,UFU,count_rule,UFU,209797,594,15,8.25
+43,dnsshell,Tu,v5,Tu daily,14604,20,6,1.17
+43,dnsshell,Tu,v5,Tu ALEXA,979,5,3,0.21
+43,dnsshell,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+43,dnsshell,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+43,dnsshell,Tu,raw,Tu daily,14604,116,34,1.17
+43,dnsshell,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,dnsshell,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,dnsshell,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,ozymandns,CIC,v5,CIC,2771,3,2,0.71
+43,ozymandns,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+43,ozymandns,CIC,raw,CIC,2771,0,0,0.71
+43,ozymandns,CIC,count_rule,CIC,2771,0,0,0.71
+43,ozymandns,UFU,v5,UFU,209797,248,10,8.25
+43,ozymandns,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+43,ozymandns,UFU,raw,UFU,209797,369,13,8.25
+43,ozymandns,UFU,count_rule,UFU,209797,594,15,8.25
+43,ozymandns,Tu,v5,Tu daily,14604,20,6,1.17
+43,ozymandns,Tu,v5,Tu ALEXA,979,5,3,0.21
+43,ozymandns,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+43,ozymandns,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+43,ozymandns,Tu,raw,Tu daily,14604,116,34,1.17
+43,ozymandns,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,ozymandns,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,ozymandns,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+43,det,CIC,v5,CIC,2771,3,2,0.71
+43,det,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+43,det,CIC,raw,CIC,2771,0,0,0.71
+43,det,CIC,count_rule,CIC,2771,0,0,0.71
+43,det,UFU,v5,UFU,209797,248,10,8.25
+43,det,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+43,det,UFU,raw,UFU,209797,369,13,8.25
+43,det,UFU,count_rule,UFU,209797,594,15,8.25
+43,det,Tu,v5,Tu daily,14604,20,6,1.17
+43,det,Tu,v5,Tu ALEXA,979,5,3,0.21
+43,det,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+43,det,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+43,det,Tu,raw,Tu daily,14604,116,34,1.17
+43,det,Tu,raw,Tu ALEXA,979,514,128,0.21
+43,det,Tu,count_rule,Tu daily,14604,2052,301,1.17
+43,det,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,iodine,CIC,v5,CIC,2771,3,2,0.71
+44,iodine,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+44,iodine,CIC,raw,CIC,2771,0,0,0.71
+44,iodine,CIC,count_rule,CIC,2771,0,0,0.71
+44,iodine,UFU,v5,UFU,209797,254,10,8.25
+44,iodine,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+44,iodine,UFU,raw,UFU,209797,369,13,8.25
+44,iodine,UFU,count_rule,UFU,209797,594,15,8.25
+44,iodine,Tu,v5,Tu daily,14604,20,6,1.17
+44,iodine,Tu,v5,Tu ALEXA,979,5,3,0.21
+44,iodine,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+44,iodine,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+44,iodine,Tu,raw,Tu daily,14604,116,34,1.17
+44,iodine,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,iodine,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,iodine,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,dns2tcp,CIC,v5,CIC,2771,0,0,0.71
+44,dns2tcp,CIC,v5_no_whitelist,CIC,2771,0,0,0.71
+44,dns2tcp,CIC,raw,CIC,2771,0,0,0.71
+44,dns2tcp,CIC,count_rule,CIC,2771,0,0,0.71
+44,dns2tcp,UFU,v5,UFU,209797,246,8,8.25
+44,dns2tcp,UFU,v5_no_whitelist,UFU,209797,373,13,8.25
+44,dns2tcp,UFU,raw,UFU,209797,369,13,8.25
+44,dns2tcp,UFU,count_rule,UFU,209797,594,15,8.25
+44,dns2tcp,Tu,v5,Tu daily,14604,15,3,1.17
+44,dns2tcp,Tu,v5,Tu ALEXA,979,0,0,0.21
+44,dns2tcp,Tu,v5_no_whitelist,Tu daily,14604,15,3,1.17
+44,dns2tcp,Tu,v5_no_whitelist,Tu ALEXA,979,0,0,0.21
+44,dns2tcp,Tu,raw,Tu daily,14604,116,34,1.17
+44,dns2tcp,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,dns2tcp,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,dns2tcp,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,dnscat2,CIC,v5,CIC,2771,3,2,0.71
+44,dnscat2,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+44,dnscat2,CIC,raw,CIC,2771,0,0,0.71
+44,dnscat2,CIC,count_rule,CIC,2771,0,0,0.71
+44,dnscat2,UFU,v5,UFU,209797,254,10,8.25
+44,dnscat2,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+44,dnscat2,UFU,raw,UFU,209797,369,13,8.25
+44,dnscat2,UFU,count_rule,UFU,209797,594,15,8.25
+44,dnscat2,Tu,v5,Tu daily,14604,20,6,1.17
+44,dnscat2,Tu,v5,Tu ALEXA,979,5,3,0.21
+44,dnscat2,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+44,dnscat2,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+44,dnscat2,Tu,raw,Tu daily,14604,116,34,1.17
+44,dnscat2,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,dnscat2,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,dnscat2,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,DNSExfiltrator,CIC,v5,CIC,2771,3,2,0.71
+44,DNSExfiltrator,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+44,DNSExfiltrator,CIC,raw,CIC,2771,0,0,0.71
+44,DNSExfiltrator,CIC,count_rule,CIC,2771,0,0,0.71
+44,DNSExfiltrator,UFU,v5,UFU,209797,254,10,8.25
+44,DNSExfiltrator,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+44,DNSExfiltrator,UFU,raw,UFU,209797,369,13,8.25
+44,DNSExfiltrator,UFU,count_rule,UFU,209797,594,15,8.25
+44,DNSExfiltrator,Tu,v5,Tu daily,14604,20,6,1.17
+44,DNSExfiltrator,Tu,v5,Tu ALEXA,979,5,3,0.21
+44,DNSExfiltrator,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+44,DNSExfiltrator,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+44,DNSExfiltrator,Tu,raw,Tu daily,14604,116,34,1.17
+44,DNSExfiltrator,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,DNSExfiltrator,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,DNSExfiltrator,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,cobaltstrike,CIC,v5,CIC,2771,3,2,0.71
+44,cobaltstrike,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+44,cobaltstrike,CIC,raw,CIC,2771,0,0,0.71
+44,cobaltstrike,CIC,count_rule,CIC,2771,0,0,0.71
+44,cobaltstrike,UFU,v5,UFU,209797,248,10,8.25
+44,cobaltstrike,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+44,cobaltstrike,UFU,raw,UFU,209797,369,13,8.25
+44,cobaltstrike,UFU,count_rule,UFU,209797,594,15,8.25
+44,cobaltstrike,Tu,v5,Tu daily,14604,20,6,1.17
+44,cobaltstrike,Tu,v5,Tu ALEXA,979,5,3,0.21
+44,cobaltstrike,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+44,cobaltstrike,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+44,cobaltstrike,Tu,raw,Tu daily,14604,116,34,1.17
+44,cobaltstrike,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,cobaltstrike,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,cobaltstrike,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,dnsshell,CIC,v5,CIC,2771,3,2,0.71
+44,dnsshell,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+44,dnsshell,CIC,raw,CIC,2771,0,0,0.71
+44,dnsshell,CIC,count_rule,CIC,2771,0,0,0.71
+44,dnsshell,UFU,v5,UFU,209797,248,10,8.25
+44,dnsshell,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+44,dnsshell,UFU,raw,UFU,209797,369,13,8.25
+44,dnsshell,UFU,count_rule,UFU,209797,594,15,8.25
+44,dnsshell,Tu,v5,Tu daily,14604,20,6,1.17
+44,dnsshell,Tu,v5,Tu ALEXA,979,5,3,0.21
+44,dnsshell,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+44,dnsshell,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+44,dnsshell,Tu,raw,Tu daily,14604,116,34,1.17
+44,dnsshell,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,dnsshell,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,dnsshell,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,ozymandns,CIC,v5,CIC,2771,3,2,0.71
+44,ozymandns,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+44,ozymandns,CIC,raw,CIC,2771,0,0,0.71
+44,ozymandns,CIC,count_rule,CIC,2771,0,0,0.71
+44,ozymandns,UFU,v5,UFU,209797,248,10,8.25
+44,ozymandns,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+44,ozymandns,UFU,raw,UFU,209797,369,13,8.25
+44,ozymandns,UFU,count_rule,UFU,209797,594,15,8.25
+44,ozymandns,Tu,v5,Tu daily,14604,20,6,1.17
+44,ozymandns,Tu,v5,Tu ALEXA,979,5,3,0.21
+44,ozymandns,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+44,ozymandns,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+44,ozymandns,Tu,raw,Tu daily,14604,116,34,1.17
+44,ozymandns,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,ozymandns,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,ozymandns,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+44,det,CIC,v5,CIC,2771,3,2,0.71
+44,det,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+44,det,CIC,raw,CIC,2771,0,0,0.71
+44,det,CIC,count_rule,CIC,2771,0,0,0.71
+44,det,UFU,v5,UFU,209797,248,10,8.25
+44,det,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+44,det,UFU,raw,UFU,209797,369,13,8.25
+44,det,UFU,count_rule,UFU,209797,594,15,8.25
+44,det,Tu,v5,Tu daily,14604,20,6,1.17
+44,det,Tu,v5,Tu ALEXA,979,5,3,0.21
+44,det,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+44,det,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+44,det,Tu,raw,Tu daily,14604,116,34,1.17
+44,det,Tu,raw,Tu ALEXA,979,514,128,0.21
+44,det,Tu,count_rule,Tu daily,14604,2052,301,1.17
+44,det,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,iodine,CIC,v5,CIC,2771,3,2,0.71
+45,iodine,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+45,iodine,CIC,raw,CIC,2771,0,0,0.71
+45,iodine,CIC,count_rule,CIC,2771,0,0,0.71
+45,iodine,UFU,v5,UFU,209797,254,10,8.25
+45,iodine,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+45,iodine,UFU,raw,UFU,209797,369,13,8.25
+45,iodine,UFU,count_rule,UFU,209797,594,15,8.25
+45,iodine,Tu,v5,Tu daily,14604,20,6,1.17
+45,iodine,Tu,v5,Tu ALEXA,979,5,3,0.21
+45,iodine,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+45,iodine,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+45,iodine,Tu,raw,Tu daily,14604,116,34,1.17
+45,iodine,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,iodine,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,iodine,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,dns2tcp,CIC,v5,CIC,2771,0,0,0.71
+45,dns2tcp,CIC,v5_no_whitelist,CIC,2771,0,0,0.71
+45,dns2tcp,CIC,raw,CIC,2771,0,0,0.71
+45,dns2tcp,CIC,count_rule,CIC,2771,0,0,0.71
+45,dns2tcp,UFU,v5,UFU,209797,246,8,8.25
+45,dns2tcp,UFU,v5_no_whitelist,UFU,209797,373,13,8.25
+45,dns2tcp,UFU,raw,UFU,209797,369,13,8.25
+45,dns2tcp,UFU,count_rule,UFU,209797,594,15,8.25
+45,dns2tcp,Tu,v5,Tu daily,14604,15,3,1.17
+45,dns2tcp,Tu,v5,Tu ALEXA,979,0,0,0.21
+45,dns2tcp,Tu,v5_no_whitelist,Tu daily,14604,15,3,1.17
+45,dns2tcp,Tu,v5_no_whitelist,Tu ALEXA,979,0,0,0.21
+45,dns2tcp,Tu,raw,Tu daily,14604,116,34,1.17
+45,dns2tcp,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,dns2tcp,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,dns2tcp,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,dnscat2,CIC,v5,CIC,2771,3,2,0.71
+45,dnscat2,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+45,dnscat2,CIC,raw,CIC,2771,0,0,0.71
+45,dnscat2,CIC,count_rule,CIC,2771,0,0,0.71
+45,dnscat2,UFU,v5,UFU,209797,254,10,8.25
+45,dnscat2,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+45,dnscat2,UFU,raw,UFU,209797,369,13,8.25
+45,dnscat2,UFU,count_rule,UFU,209797,594,15,8.25
+45,dnscat2,Tu,v5,Tu daily,14604,20,6,1.17
+45,dnscat2,Tu,v5,Tu ALEXA,979,5,3,0.21
+45,dnscat2,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+45,dnscat2,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+45,dnscat2,Tu,raw,Tu daily,14604,116,34,1.17
+45,dnscat2,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,dnscat2,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,dnscat2,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,DNSExfiltrator,CIC,v5,CIC,2771,3,2,0.71
+45,DNSExfiltrator,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+45,DNSExfiltrator,CIC,raw,CIC,2771,0,0,0.71
+45,DNSExfiltrator,CIC,count_rule,CIC,2771,0,0,0.71
+45,DNSExfiltrator,UFU,v5,UFU,209797,254,10,8.25
+45,DNSExfiltrator,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+45,DNSExfiltrator,UFU,raw,UFU,209797,369,13,8.25
+45,DNSExfiltrator,UFU,count_rule,UFU,209797,594,15,8.25
+45,DNSExfiltrator,Tu,v5,Tu daily,14604,20,6,1.17
+45,DNSExfiltrator,Tu,v5,Tu ALEXA,979,5,3,0.21
+45,DNSExfiltrator,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+45,DNSExfiltrator,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+45,DNSExfiltrator,Tu,raw,Tu daily,14604,116,34,1.17
+45,DNSExfiltrator,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,DNSExfiltrator,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,DNSExfiltrator,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,cobaltstrike,CIC,v5,CIC,2771,3,2,0.71
+45,cobaltstrike,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+45,cobaltstrike,CIC,raw,CIC,2771,0,0,0.71
+45,cobaltstrike,CIC,count_rule,CIC,2771,0,0,0.71
+45,cobaltstrike,UFU,v5,UFU,209797,248,10,8.25
+45,cobaltstrike,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+45,cobaltstrike,UFU,raw,UFU,209797,369,13,8.25
+45,cobaltstrike,UFU,count_rule,UFU,209797,594,15,8.25
+45,cobaltstrike,Tu,v5,Tu daily,14604,20,6,1.17
+45,cobaltstrike,Tu,v5,Tu ALEXA,979,5,3,0.21
+45,cobaltstrike,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+45,cobaltstrike,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+45,cobaltstrike,Tu,raw,Tu daily,14604,116,34,1.17
+45,cobaltstrike,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,cobaltstrike,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,cobaltstrike,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,dnsshell,CIC,v5,CIC,2771,3,2,0.71
+45,dnsshell,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+45,dnsshell,CIC,raw,CIC,2771,0,0,0.71
+45,dnsshell,CIC,count_rule,CIC,2771,0,0,0.71
+45,dnsshell,UFU,v5,UFU,209797,248,10,8.25
+45,dnsshell,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+45,dnsshell,UFU,raw,UFU,209797,369,13,8.25
+45,dnsshell,UFU,count_rule,UFU,209797,594,15,8.25
+45,dnsshell,Tu,v5,Tu daily,14604,20,6,1.17
+45,dnsshell,Tu,v5,Tu ALEXA,979,5,3,0.21
+45,dnsshell,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+45,dnsshell,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+45,dnsshell,Tu,raw,Tu daily,14604,116,34,1.17
+45,dnsshell,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,dnsshell,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,dnsshell,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,ozymandns,CIC,v5,CIC,2771,3,2,0.71
+45,ozymandns,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+45,ozymandns,CIC,raw,CIC,2771,0,0,0.71
+45,ozymandns,CIC,count_rule,CIC,2771,0,0,0.71
+45,ozymandns,UFU,v5,UFU,209797,248,10,8.25
+45,ozymandns,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+45,ozymandns,UFU,raw,UFU,209797,369,13,8.25
+45,ozymandns,UFU,count_rule,UFU,209797,594,15,8.25
+45,ozymandns,Tu,v5,Tu daily,14604,20,6,1.17
+45,ozymandns,Tu,v5,Tu ALEXA,979,5,3,0.21
+45,ozymandns,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+45,ozymandns,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+45,ozymandns,Tu,raw,Tu daily,14604,116,34,1.17
+45,ozymandns,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,ozymandns,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,ozymandns,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+45,det,CIC,v5,CIC,2771,3,2,0.71
+45,det,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+45,det,CIC,raw,CIC,2771,0,0,0.71
+45,det,CIC,count_rule,CIC,2771,0,0,0.71
+45,det,UFU,v5,UFU,209797,248,10,8.25
+45,det,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+45,det,UFU,raw,UFU,209797,369,13,8.25
+45,det,UFU,count_rule,UFU,209797,594,15,8.25
+45,det,Tu,v5,Tu daily,14604,20,6,1.17
+45,det,Tu,v5,Tu ALEXA,979,5,3,0.21
+45,det,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+45,det,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+45,det,Tu,raw,Tu daily,14604,116,34,1.17
+45,det,Tu,raw,Tu ALEXA,979,514,128,0.21
+45,det,Tu,count_rule,Tu daily,14604,2052,301,1.17
+45,det,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,iodine,CIC,v5,CIC,2771,3,2,0.71
+46,iodine,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+46,iodine,CIC,raw,CIC,2771,0,0,0.71
+46,iodine,CIC,count_rule,CIC,2771,0,0,0.71
+46,iodine,UFU,v5,UFU,209797,254,10,8.25
+46,iodine,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+46,iodine,UFU,raw,UFU,209797,369,13,8.25
+46,iodine,UFU,count_rule,UFU,209797,594,15,8.25
+46,iodine,Tu,v5,Tu daily,14604,20,6,1.17
+46,iodine,Tu,v5,Tu ALEXA,979,5,3,0.21
+46,iodine,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+46,iodine,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+46,iodine,Tu,raw,Tu daily,14604,116,34,1.17
+46,iodine,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,iodine,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,iodine,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,dns2tcp,CIC,v5,CIC,2771,0,0,0.71
+46,dns2tcp,CIC,v5_no_whitelist,CIC,2771,0,0,0.71
+46,dns2tcp,CIC,raw,CIC,2771,0,0,0.71
+46,dns2tcp,CIC,count_rule,CIC,2771,0,0,0.71
+46,dns2tcp,UFU,v5,UFU,209797,246,8,8.25
+46,dns2tcp,UFU,v5_no_whitelist,UFU,209797,373,13,8.25
+46,dns2tcp,UFU,raw,UFU,209797,369,13,8.25
+46,dns2tcp,UFU,count_rule,UFU,209797,594,15,8.25
+46,dns2tcp,Tu,v5,Tu daily,14604,15,3,1.17
+46,dns2tcp,Tu,v5,Tu ALEXA,979,0,0,0.21
+46,dns2tcp,Tu,v5_no_whitelist,Tu daily,14604,15,3,1.17
+46,dns2tcp,Tu,v5_no_whitelist,Tu ALEXA,979,0,0,0.21
+46,dns2tcp,Tu,raw,Tu daily,14604,116,34,1.17
+46,dns2tcp,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,dns2tcp,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,dns2tcp,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,dnscat2,CIC,v5,CIC,2771,3,2,0.71
+46,dnscat2,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+46,dnscat2,CIC,raw,CIC,2771,0,0,0.71
+46,dnscat2,CIC,count_rule,CIC,2771,0,0,0.71
+46,dnscat2,UFU,v5,UFU,209797,254,10,8.25
+46,dnscat2,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+46,dnscat2,UFU,raw,UFU,209797,369,13,8.25
+46,dnscat2,UFU,count_rule,UFU,209797,594,15,8.25
+46,dnscat2,Tu,v5,Tu daily,14604,20,6,1.17
+46,dnscat2,Tu,v5,Tu ALEXA,979,5,3,0.21
+46,dnscat2,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+46,dnscat2,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+46,dnscat2,Tu,raw,Tu daily,14604,116,34,1.17
+46,dnscat2,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,dnscat2,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,dnscat2,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,DNSExfiltrator,CIC,v5,CIC,2771,3,2,0.71
+46,DNSExfiltrator,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+46,DNSExfiltrator,CIC,raw,CIC,2771,0,0,0.71
+46,DNSExfiltrator,CIC,count_rule,CIC,2771,0,0,0.71
+46,DNSExfiltrator,UFU,v5,UFU,209797,254,10,8.25
+46,DNSExfiltrator,UFU,v5_no_whitelist,UFU,209797,381,15,8.25
+46,DNSExfiltrator,UFU,raw,UFU,209797,369,13,8.25
+46,DNSExfiltrator,UFU,count_rule,UFU,209797,594,15,8.25
+46,DNSExfiltrator,Tu,v5,Tu daily,14604,20,6,1.17
+46,DNSExfiltrator,Tu,v5,Tu ALEXA,979,5,3,0.21
+46,DNSExfiltrator,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+46,DNSExfiltrator,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+46,DNSExfiltrator,Tu,raw,Tu daily,14604,116,34,1.17
+46,DNSExfiltrator,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,DNSExfiltrator,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,DNSExfiltrator,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,cobaltstrike,CIC,v5,CIC,2771,3,2,0.71
+46,cobaltstrike,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+46,cobaltstrike,CIC,raw,CIC,2771,0,0,0.71
+46,cobaltstrike,CIC,count_rule,CIC,2771,0,0,0.71
+46,cobaltstrike,UFU,v5,UFU,209797,248,10,8.25
+46,cobaltstrike,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+46,cobaltstrike,UFU,raw,UFU,209797,369,13,8.25
+46,cobaltstrike,UFU,count_rule,UFU,209797,594,15,8.25
+46,cobaltstrike,Tu,v5,Tu daily,14604,20,6,1.17
+46,cobaltstrike,Tu,v5,Tu ALEXA,979,5,3,0.21
+46,cobaltstrike,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+46,cobaltstrike,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+46,cobaltstrike,Tu,raw,Tu daily,14604,116,34,1.17
+46,cobaltstrike,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,cobaltstrike,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,cobaltstrike,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,dnsshell,CIC,v5,CIC,2771,3,2,0.71
+46,dnsshell,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+46,dnsshell,CIC,raw,CIC,2771,0,0,0.71
+46,dnsshell,CIC,count_rule,CIC,2771,0,0,0.71
+46,dnsshell,UFU,v5,UFU,209797,248,10,8.25
+46,dnsshell,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+46,dnsshell,UFU,raw,UFU,209797,369,13,8.25
+46,dnsshell,UFU,count_rule,UFU,209797,594,15,8.25
+46,dnsshell,Tu,v5,Tu daily,14604,20,6,1.17
+46,dnsshell,Tu,v5,Tu ALEXA,979,5,3,0.21
+46,dnsshell,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+46,dnsshell,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+46,dnsshell,Tu,raw,Tu daily,14604,116,34,1.17
+46,dnsshell,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,dnsshell,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,dnsshell,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,ozymandns,CIC,v5,CIC,2771,3,2,0.71
+46,ozymandns,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+46,ozymandns,CIC,raw,CIC,2771,0,0,0.71
+46,ozymandns,CIC,count_rule,CIC,2771,0,0,0.71
+46,ozymandns,UFU,v5,UFU,209797,248,10,8.25
+46,ozymandns,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+46,ozymandns,UFU,raw,UFU,209797,369,13,8.25
+46,ozymandns,UFU,count_rule,UFU,209797,594,15,8.25
+46,ozymandns,Tu,v5,Tu daily,14604,20,6,1.17
+46,ozymandns,Tu,v5,Tu ALEXA,979,5,3,0.21
+46,ozymandns,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+46,ozymandns,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+46,ozymandns,Tu,raw,Tu daily,14604,116,34,1.17
+46,ozymandns,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,ozymandns,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,ozymandns,Tu,count_rule,Tu ALEXA,979,561,136,0.21
+46,det,CIC,v5,CIC,2771,3,2,0.71
+46,det,CIC,v5_no_whitelist,CIC,2771,3,2,0.71
+46,det,CIC,raw,CIC,2771,0,0,0.71
+46,det,CIC,count_rule,CIC,2771,0,0,0.71
+46,det,UFU,v5,UFU,209797,248,10,8.25
+46,det,UFU,v5_no_whitelist,UFU,209797,375,15,8.25
+46,det,UFU,raw,UFU,209797,369,13,8.25
+46,det,UFU,count_rule,UFU,209797,594,15,8.25
+46,det,Tu,v5,Tu daily,14604,20,6,1.17
+46,det,Tu,v5,Tu ALEXA,979,5,3,0.21
+46,det,Tu,v5_no_whitelist,Tu daily,14604,20,6,1.17
+46,det,Tu,v5_no_whitelist,Tu ALEXA,979,5,3,0.21
+46,det,Tu,raw,Tu daily,14604,116,34,1.17
+46,det,Tu,raw,Tu ALEXA,979,514,128,0.21
+46,det,Tu,count_rule,Tu daily,14604,2052,301,1.17
+46,det,Tu,count_rule,Tu ALEXA,979,561,136,0.21
