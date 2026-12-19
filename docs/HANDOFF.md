@@ -248,3 +248,12 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - The capacity metric `info` failed the shortcut check fixed in the plan (rho 0.705 on UFU, limit 0.70). It is a comparison in the final test, never the decision.
 - **Section 28 changes as follows:** the protocol was amended before any capture. The same scoring command now scores v3, v5 and v6 and injects the SYNTHETIC tunnels (seed 20261219). Raw tables to commit: `blind_own_{v3,v5,v6,tunnels,counts}.csv`. Then `python -m src.experiments.blind_own_summary`, then report section 5.23.
 - v3, v5 and v6 are frozen. Never refit, tune or re-select after the result.
+
+## 30. Dashboard, Live Monitor and host attribution (2026-12-19, while the own-traffic capture runs)
+- **No model file, protocol or capture script was changed.** v3, v5 and v6 stay frozen. `data/raw/own_capture/` was not opened.
+- Dashboard: `dashboard/app.py` (menu), `ui.py` (look), `home.py`, `monitor.py`, `study.py`. Seven pages. `.streamlit/config.toml`: this computer only, no usage statistics.
+- `src/live/engine.py` gives BENIGN, MALICIOUS or REVIEW from the frozen v3 (3 of 5 seeds alert; 1 or 2 are REVIEW) and v6 (persistent; over the limit but not yet persistent is REVIEW). This vote is for display only: the protocols score v3 as the mean of the seeds. "Confidence" is a rule margin, not a probability. A checked copy of both detectors is in `data/processed/live/detectors.joblib` (git-ignored); it is rebuilt when a frozen file differs.
+- `scripts/live_capture.ps1`: **do not start it before the owner says that the own capture has ended.** It needs `-OwnCaptureStopped` and takes the same lock as `own_capture.ps1`, because pktmon is shared by the whole PC. It has only been parsed, never run. The log rotates in `data/live/<label>/` (git-ignored; time and name only).
+- `src/live/watch.py` scores a log in the background. The first 24 recorded hours are the baseline of v6.
+- Host attribution: `src/response/attribution.py`, demonstration `python -m src.experiments.attribution_demo`. On development data, 5 of 6 placed tunnels were traced to the right host (the sixth, 16 fixed names, is a known miss), and 5 hosts without a placed tunnel were named too. This is a demonstration, not a test.
+- The own-traffic protocol advises against project work during the capture. The owner asked for this work. It ran offline, except for the push; the browser used to check the pages could not look up names. Any DNS names it caused stay in the capture and count as ordinary traffic.

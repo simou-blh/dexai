@@ -134,3 +134,6 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 ## Detector v6 and amended own-traffic protocol (2026-12-19)
 - v6: rarely repeated names, persistence, capacity metric (measured, not selected), adversarial SYNTHETIC tunnels, capacity search. Selection, outer test and raw results committed separately.
 - Own-traffic protocol amended before any capture: v6, injected tunnels with a fixed seed, new frozen ids. No capture exists yet.
+
+## Dashboard redesign, Live Monitor, host attribution (2026-12-19)
+- Seven-page dashboard, offline and local only. Live Monitor for recorded, uploaded or logged DNS names, scored by the frozen v3 and v6. Host attribution with text-only recommendations. Live capture script written but not run. No model file changed.

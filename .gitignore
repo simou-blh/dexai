@@ -31,6 +31,8 @@ env/
 !/data/external/.gitkeep
 *.parquet
 
+/data/live/
+
 # ---- Generated models (anchored: src/models/ source code stays tracked) ----
 /models/*
 !/models/.gitkeep

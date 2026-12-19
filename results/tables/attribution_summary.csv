@@ -1,0 +1,7 @@
+tunnel,domain,host,start_h,found_by,right_host,rank_of_host,hours_to_alert
+iodine128_txt_up (recorded),t0.test,client-058,42.0,v3,True,5.0,0.0
+dnsshell_txt_up (recorded),t1.test,client-029,44.0,v3,True,1.0,0.0
+dnsexfiltrator_txt_up (recorded),t2.test,client-013,45.0,v3,True,4.0,0.0
+"once, 1_per_10min (SYNTHETIC)",t3.test,client-011,24.19,v6,True,2.0,8.81
+"twice, 1_per_5min (SYNTHETIC)",t4.test,client-019,24.09,v6,True,3.0,9.91
+"set_16, 1_per_min (SYNTHETIC)",t5.test,client-020,24.02,missed,False,,

@@ -256,7 +256,7 @@ flowchart TB
 | Evaluation | `src/evaluation/` | detection · calibration · selective · performance metrics |
 | Experiments | `src/experiments/` | `baseline`, `distribution_shift`, `stress_shift`, `reliability`, `explainability`, `benchmark`, `ablation`, `seed_stability`, `cross_dataset`, `cross_dataset_seeds`, `conformal`, `export_artifacts`, `encoding_robustness` (synthetic), `session_detector`, `robust_validation` (selection, CIC + synthetic only), `robust_final` (test of the locked selection), `blind_korving` (blind test on Korving-F), `plot_*` (figures) |
 | Response (dry-run) | `src/response/` | `aggregation.py` (time-window alerts per host), `planner.py` (text recommendations; never executes anything) |
-| UI | `dashboard/` | `app.py`, a ten-page Streamlit app |
+| UI | `dashboard/` | `app.py`, a seven-page Streamlit app: Overview, Live Monitor, Alerts & Hosts, Explainability, Reliability, Results, About |
 
 ---
 
@@ -448,6 +448,8 @@ python -m src.experiments.plot_alerts
 python -m streamlit run dashboard/app.py
 ```
 
+The Live Monitor scores DNS names and times with the frozen detectors v3 and v6: a recorded demonstration, an uploaded CSV or PCAP, or a live log of a PC or server you own (`scripts/live_capture.ps1` and `python -m src.live.watch <label>`). It never blocks anything, and its recommendations are text. The dashboard listens on this computer only.
+
 On a fresh clone without the data, the dashboard still starts: the versioned tables and figures are shown, and pages that need the processed data or the fitted models say which command to run.
 
 Paths and experiment parameters live in [`config.yaml`](config.yaml).
@@ -459,7 +461,7 @@ Paths and experiment parameters live in [`config.yaml`](config.yaml).
 - [x] **Dataset audit:** CSVs rejected, labels rebuilt from the packet captures
 - [x] **Baseline models:** Logistic Regression, Random Forest, XGBoost
 - [x] **Reliability:** calibration, REVIEW mechanism, risk-coverage curves
-- [x] **Explainability and dashboard:** SHAP, ten-page Streamlit app
+- [x] **Explainability and dashboard:** SHAP, Streamlit app
 - [x] **Evaluation:** held-out traffic, synthetic stress, five seeds, cost, cross-dataset test
 - [x] **Literature:** scoping review ([docs/literature_review.md](docs/literature_review.md))
 - [x] **Alert layer and dry-run response:** time-window alerts per host, text recommendations only

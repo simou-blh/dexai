@@ -1,0 +1,1247 @@
+{
+  "banner": "DRY-RUN: recommendations only. Nothing is blocked and no command is executed.",
+  "note": "Demonstration on development data (Tu et al. campus capture) with six placed tunnels: three recorded in a laboratory, three SYNTHETIC. Not a test and not a measure of accuracy.",
+  "incident_gap_h": 6,
+  "hours": 28,
+  "clients": 63,
+  "queries": 594785,
+  "limit_v6": 40.13500000000022,
+  "decisions": {
+    "v3": {
+      "BENIGN": 16232,
+      "MALICIOUS": 89,
+      "REVIEW": 3
+    },
+    "v6": {
+      "BENIGN": 14639,
+      "MALICIOUS": 29,
+      "REVIEW": 12
+    }
+  },
+  "incidents": 13,
+  "incidents_on_tunnels": 5,
+  "hosts_named": 10,
+  "hosts_named_without_tunnel": 5,
+  "hosts": [
+    {
+      "host": "client-029",
+      "detectors": 1,
+      "incidents": 2,
+      "domains": 2,
+      "alerts": 71,
+      "first_h": 24.27
+    },
+    {
+      "host": "client-011",
+      "detectors": 1,
+      "incidents": 1,
+      "domains": 1,
+      "alerts": 15,
+      "first_h": 33.0
+    },
+    {
+      "host": "client-019",
+      "detectors": 1,
+      "incidents": 1,
+      "domains": 1,
+      "alerts": 14,
+      "first_h": 34.0
+    },
+    {
+      "host": "client-013",
+      "detectors": 1,
+      "incidents": 1,
+      "domains": 1,
+      "alerts": 8,
+      "first_h": 45.0
+    },
+    {
+      "host": "client-058",
+      "detectors": 1,
+      "incidents": 1,
+      "domains": 1,
+      "alerts": 3,
+      "first_h": 42.0
+    },
+    {
+      "host": "client-006",
+      "detectors": 1,
+      "incidents": 2,
+      "domains": 2,
+      "alerts": 2,
+      "first_h": 24.0
+    },
+    {
+      "host": "client-052",
+      "detectors": 1,
+      "incidents": 2,
+      "domains": 2,
+      "alerts": 2,
+      "first_h": 30.48
+    },
+    {
+      "host": "client-003",
+      "detectors": 1,
+      "incidents": 1,
+      "domains": 1,
+      "alerts": 1,
+      "first_h": 48.0
+    },
+    {
+      "host": "client-009",
+      "detectors": 1,
+      "incidents": 1,
+      "domains": 1,
+      "alerts": 1,
+      "first_h": 48.08
+    },
+    {
+      "host": "client-054",
+      "detectors": 1,
+      "incidents": 1,
+      "domains": 1,
+      "alerts": 1,
+      "first_h": 48.57
+    }
+  ],
+  "timeline": [
+    {
+      "host": "client-001",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 51,
+      "rows": 1
+    },
+    {
+      "host": "client-002",
+      "detector": "v3",
+      "decision": "REVIEW",
+      "hour": 30,
+      "rows": 3
+    },
+    {
+      "host": "client-003",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 48,
+      "rows": 1
+    },
+    {
+      "host": "client-006",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 24,
+      "rows": 1
+    },
+    {
+      "host": "client-006",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 27,
+      "rows": 1
+    },
+    {
+      "host": "client-009",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 48,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 33,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 34,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 35,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 36,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 37,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 38,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 39,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 40,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 41,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 42,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 43,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 44,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 45,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 46,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 47,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 30,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 31,
+      "rows": 1
+    },
+    {
+      "host": "client-011",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 32,
+      "rows": 1
+    },
+    {
+      "host": "client-013",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 45,
+      "rows": 8
+    },
+    {
+      "host": "client-013",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 45,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 34,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 35,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 36,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 37,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 38,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 39,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 40,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 41,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 42,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 43,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 44,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 45,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 46,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "MALICIOUS",
+      "hour": 47,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 31,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 32,
+      "rows": 1
+    },
+    {
+      "host": "client-019",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 33,
+      "rows": 1
+    },
+    {
+      "host": "client-029",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 24,
+      "rows": 1
+    },
+    {
+      "host": "client-029",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 44,
+      "rows": 60
+    },
+    {
+      "host": "client-029",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 45,
+      "rows": 10
+    },
+    {
+      "host": "client-029",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 44,
+      "rows": 1
+    },
+    {
+      "host": "client-029",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 45,
+      "rows": 1
+    },
+    {
+      "host": "client-052",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 30,
+      "rows": 1
+    },
+    {
+      "host": "client-052",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 47,
+      "rows": 1
+    },
+    {
+      "host": "client-052",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 47,
+      "rows": 1
+    },
+    {
+      "host": "client-054",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 48,
+      "rows": 1
+    },
+    {
+      "host": "client-058",
+      "detector": "v3",
+      "decision": "MALICIOUS",
+      "hour": 42,
+      "rows": 3
+    },
+    {
+      "host": "client-058",
+      "detector": "v6",
+      "decision": "REVIEW",
+      "hour": 42,
+      "rows": 1
+    }
+  ],
+  "placed_tunnels": [
+    {
+      "tunnel": "iodine128_txt_up (recorded)",
+      "domain": "t0.test",
+      "host": "client-058",
+      "start_h": 42.0,
+      "found_by": "v3",
+      "right_host": true,
+      "rank_of_host": 5,
+      "hours_to_alert": 0.0
+    },
+    {
+      "tunnel": "dnsshell_txt_up (recorded)",
+      "domain": "t1.test",
+      "host": "client-029",
+      "start_h": 44.0,
+      "found_by": "v3",
+      "right_host": true,
+      "rank_of_host": 1,
+      "hours_to_alert": 0.0
+    },
+    {
+      "tunnel": "dnsexfiltrator_txt_up (recorded)",
+      "domain": "t2.test",
+      "host": "client-013",
+      "start_h": 45.0,
+      "found_by": "v3",
+      "right_host": true,
+      "rank_of_host": 4,
+      "hours_to_alert": 0.0
+    },
+    {
+      "tunnel": "once, 1_per_10min (SYNTHETIC)",
+      "domain": "t3.test",
+      "host": "client-011",
+      "start_h": 24.185941348870596,
+      "found_by": "v6",
+      "right_host": true,
+      "rank_of_host": 2,
+      "hours_to_alert": 8.81
+    },
+    {
+      "tunnel": "twice, 1_per_5min (SYNTHETIC)",
+      "domain": "t4.test",
+      "host": "client-019",
+      "start_h": 24.08990983625253,
+      "found_by": "v6",
+      "right_host": true,
+      "rank_of_host": 3,
+      "hours_to_alert": 9.91
+    },
+    {
+      "tunnel": "set_16, 1_per_min (SYNTHETIC)",
+      "domain": "t5.test",
+      "host": "client-020",
+      "start_h": 24.01561865415838,
+      "found_by": "missed",
+      "right_host": false,
+      "rank_of_host": null,
+      "hours_to_alert": null
+    }
+  ],
+  "incident_list": [
+    {
+      "host": "client-029",
+      "domain": "t1.test",
+      "start_h": 44.0,
+      "end_h": 45.166666666666664,
+      "review_rows": 2,
+      "alerts": {
+        "v3": 70
+      },
+      "evidence": {
+        "v3": {
+          "windows": 70,
+          "median_queries": 856.5,
+          "median_names": 856.0,
+          "name_percentile": 0.9999991513803952,
+          "volume_percentile": 1.0,
+          "name_shap": {
+            "ci_entropy": 0.0864,
+            "ci_digit_ratio": 2.3863,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": 0.9336,
+            "ci_vowel_ratio": 0.3873,
+            "ci_max_digit_run": -0.0084,
+            "max_consonant_run": -0.3985,
+            "alternation": -1.0054,
+            "bigram_llh": -1.0182,
+            "rare_bigram_share": 0.1827
+          },
+          "volume_shap": {
+            "log_unique": 14.9548,
+            "unique_ratio": 22.6313,
+            "log_rate": 1.0195
+          }
+        }
+      },
+      "reasons": [
+        "v3: 70 windows of 60 seconds, about 856 queries and 856 different names each.",
+        "v3: the names look more like a tunnel than 100.0% of benign reference windows, the volume more than 100.0%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: share of digits (+2.39), share of different characters (+0.93), share of special characters (+0.52).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+22.63), number of different names (+14.95), query rate (+1.02)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-029 from hour 44.0 to hour 45.2 and confirm the names sent to t1.test.",
+        "Find the program on client-029 that asks for t1.test, and ask the user or owner of the machine about it.",
+        "Find out who runs t1.test. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-029> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "t1.test CNAME .\n*.t1.test CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-029",
+      "domain": "real domain 2",
+      "start_h": 24.266666666666666,
+      "end_h": 24.28333333333333,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 20.0,
+          "median_names": 20.0,
+          "name_percentile": 0.973173971894912,
+          "volume_percentile": 0.9990438846961402,
+          "name_shap": {
+            "ci_entropy": -0.5695,
+            "ci_digit_ratio": -0.8319,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -1.1663,
+            "ci_vowel_ratio": -0.1008,
+            "ci_max_digit_run": 0.0138,
+            "max_consonant_run": -1.0795,
+            "alternation": -1.6149,
+            "bigram_llh": 0.9268,
+            "rare_bigram_share": -0.3346
+          },
+          "volume_shap": {
+            "log_unique": 0.6063,
+            "unique_ratio": 22.6638,
+            "log_rate": 0.0353
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 20 queries and 20 different names each.",
+        "v3: the names look more like a tunnel than 97.3% of benign reference windows, the volume more than 99.9%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: unusual letter pairs (+0.93), share of special characters (+0.52), long runs of digits (+0.01).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+22.66), number of different names (+0.61), query rate (+0.04)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-029 from hour 24.3 to hour 24.3 and confirm the names sent to real domain 2.",
+        "Find the program on client-029 that asks for real domain 2, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 2. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-029> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-011",
+      "domain": "t3.test",
+      "start_h": 33.0,
+      "end_h": 48.0,
+      "review_rows": 1,
+      "alerts": {
+        "v6": 15
+      },
+      "evidence": {
+        "v6": {
+          "units": 15,
+          "count": 147.0,
+          "limit": 40.13500000000022,
+          "high_hours": 6,
+          "k": 4,
+          "n": 6,
+          "info_bytes": 504.11391087134183
+        }
+      },
+      "reasons": [
+        "v6: up to 147 rarely repeated names in 24 hours (limit of this network: 40).",
+        "v6: over the limit in up to 6 of the last 6 hours (4 needed), 15 alerting hours.",
+        "Context, not used by the rule: about 504 bytes a day if names were made of two words; longer names can carry far more."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-011 from hour 33.0 to hour 48.0 and confirm the names sent to t3.test.",
+        "Find the program on client-011 that asks for t3.test, and ask the user or owner of the machine about it.",
+        "Find out who runs t3.test. Content networks, security products and telemetry also use many new names.",
+        "Only the slow detector alerts: compare with the same domain on other hosts before any decision.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-011> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "t3.test CNAME .\n*.t3.test CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-019",
+      "domain": "t4.test",
+      "start_h": 34.0,
+      "end_h": 48.0,
+      "review_rows": 1,
+      "alerts": {
+        "v6": 14
+      },
+      "evidence": {
+        "v6": {
+          "units": 14,
+          "count": 143.0,
+          "limit": 40.13500000000022,
+          "high_hours": 6,
+          "k": 4,
+          "n": 6,
+          "info_bytes": 743.6517505665356
+        }
+      },
+      "reasons": [
+        "v6: up to 143 rarely repeated names in 24 hours (limit of this network: 40).",
+        "v6: over the limit in up to 6 of the last 6 hours (4 needed), 14 alerting hours.",
+        "Context, not used by the rule: about 744 bytes a day if names were made of two words; longer names can carry far more."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-019 from hour 34.0 to hour 48.0 and confirm the names sent to t4.test.",
+        "Find the program on client-019 that asks for t4.test, and ask the user or owner of the machine about it.",
+        "Find out who runs t4.test. Content networks, security products and telemetry also use many new names.",
+        "Only the slow detector alerts: compare with the same domain on other hosts before any decision.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-019> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "t4.test CNAME .\n*.t4.test CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-013",
+      "domain": "t2.test",
+      "start_h": 45.0,
+      "end_h": 45.13333333333333,
+      "review_rows": 1,
+      "alerts": {
+        "v3": 8
+      },
+      "evidence": {
+        "v3": {
+          "windows": 8,
+          "median_queries": 5463.5,
+          "median_names": 5364.5,
+          "name_percentile": 1.0,
+          "volume_percentile": 1.0,
+          "name_shap": {
+            "ci_entropy": 0.3087,
+            "ci_digit_ratio": -0.7735,
+            "ci_special_ratio": -0.2361,
+            "ci_unique_char_ratio": -0.0641,
+            "ci_vowel_ratio": -0.2178,
+            "ci_max_digit_run": 0.0036,
+            "max_consonant_run": 1.9679,
+            "alternation": -0.331,
+            "bigram_llh": 6.0311,
+            "rare_bigram_share": -0.9762
+          },
+          "volume_shap": {
+            "log_unique": 20.4016,
+            "unique_ratio": 21.9154,
+            "log_rate": 2.2766
+          }
+        }
+      },
+      "reasons": [
+        "v3: 8 windows of 60 seconds, about 5,464 queries and 5,364 different names each.",
+        "v3: the names look more like a tunnel than 100.0% of benign reference windows, the volume more than 100.0%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: unusual letter pairs (+6.03), long runs of consonants (+1.97), mix of characters (entropy) (+0.31).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+21.92), number of different names (+20.40), query rate (+2.28)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-013 from hour 45.0 to hour 45.1 and confirm the names sent to t2.test.",
+        "Find the program on client-013 that asks for t2.test, and ask the user or owner of the machine about it.",
+        "Find out who runs t2.test. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-013> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "t2.test CNAME .\n*.t2.test CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-058",
+      "domain": "t0.test",
+      "start_h": 42.0,
+      "end_h": 42.05,
+      "review_rows": 1,
+      "alerts": {
+        "v3": 3
+      },
+      "evidence": {
+        "v3": {
+          "windows": 3,
+          "median_queries": 8995.0,
+          "median_names": 8995.0,
+          "name_percentile": 1.0,
+          "volume_percentile": 1.0,
+          "name_shap": {
+            "ci_entropy": 0.4107,
+            "ci_digit_ratio": -1.795,
+            "ci_special_ratio": -0.6598,
+            "ci_unique_char_ratio": -0.6558,
+            "ci_vowel_ratio": -0.3464,
+            "ci_max_digit_run": 0.0122,
+            "max_consonant_run": -0.3959,
+            "alternation": 0.1582,
+            "bigram_llh": 16.6077,
+            "rare_bigram_share": -2.6351
+          },
+          "volume_shap": {
+            "log_unique": 23.5482,
+            "unique_ratio": 22.6638,
+            "log_rate": 2.5353
+          }
+        }
+      },
+      "reasons": [
+        "v3: 3 windows of 60 seconds, about 8,995 queries and 8,995 different names each.",
+        "v3: the names look more like a tunnel than 100.0% of benign reference windows, the volume more than 100.0%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: unusual letter pairs (+16.61), mix of characters (entropy) (+0.41), switching between letters and digits (+0.16).",
+        "v3, SHAP of the volume layer, strongest first: number of different names (+23.55), share of names that are new (+22.66), query rate (+2.54)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-058 from hour 42.0 to hour 42.0 and confirm the names sent to t0.test.",
+        "Find the program on client-058 that asks for t0.test, and ask the user or owner of the machine about it.",
+        "Find out who runs t0.test. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-058> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "t0.test CNAME .\n*.t0.test CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-006",
+      "domain": "real domain 7",
+      "start_h": 24.0,
+      "end_h": 24.016666666666666,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 8.0,
+          "median_names": 8.0,
+          "name_percentile": 0.9768026067686447,
+          "volume_percentile": 0.9225354555418628,
+          "name_shap": {
+            "ci_entropy": -0.1764,
+            "ci_digit_ratio": -2.5786,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -0.74,
+            "ci_vowel_ratio": 0.1307,
+            "ci_max_digit_run": 0.016,
+            "max_consonant_run": 0.7475,
+            "alternation": 1.0741,
+            "bigram_llh": -1.2463,
+            "rare_bigram_share": 0.2586
+          },
+          "volume_shap": {
+            "log_unique": -2.6581,
+            "unique_ratio": 22.6638,
+            "log_rate": -0.2107
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 8 queries and 8 different names each.",
+        "v3: the names look more like a tunnel than 97.7% of benign reference windows, the volume more than 92.3%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: switching between letters and digits (+1.07), long runs of consonants (+0.75), share of special characters (+0.52).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+22.66)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-006 from hour 24.0 to hour 24.0 and confirm the names sent to real domain 7.",
+        "Find the program on client-006 that asks for real domain 7, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 7. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-006> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-006",
+      "domain": "real domain 8",
+      "start_h": 27.5,
+      "end_h": 27.516666666666666,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 9.0,
+          "median_names": 9.0,
+          "name_percentile": 0.9955214371855997,
+          "volume_percentile": 0.9195577016447638,
+          "name_shap": {
+            "ci_entropy": -0.246,
+            "ci_digit_ratio": 4.4789,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -0.3204,
+            "ci_vowel_ratio": -0.7731,
+            "ci_max_digit_run": -0.0094,
+            "max_consonant_run": -2.2464,
+            "alternation": 1.0741,
+            "bigram_llh": 0.0283,
+            "rare_bigram_share": 0.0249
+          },
+          "volume_shap": {
+            "log_unique": -2.2522,
+            "unique_ratio": 22.6638,
+            "log_rate": -0.7583
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 9 queries and 9 different names each.",
+        "v3: the names look more like a tunnel than 99.6% of benign reference windows, the volume more than 92.0%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: share of digits (+4.48), switching between letters and digits (+1.07), share of special characters (+0.52).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+22.66)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-006 from hour 27.5 to hour 27.5 and confirm the names sent to real domain 8.",
+        "Find the program on client-006 that asks for real domain 8, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 8. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-006> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-052",
+      "domain": "real domain 9",
+      "start_h": 30.483333333333334,
+      "end_h": 30.5,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 40.0,
+          "median_names": 36.0,
+          "name_percentile": 0.9793214804119046,
+          "volume_percentile": 0.9884441574479939,
+          "name_shap": {
+            "ci_entropy": -0.3168,
+            "ci_digit_ratio": -2.5786,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -1.2639,
+            "ci_vowel_ratio": -0.7064,
+            "ci_max_digit_run": 0.016,
+            "max_consonant_run": 0.2272,
+            "alternation": 1.0741,
+            "bigram_llh": 1.3929,
+            "rare_bigram_share": -0.2586
+          },
+          "volume_shap": {
+            "log_unique": 2.7884,
+            "unique_ratio": 19.0646,
+            "log_rate": 0.1568
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 40 queries and 36 different names each.",
+        "v3: the names look more like a tunnel than 97.9% of benign reference windows, the volume more than 98.8%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: unusual letter pairs (+1.39), switching between letters and digits (+1.07), share of special characters (+0.52).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+19.06), number of different names (+2.79), query rate (+0.16)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-052 from hour 30.5 to hour 30.5 and confirm the names sent to real domain 9.",
+        "Find the program on client-052 that asks for real domain 9, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 9. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-052> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-052",
+      "domain": "real domain 10",
+      "start_h": 47.233333333333334,
+      "end_h": 47.25,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 9.0,
+          "median_names": 9.0,
+          "name_percentile": 0.9722411580874198,
+          "volume_percentile": 0.934564481162231,
+          "name_shap": {
+            "ci_entropy": -0.1213,
+            "ci_digit_ratio": -2.5786,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -0.9893,
+            "ci_vowel_ratio": 0.2273,
+            "ci_max_digit_run": 0.016,
+            "max_consonant_run": -0.2675,
+            "alternation": 1.0741,
+            "bigram_llh": -0.9822,
+            "rare_bigram_share": 0.4229
+          },
+          "volume_shap": {
+            "log_unique": -2.2522,
+            "unique_ratio": 22.6638,
+            "log_rate": -0.2339
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 9 queries and 9 different names each.",
+        "v3: the names look more like a tunnel than 97.2% of benign reference windows, the volume more than 93.5%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: switching between letters and digits (+1.07), share of special characters (+0.52), share of rare letter pairs (+0.42).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+22.66)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-052 from hour 47.2 to hour 47.2 and confirm the names sent to real domain 10.",
+        "Find the program on client-052 that asks for real domain 10, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 10. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-052> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-003",
+      "domain": "real domain 11",
+      "start_h": 48.0,
+      "end_h": 48.016666666666666,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 9.0,
+          "median_names": 9.0,
+          "name_percentile": 0.980926191548766,
+          "volume_percentile": 0.9678405535868473,
+          "name_shap": {
+            "ci_entropy": -0.0569,
+            "ci_digit_ratio": -0.5826,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -1.3797,
+            "ci_vowel_ratio": -0.5552,
+            "ci_max_digit_run": 0.012,
+            "max_consonant_run": -0.5405,
+            "alternation": -1.8069,
+            "bigram_llh": 5.2742,
+            "rare_bigram_share": -0.7867
+          },
+          "volume_shap": {
+            "log_unique": -2.2522,
+            "unique_ratio": 22.6638,
+            "log_rate": 0.7007
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 9 queries and 9 different names each.",
+        "v3: the names look more like a tunnel than 98.1% of benign reference windows, the volume more than 96.8%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: unusual letter pairs (+5.27), share of special characters (+0.52), long runs of digits (+0.01).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+22.66), query rate (+0.70)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-003 from hour 48.0 to hour 48.0 and confirm the names sent to real domain 11.",
+        "Find the program on client-003 that asks for real domain 11, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 11. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-003> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-009",
+      "domain": "real domain 12",
+      "start_h": 48.083333333333336,
+      "end_h": 48.1,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 9.0,
+          "median_names": 9.0,
+          "name_percentile": 0.9751250160268042,
+          "volume_percentile": 0.9678405535868473,
+          "name_shap": {
+            "ci_entropy": -0.5958,
+            "ci_digit_ratio": -0.4875,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -1.796,
+            "ci_vowel_ratio": -0.7731,
+            "ci_max_digit_run": 0.0137,
+            "max_consonant_run": -1.0181,
+            "alternation": -1.4868,
+            "bigram_llh": 4.7138,
+            "rare_bigram_share": -1.3239
+          },
+          "volume_shap": {
+            "log_unique": -2.2522,
+            "unique_ratio": 22.6638,
+            "log_rate": 0.7007
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 9 queries and 9 different names each.",
+        "v3: the names look more like a tunnel than 97.5% of benign reference windows, the volume more than 96.8%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: unusual letter pairs (+4.71), share of special characters (+0.52), long runs of digits (+0.01).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+22.66), query rate (+0.70)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-009 from hour 48.1 to hour 48.1 and confirm the names sent to real domain 12.",
+        "Find the program on client-009 that asks for real domain 12, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 12. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-009> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    },
+    {
+      "host": "client-054",
+      "domain": "real domain 13",
+      "start_h": 48.56666666666667,
+      "end_h": 48.583333333333336,
+      "review_rows": 0,
+      "alerts": {
+        "v3": 1
+      },
+      "evidence": {
+        "v3": {
+          "windows": 1,
+          "median_queries": 25.0,
+          "median_names": 22.0,
+          "name_percentile": 0.978823263468767,
+          "volume_percentile": 0.951210211816197,
+          "name_shap": {
+            "ci_entropy": -0.5686,
+            "ci_digit_ratio": -2.5786,
+            "ci_special_ratio": 0.5188,
+            "ci_unique_char_ratio": -1.1299,
+            "ci_vowel_ratio": -0.3867,
+            "ci_max_digit_run": 0.016,
+            "max_consonant_run": -0.3482,
+            "alternation": 1.0741,
+            "bigram_llh": 0.3654,
+            "rare_bigram_share": -0.1795
+          },
+          "volume_shap": {
+            "log_unique": 0.9568,
+            "unique_ratio": 18.3447,
+            "log_rate": 1.3476
+          }
+        }
+      },
+      "reasons": [
+        "v3: 1 window of 60 seconds, about 25 queries and 22 different names each.",
+        "v3: the names look more like a tunnel than 97.9% of benign reference windows, the volume more than 95.1%. Both must be high.",
+        "v3, SHAP of the name layer, strongest first: switching between letters and digits (+1.07), share of special characters (+0.52), unusual letter pairs (+0.37).",
+        "v3, SHAP of the volume layer, strongest first: share of names that are new (+18.34), query rate (+1.35), number of different names (+0.96)."
+      ],
+      "recommendations": [
+        "Check the DNS log of client-054 from hour 48.6 to hour 48.6 and confirm the names sent to real domain 13.",
+        "Find the program on client-054 that asks for real domain 13, and ask the user or owner of the machine about it.",
+        "Find out who runs real domain 13. Content networks, security products and telemetry also use many new names.",
+        "Only the fast detector alerts: check whether the activity comes back later.",
+        "If it is confirmed, the responsible person decides about isolating the host or blocking the domain. DEXAI does neither.",
+        "Write down the decision and its reason."
+      ],
+      "suggested_rules": {
+        "status": "NOT EXECUTED - example text for an analyst, to be reviewed before any use",
+        "firewall": "deny udp and tcp from <address of client-054> to any port 53, except to your own resolver",
+        "resolver zone (RPZ)": "<domain> CNAME .\n*.<domain> CNAME .",
+        "rollback": "remove the same lines when the investigation ends"
+      }
+    }
+  ]
+}
