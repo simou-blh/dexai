@@ -637,6 +637,43 @@ Protocol, expectations and code were committed before the download (`docs/blind_
 **What this means.** v3 is the only full detector with a passed blind test, for fast tunnels in laboratory traffic. v5 is the only one with a per-network baseline that sees slow word tunnels, but it did not pass. Nothing was changed after the result. Running both together was not tested. No blind test so far has real users as benign traffic and low false alarms at the same time.
 Source: `results/tables/blind_graphtunnel_*.csv`.
 
+### 5.22 Detector v6: persistence and rarely repeated names (development test)
+Plan and expectations: `docs/v6_plan.md`, committed before the code. GraphTunnel is now development data, so nothing here is blind.
+
+**Method.** v6 keeps the units, baseline and whitelist of v5 and changes three things. It counts names with at most r visits in 24 hours, not only names seen once. It alerts only when the limit is reached in k of the last N hours. It was also offered `info`, an estimate of the distinct information a source sends to a domain, in bits per day.
+
+**Selected:** `rare_5`, 4 of the last 6 hours, from 144 rules on four networks (worst false-positive rate 0.49%, margin 0.5%). **The capacity metric was not allowed in.** It reads no length, but in UFU it follows name length (rho 0.71), and the check fixed in the plan drops a count from 0.70 on. With it, the best rule would have alerted 85% of the development tunnels in the worst network instead of 55%. We kept the rule we had written and report `info` only as a comparison.
+
+Leave one network out: the rule is chosen on three networks and measured on the fourth. Adversarial tunnels are SYNTHETIC, 300 per network.
+
+| Network held out | Rule chosen | False positives: v6 | v5 | Adversarial tunnels: v6 | v5 |
+|---|---|---|---|---|---|
+| CIC | rare_5, 4 of 6 h | 0.04% | 0.11% | 80.0% | 24.7% |
+| UFU | rare_3 or info, 6 of 12 h | 0.17% | 0.12% | 100% | 52.3% |
+| Tu | rare_5, 6 of 12 h | 0.04% | 0.60% | **48.7%** | 20.0% |
+| GraphTunnel, ordinary traffic | rare_5, 3 of 6 h | 0.73% | 1.11% | 80.0% | 51.3% |
+
+- **False positives are under 1% in all four networks.** On GraphTunnel persistence helps only partly: 19 alerts instead of 29 in 2,612 units, on 5 domains and sources instead of 6.
+- v6 raises no alert on the guessed subdomains of GraphTunnel (`wildcard`, 235 units; v5: 228). This is not a better judgement: that traffic lasts two hours, less than the persistence.
+- **The 80% target is met in three networks and missed on Tu**, where the crawl of popular sites sets a limit of 59 names. Names sent two or three times are now alerted everywhere, except on Tu at 1 per 10 minutes.
+- **A set of 16 fixed names is never alerted without `info`**, at any rate. Fewer than 20 names cannot reach the limit.
+- **The price of persistence:** v6 alerts only 3 to 5% of the 213 recorded laboratory tunnels, which are short, and v5 all of them. v6 cannot replace v3.
+
+**How much can leave in one day without an alert of v6** (one domain, final rule, SYNTHETIC streams, search up to 4 queries a minute, where v3 starts to look):
+
+| Strategy | Names made of two words | Names filled to the DNS limit |
+|---|---|---|
+| Steady, every name repeated (6 to 12 times) | 0.3 to 0.9 KB | 13 to 39 KB |
+| Same against v5 (3 to 6 times) | 1.5 to 4.6 KB | 63 to 195 KB |
+| 64 to 128 fixed names, the order carries the data | 4.3 to 5.0 KB | same |
+| **Burst: 3 active hours in every 6** | 9.3 KB | **396 KB** |
+
+- Against a steady tunnel v6 leaves 3 to 5 times less room than v5. **Against bursts it is worse than v5**, which needs no persistence. The largest amount that passes v6 alone is 396 KB a day per domain.
+- Several domains in turn multiply these figures, and a whitelisted domain has no limit at all. The figures are limits of this rule against streams we wrote, not a guarantee.
+
+Wrong expectations: `info` was not selected; Tu stayed under 80%; the capacity figures were expected to be lower (60 to 500 bytes and 3 to 20 KB); `set_64` was expected to be missed at 1 per 10 minutes and is alerted in three networks.
+Source: `results/tables/v6_benign.csv`, `v6_adversary.csv`, `v6_tools.csv`, `v6_capacity.csv` (raw), `v6_inner.csv`, `v6_selection.json`.
+
 ## 6. Hypotheses
 | | Verdict | Evidence |
 |---|---|---|

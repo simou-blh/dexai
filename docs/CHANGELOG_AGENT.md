@@ -130,3 +130,7 @@ One section per step of the work plan of 2026-12-18 (events, alerts, dry-run res
 
 ## Own-traffic false-positive test, prepared (2026-12-19)
 - Protocol and expectations, capture script, reader (time and name only), scorer that runs once on the first 48 recorded hours, verdict script, tests on made-up packets. No capture exists yet; v3 and v5 unchanged.
+
+## Detector v6 and amended own-traffic protocol (2026-12-19)
+- v6: rarely repeated names, persistence, capacity metric (measured, not selected), adversarial SYNTHETIC tunnels, capacity search. Selection, outer test and raw results committed separately.
+- Own-traffic protocol amended before any capture: v6, injected tunnels with a fixed seed, new frozen ids. No capture exists yet.

@@ -242,3 +242,9 @@ Order (project root, venv active): build_query_table, build_features, baseline, 
 - The owner records with `scripts/own_capture.ps1` (administrator window; `start`, `stop`, `status`, `test`). Log: `data/raw/own_capture/queries.csv`, time and name only, git-ignored, never redistributed. **Do not open it, print names from it, or publish a domain.**
 - When `status` says there is enough: `python -I scripts/run_isolated.py src.experiments.blind_own` (once), commit `blind_own_{v3,v5,counts}.csv`, then `python -m src.experiments.blind_own_summary`, then report section 5.22.
 - The pktmon part needs administrator rights and was not run by the agent. The script checks itself with one test query before it logs anything.
+
+## 29. Detector v6 (2026-12-19), waiting for the capture
+- Plan `docs/v6_plan.md`; selection, outer test and capacity search each run once, raw results committed. Final rule: `rare_5`, 4 of 6 h (`results/tables/v6_final_reference.json`). Development only; details in report section 5.22.
+- The capacity metric `info` failed the shortcut check fixed in the plan (rho 0.705 on UFU, limit 0.70). It is a comparison in the final test, never the decision.
+- **Section 28 changes as follows:** the protocol was amended before any capture. The same scoring command now scores v3, v5 and v6 and injects the SYNTHETIC tunnels (seed 20261219). Raw tables to commit: `blind_own_{v3,v5,v6,tunnels,counts}.csv`. Then `python -m src.experiments.blind_own_summary`, then report section 5.23.
+- v3, v5 and v6 are frozen. Never refit, tune or re-select after the result.

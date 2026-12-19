@@ -12,7 +12,7 @@ import pytest
 
 from src.data import own_capture_log as log
 from src.experiments import blind_own as bo
-from src.experiments.blind_own_summary import verdict
+from src.experiments.blind_own_summary import tunnels as totals, verdict
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "own_capture.ps1"
 
@@ -91,12 +91,25 @@ def test_exactly_the_first_48_recorded_hours(tmp_path):
     assert h.nunique() == 48 and h.max() in (66, 67, 68) and "last.com" not in set(d["name"]) and d["name"].str.islower().all()
 
 
-def test_scores_and_verdict(tmp_path):
+def test_scores_injection_and_verdict(tmp_path):
+    from src.v6.core import RULES
     f = tmp_path / "q.csv"
-    capture(f, range(50))
+    capture(f, [*range(30), *range(40, 60)])
     d = bo.load(f)
-    v5 = bo.score_v5({"v5": lambda x, level, names: np.arange(len(x)) < 2, "raw": lambda x, level, names: x["n_24"].to_numpy() >= 10**6}, d)
+    tunnels, cells = bo.injected(d, 2)
+    again = bo.injected(d, 2)[0]
+    assert tunnels.equals(again) and len(cells) == 30 and tunnels["id"].nunique() == 30
+    hour = ((tunnels["ts"] - d["ts"].min()) // 3600).astype(int)
+    real = ((d["ts"] - d["ts"].min()) // 3600).astype(int)
+    assert set(hour) <= set(real) and hour.min() >= 24                                           # only recorded hours after the baseline
+    both = pd.concat([d[["ts", "src", "name"]], tunnels[["ts", "src", "name"]]]).sort_values("ts").reset_index(drop=True)
+    rule = next(r for r in RULES if r["stats"] == ("rare_5",) and (r["m"], r["k"], r["n"]) == (1, 4, 6))
+    v5, v6, caught = bo.score_long(d, both, {"v5": lambda x, level, names: np.arange(len(x)) < 2, "raw": lambda x, level, names: x["n_24"].to_numpy() >= 10**6},
+                                   {"v6": (rule, frozenset()), "v6_no_persistence": ({**rule, "k": 1, "n": 1}, frozenset())})
     assert v5["baseline_hours"].tolist() == [24, 24] and v5["hours"].tolist() == [24, 24] and v5["false_alarms"].tolist() == [2, 0]
+    assert v6["units"].tolist() == [v5["units"][0]] * 2 and caught["raw"] == set() and caught["v6"] <= caught["v6_no_persistence"]
+    fast = cells[(cells["kind"] == "once") & (cells["rate"] == "1_per_min")]["id"]
+    assert set(fast) <= caught["v6"] and not set(cells[cells["kind"] == "set_16"]["id"]) & caught["v6"]
 
     class Model:
         seed = 42
@@ -108,11 +121,15 @@ def test_scores_and_verdict(tmp_path):
             return {"and": np.arange(len(count)) < 1, "or": count > 0}
 
     burst = pd.concat([d, pd.DataFrame({"ts": d["ts"].min() + np.arange(30.0), "src": 0, "name": [f"x{i}.b.com" for i in range(30)]})])
-    v3 = pd.DataFrame(bo.score_v3(Model(), *bo.v3_windows(burst.sort_values("ts"))))
-    v = verdict(v3, v5).set_index("detector")
-    assert v.loc["v3 and", "decides"] and v.loc["v5", "decides"] and v["decides"].sum() == 2
-    assert v.loc["v5", "target_met"] == (2 / v5["units"][0] < 0.01) and pd.isna(v.loc["raw", "target_met"])
-    assert "name" not in {*v3, *v5}
+    v3 = pd.DataFrame([{"seed": 42, "rule": r, "windows": len(h), "false_alarms": int(h.sum())} for r, h in bo.score_v3(Model(), *bo.v3_windows(burst.sort_values("ts"))).items()])
+    v = verdict(v3, v5, v6).set_index("detector")
+    assert list(v.index[v["target_met"].notna()]) == ["v5", "v6", "v3 and"] and v.loc["v5", "target_met"] == (2 / v5["units"][0] < 0.01)
+    few = pd.DataFrame({"ts": 1e9 + np.arange(12.0), "src": 0, "name": [f"a{i}.t7.test" for i in range(12)], "id": 7})
+    win, pairs = bo.tunnel_windows(pd.concat([few, few.iloc[:3].assign(id=8)]))
+    assert win["id"].tolist() == [7] and len(bo.score_v3(Model(), win, pairs)["and"]) == 1 and bo.tunnel_windows(few.iloc[:3]) is None
+    t = totals(bo.shares({**caught, "v3 and, seed 42": set()}, cells)).set_index("method")
+    assert (t["tunnels"] == 30).all() and t.loc["v6", "target_met"] == (t.loc["v6", "share"] >= .8) and pd.isna(t.loc["v5", "target_met"])
+    assert not {"name", "src"} & {*v3, *v5, *v6}
 
 
 def test_capture_folder_is_ignored_and_script_parses():

@@ -70,6 +70,13 @@ Detector v5 is one rule: per source and registered domain, count the names queri
 On GraphTunnel the frozen v3 alerts 23 of 24 tunnels of ten tools, with the same result for all five seeds, and 0.38% of 3,815 benign windows (limits: 80% and 2%). It misses DNS-shell. Both layers are needed: the name layer alone finds 75% of the tunnels, and the volume layer alone raises 21% false positives.
 *Source:* `results/tables/blind_graphtunnel_summary_v3.csv`; report section 5.21. *Limit:* fast laboratory tunnels, one benign script. v3 cannot see a tunnel that sends fewer than 5 queries a minute.
 
+## Detector v6: persistence and rarely repeated names (development, not blind)
+- **False positives under 1% in all four networks held out** (0.04 to 0.73% on ordinary traffic), because an alert now needs several high hours.
+- **SYNTHETIC tunnels built to escape v5:** 80%, 100%, 49% and 80% alerted with CIC, UFU, Tu and GraphTunnel held out (v5: 20 to 52%). The 80% target is missed on Tu. A set of 16 fixed names still escapes the final rule.
+- **Price:** short tunnels are missed (3 to 5% of the recorded ones are alerted), and a burst of up to three hours in every six can carry about 396 KB a day unseen. Against steady tunnels the room is 13 to 39 KB a day, 3 to 5 times less than with v5.
+- The capacity metric would have helped, but it failed the length check we had fixed before, so it was not used.
+- The blind test on the owner's own traffic is prepared and not done yet. Source: report section 5.22.
+
 ## Final summary (models frozen 2026-12-19)
 Three values: Logistic Regression / Random Forest / XGBoost.
 
